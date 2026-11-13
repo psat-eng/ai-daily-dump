@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Daily Dump — November 13, 2026</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #161b27; --surface2: #1c2233; --border: #252d3d;
+    --text: #e2e8f0; --muted: #7a8499; --accent: #5b8ef0; --accent2: #7c6af5;
+    --green: #4ade80; --orange: #fb923c; --red: #f87171; --yellow: #facc15;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    font-size: 15px; line-height: 1.65; max-width: 740px; margin: 0 auto; padding: 48px 24px 80px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { margin-bottom: 40px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+  .header-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+  .header-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border-left: 2px solid var(--border); padding-left: 10px; margin-bottom: 16px; margin-top: 40px; }
+  .section-label.hot { color: var(--orange); border-color: rgba(251,146,60,0.4); }
+  .section-label.releases { color: var(--green); border-color: rgba(74,222,128,0.4); }
+  .section-label.horizon { color: var(--accent2); border-color: rgba(124,106,245,0.4); }
+  .section-label.reading { color: var(--yellow); border-color: rgba(250,204,21,0.4); }
+  .section-label.lesson { color: var(--accent); border-color: rgba(91,142,240,0.3); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin-bottom: 12px; }
+  .card:hover { border-color: #3a4060; }
+  .card-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+  .card-title a { color: var(--text); }
+  .card-title a:hover { color: var(--accent); text-decoration: none; }
+  .card-body { font-size: 13.5px; color: #b0bac9; line-height: 1.65; }
+  .card-body p { margin-bottom: 8px; }
+  .card-body p:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; border-radius: 4px; padding: 2px 7px; margin-bottom: 8px; }
+  .tag.new { background: rgba(74,222,128,0.12); color: var(--green); }
+  .tag.hot { background: rgba(251,146,60,0.12); color: var(--orange); }
+  .tag.tool { background: rgba(91,142,240,0.12); color: var(--accent); }
+  .tag.story { background: rgba(248,113,113,0.12); color: var(--red); }
+  .tag.read { background: rgba(250,204,21,0.1); color: var(--yellow); }
+  .lesson-card { background: linear-gradient(135deg, #131825 0%, #161d2e 100%); border: 1px solid rgba(91,142,240,0.2); border-radius: 8px; padding: 22px 24px; }
+  .lesson-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.4; }
+  .lesson-body { font-size: 14px; color: #cdd3db; line-height: 1.75; }
+  .lesson-body p { margin-bottom: 12px; }
+  .lesson-body p:last-child { margin-bottom: 0; }
+  .lesson-body code, .card-body code { background: #1e2540; border-radius: 3px; padding: 1px 5px; font-size: 12.5px; color: #a5b4fc; font-family: 'SF Mono', 'Fira Code', monospace; }
+  .lesson-body strong { color: var(--text); font-weight: 600; }
+  .section-label.flip { color: #22d3ee; border-color: rgba(34,211,238,0.4); }
+  .tag.flip { background: rgba(34,211,238,0.12); color: #22d3ee; }
+  .flip-angle { border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 4px; color: #cdd3db; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-label">AI Daily Dump</div>
+  <h1>Friday, November 13, 2026</h1>
+  <div class="header-sub">Google ships Gemini 4 Hydrogen and a model-switching Orchestrator, llama.cpp reaches v1.0.0, a 145B open model claims laptop-class inference, and forensic analysis ties six Chinese frontier models to export-controlled Blackwell GPUs</div>
+</div>
+
+<div class="section-label hot">🔥 What's Hot Right Now</div>
+
+<div class="card">
+  <div class="tag hot">Open weights · Nov 12 · 317 points on HN</div>
+  <div class="card-title"><a href="https://edge0.ai/blog/introducing-edge0-145b-frontier-ai-capabilities-on-your-own-computer" target="_blank">Edge0-145B: an open 145B mixture-of-experts model built to run on a laptop</a></div>
+  <div class="card-body">
+    <p>Edge0 has open-sourced Edge0-145B and Edge0-120B together with its inference framework. It reports 29 GB peak memory, 1,100+ tokens/s prefill and 80+ tokens/s decode on a compatible laptop such as a MacBook Pro, with 128K–256K context. Only about 10B parameters are active per step, and each group of 64 experts shares two large matrices, with each expert keeping only a small set of its own parameters.</p>
+    <p>The engine spreads the model across three tiers: "hot" experts stay in GPU memory, an expert library of about 40 GB lives in system RAM, and roughly 48 GB of vocabulary data sits on SSD and is read on demand, with CPU and GPU working in parallel and speculative decoding on top. On Edge0's own evaluations the 145B scores 64.6 on DeepSWE 1.1 and 90.4 on GPQA-Diamond; independent numbers have yet to appear.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag story">Research · Nov 12 · 338 points on HN</div>
+  <div class="card-title"><a href="https://unemploymentlabs.com/checkpoint-forensics" target="_blank">Checkpoint forensics: six Chinese frontier models carry the numerical fingerprint of Nvidia Blackwell</a></div>
+  <div class="card-body">
+    <p>Will DePue's Unemployment Labs report recovers traces of each model's initial weights from published checkpoints, then searches for the GPU configuration and seed that reproduce them. It finds that DeepSeek-V4-Flash, DeepSeek-V4-Pro, Kimi K3, Kimi K3.1-Pro, MiniMax-M3 and Ant Group's Ling-3.1-flash match Blackwell parts (148-SM B200/B300 or 152-SM GB200/GB300), while earlier models from the same labs match Hopper. The newest Qwen, GLM, Tencent, Xiaomi and StepFun models still read as Hopper-trained.</p>
+    <p>The method agreed with the developer's disclosed hardware for all 24 models where that is public, and the reported matches range from 49 to 1,385 sigma against an expected chance ceiling of about 8. The authors are careful about the limits: the fingerprint shows which hardware initialized the weights, not where the chips were or whether export controls were broken. They estimate the two largest runs used roughly 3,000–4,500 Blackwell GPUs for two to three months.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag story">Outage · Nov 13 · 434 points on HN</div>
+  <div class="card-title"><a href="https://status.claude.com/incidents/nn11wk485zfn" target="_blank">Two-hour authentication outage hits claude.ai, Claude Code and the Claude Console</a></div>
+  <div class="card-body">
+    <p>Anthropic's status page logged an issue with users authenticating to Claude.ai and Claude Code from 09:58 UTC, a fix deployed at 11:05 and resolution at 11:58. Claude Cowork and platform.claude.com were also affected. It landed the same day as a Microsoft 365 outage that had passed the 12-hour mark, and both threads sat on the Hacker News front page together.</p>
+  </div>
+</div>
+
+<div class="section-label releases">🚀 New Releases &amp; Updates</div>
+
+<div class="card">
+  <div class="tag new">Model · Nov 12 · 554 points on HN</div>
+  <div class="card-title"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/" target="_blank">Gemini 4 Hydrogen, plus an Orchestrator that hands work between Carbon and Hydrogen mid-task</a></div>
+  <div class="card-body">
+    <p>Hydrogen is the fast member of the Gemini 4 family, priced flat across its 1M-token context at $1.50 input and $7.50 output per million tokens. Google says it scores 51 on the Artificial Analysis Intelligence Index at its default high thinking level (54 at the new xhigh), edging Argon's 50, and reaches 57% on Terminal-Bench 4.1 versus 18.2% for Gemini 3.8 Flash. It becomes the free-tier model and will power AI features in Google Search.</p>
+    <p>The <a href="https://antigravity.google/blog/gemini-4-hydrogen-in-google-antigravity/" target="_blank">Antigravity post</a> introduces Orchestrator, which rejects static "pick a model from the first prompt" routing: Carbon plans in a read-only phase, Hydrogen executes edits and tests, and control returns to Carbon when Hydrogen hits friction. Google reports near-Carbon success with 24% less quota and 19% faster completion. Simon Willison <a href="https://simonwillison.net/" target="_blank">notes</a> Hydrogen is only a 25% discount on Carbon and Argon until their prices double on December 1, and remains 15x the price of Claude Haiku 5.5 and GPT-6 Luna.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag tool">Inference · Nov 13</div>
+  <div class="card-title"><a href="https://huggingface.co/blog/ggml-org/llama-cpp-v1" target="_blank">llama.cpp and ggml reach v1.0.0, with semantic versioning, FP8 KV caches and an expert cache</a></div>
+  <div class="card-body">
+    <p>After three and a half years, the ggml-org team is committing to semantic versioning: breaking changes to the public C API will now require a major-version bump. The <a href="https://github.com/ggml-org/llama.cpp/releases" target="_blank">release notes</a> remove 35 deprecated functions and promote the NextN/speculative API into <code>llama.h</code>.</p>
+    <p>The feature list is substantial: FP8 KV caches (<code>-ctk/-ctv f8_e4m3</code>), a host-memory MoE expert cache with a configurable CPU share for misses, new architectures including Kimi-K3.1-Pro, Fish Audio's drama-3 TTS, an OpenAI-compatible <code>/v1/audio/speech</code> endpoint in llama-server, and server hardening against SSRF, CORS and DNS-rebinding issues. The project says it supports more than 150 architecture variants.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag new">Agentic commerce · Nov 13</div>
+  <div class="card-title"><a href="https://openai.com/index/introducing-chatgpt-wallet/" target="_blank">ChatGPT Wallet lets agents pay with network tokens instead of card numbers</a></div>
+  <div class="card-body">
+    <p>Built with American Express, Mastercard and Visa, the wallet has the user approve every purchase (items, total, card) with a biometric check, after which the payment network issues a token in place of the real card details. Card rewards and dispute protections carry over, and the business remains merchant of record for pricing, fulfilment and returns. It is rolling out to US ChatGPT Pro subscribers through OpenAI's dots.</p>
+    <p>Alongside it, OpenAI published a Commerce Partner Playbook urging merchants to verify Web Bot Auth signed requests at the CDN or firewall, upload product feeds, work with fraud providers (Forter, Riskified, Sardine, Signifyd) so agent purchases are not declined, and optionally expose WebMCP tools. OpenAI says it expects pre-approved, rule-bounded purchases later.</p>
+  </div>
+</div>
+
+<div class="section-label reading">📖 Also Worth Reading</div>
+
+<div class="card">
+  <div class="tag read">Agents · Nov 12 · 219 points on HN</div>
+  <div class="card-title"><a href="https://brave.com/blog/search-api-agentic-payments/" target="_blank">Brave Search API accepts per-request agent payments over x402</a></div>
+  <div class="card-body">
+    <p>An unpaid request now returns HTTP 402 with the price; the agent signs a USDC payment on Base, retries, and gets results plus an on-chain receipt. No account or API key is needed, and LLM Context and web search both cost $0.005 per request. Brave suggests Stripe's Purl CLI wallet as the easiest client. Together with ChatGPT Wallet, it shows two different answers arriving the same week to how agents pay: stablecoin micropayments per call versus tokenized cards with human approval.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag read">Edge inference · on HN Nov 12 · 451 points</div>
+  <div class="card-title"><a href="https://github.com/hyperionaidev/smolmaxxing/" target="_blank">smolmaxxing: a 16B MoE on a TV box with 1 GB usable RAM, an 80B MoE on a mid-range phone</a></div>
+  <div class="card-body">
+    <p>A set of llama.cpp patches that runs Ling-mini-2.0 (16B) at 5.1 tok/s on a Xiaomi TV Box and Qwen3-Next-80B-A3B at 2.6–3.1 tok/s on a OnePlus Nord CE 2, with every figure measured on-device. The tricks overlap with Edge0's: keep popular experts in RAM, page the rest from flash with next-layer prefetch, and drop rarely used vocabulary rows. The lab notebook documents 165 experiments, failures included.</p>
+  </div>
+</div>
+
+<div class="section-label flip">🛠️ Flip Tech Watch</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Show HN Nov 12</div>
+  <div class="card-title"><a href="https://github.com/KoljaB/RealtimeVAD" target="_blank">RealtimeVAD: end-of-speech about 100 ms before Silero, at the price of many more false alarms</a></div>
+  <div class="card-body">
+    <p>The MIT-licensed library, from the developer behind RealtimeSTT and RealtimeTTS, keeps Silero VAD for deciding what is speech but adds an energy check every 10 ms against the room's noise floor and the speaker's own level. Its <code>pause</code> event fires a median 100 ms before Silero's probability drops, and 206 ms before Silero's VADIterator reports the end, measured on 3,279 real voice-assistant turns. The author is explicit about the trade: <code>pause</code> fires about ten times as often as Silero, so it is meant to start cancellable work, while <code>end</code> (0.24 s after speech-off) closes the turn. It runs on one CPU thread with numpy and onnxruntime, ships a drop-in <code>VADIterator</code> replacement and a LiveKit Agents plugin, and is still alpha (0.0.5).</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> Turn-taking latency on support calls starts with endpointing, so this touches every voice-agent turn. The cheap path is speculative work on <code>pause</code>: finalise the partial transcript and start the LLM call or a cached KB lookup, then cancel if the caller keeps talking. Caveats: the README notes the lead disappears on noisy, quiet lines, which describes plenty of phone audio at 8 kHz, and the library expects 16 kHz input. What to test first: replay a set of recorded Flip calls through both VADs, measuring lead time and how often speculative LLM calls get cancelled, before touching the live turn detector.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Nov 13</div>
+  <div class="card-title"><a href="https://openai.com/index/introducing-chatgpt-wallet/" target="_blank">Agent-placed orders are about to show up in ecommerce clients' support queues</a></div>
+  <div class="card-body">
+    <p>ChatGPT Wallet (see "New Releases") routes purchases through merchants' existing checkouts with network tokens, and OpenAI's playbook leaves customer service and returns with the business. Brave's x402 launch the day before shows the same pressure from the API side.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> For retail clients, calls will start to include "my agent bought this" cases: orders the caller did not personally click through, token-based card details that do not match the card number the caller reads out, and agent-driven declines or cancellations. Order-lookup and returns workflows may need to tolerate those mismatches, and an intent label for agent-placed orders would show whether volume is real. Caveat: rollout is limited to US Pro subscribers, so this is a watch item; the first step is checking whether client order data exposes any marker for agent-placed purchases.</p>
+  </div>
+</div>
+
+<div class="section-label lesson">🧠 Today's Lesson</div>
+<div class="lesson-card">
+  <div class="lesson-title">Endpointing: why a voice agent's response time starts with deciding the caller has stopped talking</div>
+  <div class="lesson-body">
+    <p>A voice agent's pipeline (final transcript, LLM call, text-to-speech) cannot start until something declares the user's turn over. That decision is <strong>endpointing</strong>, and it is usually the single largest fixed cost in perceived latency.</p>
+    <p>A voice activity detector (VAD) such as Silero outputs a speech probability for each short audio frame. The naive rule is "end of turn once probability stays below a threshold for N milliseconds of silence." N sets the trade-off: 550 ms of required silence avoids cutting off people who pause mid-sentence, but every reply then begins at least half a second late; 250 ms feels snappy but interrupts callers who hesitate, which is worse.</p>
+    <p>The way out is to separate a <strong>tentative</strong> signal from a <strong>final</strong> one. A fast detector fires early on any drop in audio energy, and the system treats that as a hint: it finalises the transcript and starts the LLM call <em>speculatively</em>. If speech resumes, the work is cancelled; if the final end-of-turn arrives, the response is already partly generated. False alarms cost a wasted LLM request rather than an interruption, which is why RealtimeVAD can accept ten times as many speech-off signals as Silero. The technique only pays off if the LLM call, and any TTS already started, can be cancelled cleanly and cheaply.</p>
+  </div>
+</div>
+
+<!-- ARCHIVE SIDEBAR -->
+<style>
+  .arc-btn { position: fixed; top: 18px; right: 18px; z-index: 200; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 6px 11px; font-size: 12px; color: var(--muted); cursor: pointer; display: flex; align-items: center; gap: 6px; user-select: none; transition: border-color 0.15s, color 0.15s; font-family: inherit; }
+  .arc-btn:hover { border-color: #3a4060; color: var(--text); }
+  .arc-overlay { display: none; position: fixed; inset: 0; z-index: 198; background: rgba(0,0,0,0.45); }
+  .arc-overlay.open { display: block; }
+  .arc-panel { position: fixed; top: 0; right: 0; height: 100vh; width: 200px; background: var(--surface); border-left: 1px solid var(--border); z-index: 199; padding: 56px 14px 24px; overflow-y: auto; transform: translateX(100%); transition: transform 0.22s ease; }
+  .arc-panel.open { transform: translateX(0); }
+  .arc-panel-title { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; padding-left: 4px; }
+  .arc-item { display: block; padding: 7px 8px; border-radius: 5px; font-size: 13px; color: var(--muted); text-decoration: none; margin-bottom: 2px; transition: background 0.1s, color 0.1s; }
+  .arc-item:hover { background: #1e2333; color: var(--text); }
+  .arc-item.current { background: rgba(91,142,240,0.12); color: var(--accent); font-weight: 600; }
+  .arc-close { position: absolute; top: 14px; right: 14px; background: none; border: none; color: var(--muted); cursor: pointer; font-size: 18px; line-height: 1; padding: 4px; }
+  .arc-close:hover { color: var(--text); }
+</style>
+<div class="arc-overlay" id="arcOverlay" onclick="arcClose()"></div>
+<div class="arc-panel" id="arcPanel">
+  <button class="arc-close" onclick="arcClose()">&#x2715;</button>
+  <div class="arc-panel-title">Past Issues</div>
+  <div id="arcList"><span style="color:var(--muted);font-size:12px">Loading…</span></div>
+</div>
+<button class="arc-btn" onclick="arcToggle()">
+  <svg width="13" height="11" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="0" y1="1" x2="18" y2="1"/><line x1="0" y1="7" x2="18" y2="7"/><line x1="0" y1="13" x2="18" y2="13"/></svg>
+  Past issues
+</button>
+<script>
+(function(){
+  var PAD = function(n){return String(n).padStart(2,'0');};
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var DAYS   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var current = window.location.pathname.split('/').pop().replace(/\.html$/,'');
+  var found = [], tasks = [];
+  for(var i=0;i<45;i++){
+    (function(offset){
+      var d = new Date(); d.setDate(d.getDate()-offset);
+      var s = d.getFullYear()+'-'+PAD(d.getMonth()+1)+'-'+PAD(d.getDate());
+      tasks.push(fetch('./'+s+'.html',{method:'HEAD'}).then(function(r){if(r.ok)found.push({s:s,d:new Date(d)});}).catch(function(){}));
+    })(i);
+  }
+  Promise.all(tasks).then(function(){
+    found.sort(function(a,b){return b.d-a.d;});
+    var html='';
+    found.forEach(function(f){
+      var label=DAYS[f.d.getDay()]+', '+MONTHS[f.d.getMonth()]+' '+f.d.getDate();
+      var cls='arc-item'+(f.s===current?' current':'');
+      html+='<a class="'+cls+'" href="./'+f.s+'.html">'+label+'</a>';
+    });
+    document.getElementById('arcList').innerHTML=html||'<span style="color:var(--muted);font-size:12px">None found</span>';
+  });
+})();
+function arcToggle(){
+  var p=document.getElementById('arcPanel'),o=document.getElementById('arcOverlay');
+  var open=p.classList.contains('open');
+  if(open){arcClose();}else{p.classList.add('open');o.classList.add('open');}
+}
+function arcClose(){
+  document.getElementById('arcPanel').classList.remove('open');
+  document.getElementById('arcOverlay').classList.remove('open');
+}
+</script>
+</body>
+</html>
