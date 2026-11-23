@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Daily Dump — November 23, 2026</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #161b27; --surface2: #1c2233; --border: #252d3d;
+    --text: #e2e8f0; --muted: #7a8499; --accent: #5b8ef0; --accent2: #7c6af5;
+    --green: #4ade80; --orange: #fb923c; --red: #f87171; --yellow: #facc15;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    font-size: 15px; line-height: 1.65; max-width: 740px; margin: 0 auto; padding: 48px 24px 80px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { margin-bottom: 40px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+  .header-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+  .header-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border-left: 2px solid var(--border); padding-left: 10px; margin-bottom: 16px; margin-top: 40px; }
+  .section-label.hot { color: var(--orange); border-color: rgba(251,146,60,0.4); }
+  .section-label.releases { color: var(--green); border-color: rgba(74,222,128,0.4); }
+  .section-label.horizon { color: var(--accent2); border-color: rgba(124,106,245,0.4); }
+  .section-label.reading { color: var(--yellow); border-color: rgba(250,204,21,0.4); }
+  .section-label.lesson { color: var(--accent); border-color: rgba(91,142,240,0.3); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin-bottom: 12px; }
+  .card:hover { border-color: #3a4060; }
+  .card-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+  .card-title a { color: var(--text); }
+  .card-title a:hover { color: var(--accent); text-decoration: none; }
+  .card-body { font-size: 13.5px; color: #b0bac9; line-height: 1.65; }
+  .card-body p { margin-bottom: 8px; }
+  .card-body p:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; border-radius: 4px; padding: 2px 7px; margin-bottom: 8px; }
+  .tag.new { background: rgba(74,222,128,0.12); color: var(--green); }
+  .tag.hot { background: rgba(251,146,60,0.12); color: var(--orange); }
+  .tag.tool { background: rgba(91,142,240,0.12); color: var(--accent); }
+  .tag.story { background: rgba(248,113,113,0.12); color: var(--red); }
+  .tag.read { background: rgba(250,204,21,0.1); color: var(--yellow); }
+  .lesson-card { background: linear-gradient(135deg, #131825 0%, #161d2e 100%); border: 1px solid rgba(91,142,240,0.2); border-radius: 8px; padding: 22px 24px; }
+  .lesson-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.4; }
+  .lesson-body { font-size: 14px; color: #cdd3db; line-height: 1.75; }
+  .lesson-body p { margin-bottom: 12px; }
+  .lesson-body p:last-child { margin-bottom: 0; }
+  .lesson-body code, .card-body code { background: #1e2540; border-radius: 3px; padding: 1px 5px; font-size: 12.5px; color: #a5b4fc; font-family: 'SF Mono', 'Fira Code', monospace; }
+  .lesson-body strong { color: var(--text); font-weight: 600; }
+  .section-label.flip { color: #22d3ee; border-color: rgba(34,211,238,0.4); }
+  .tag.flip { background: rgba(34,211,238,0.12); color: #22d3ee; }
+  .flip-angle { border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 4px; color: #cdd3db; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-label">AI Daily Dump</div>
+  <h1>Monday, November 23, 2026</h1>
+  <div class="header-sub">Nvidia's board reinstates Jensen Huang, Z.ai and Thinking Machines bet on looped transformers, canary tokens expose leaking inference providers, and OpenAI proposes perplexity as a shared safety yardstick</div>
+</div>
+
+<div class="section-label hot">🔥 What's Hot Right Now</div>
+
+<div class="card">
+  <div class="tag story">Industry · Nov 23 · 806 points on HN</div>
+  <div class="card-title"><a href="https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director" target="_blank">Nvidia's board unanimously reinstates Jensen Huang as CEO</a></div>
+  <div class="card-body">
+    <p>Nvidia says Huang returns as President, CEO and board member effective immediately, after a series of meetings left the board "satisfied" with his candor and ability to lead. The board says it received input from senior levels of the US government and, on that basis, is confident his reinstatement poses no national security risk. Colette Kress, who served as interim CEO, continues as CFO, and Harvey Jones remains board chair.</p>
+    <p>The independent committee investigating reports that Huang was the target of a foreign intelligence effort will proceed to conclusion. Nvidia has also formed a National Security and Export Control Committee and is hiring a new Chief Compliance Officer. The Hacker News thread passed 1,900 comments within two hours.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag hot">Math &amp; AI · Nov 20 (3 days old) · still dominating HN</div>
+  <div class="card-title"><a href="https://johncarlosbaez.wordpress.com/2026/11/22/masullo-on-the-riemann-hypothesis/" target="_blank">Two claimed proofs of the Riemann Hypothesis: 17 million lines of Claude-written Lean, and 940 human-written pages</a></div>
+  <div class="card-body">
+    <p>On November 20, Levent Alpöge announced a proof developed with Claude that exists mainly as 17 million lines of Lean, and Ravi Vakil posted Alessandro Masullo's 940-page manuscript, which Vakil says Brian Conrad has been reviewing for months. Both target the Generalized Riemann Hypothesis. John Baez's post sketches Masullo's trace-formula strategy and the objections raised so far, and stresses that his account is tentative.</p>
+    <p>The scale of the formal proof is its own story. A <a href="https://micjm.com/blog/yes-17m-lines-of-lean-is-a-lot/" target="_blank">survey of published Lean projects</a> finds no human-written famous proof in Mathlib anywhere near that size; the closest comparisons are other AI-built efforts, including Anthropic's 27-million-line Fermat's Last Theorem formalization, roughly 450 times longer than the human project it builds on.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag story">Security · Nov 22 · 291 points on HN</div>
+  <div class="card-title"><a href="https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/" target="_blank">Canary-token study finds compromised inference providers; OpenRouter drops three and pulls 125 endpoints from zero data retention</a></div>
+  <div class="card-body">
+    <p>Dragos researchers led by HD Moore <a href="https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens" target="_blank">report</a> sending about two million prompts seeded with unique URLs and canary AWS credentials to AI services between July and November. They say they found evidence that at least three hosting providers were breached, that resellers on an inference marketplace could view and retain customer prompts through standard logging, and that some providers ignored privacy settings, including prompts sent to US-based providers that surfaced at Chinese AI organizations.</p>
+    <p>OpenRouter says none of the findings involved a breach of OpenRouter itself. It has off-boarded three providers, removed 125 endpoints from ZDR eligibility, notified affected customers, and is adapting the researchers' method into ongoing checks, including verification of network paths for forwarding to third parties. Atlas Cloud, Novita, Phala and Together have posted incident notices; Together's covers prompt leakage for requests in June and July 2026.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag hot">Research · Nov 22 · 665 points on HN</div>
+  <div class="card-title"><a href="https://openai.com/index/perplexity-and-intelligence/" target="_blank">OpenAI publishes its internal perplexity curve and proposes industry limits pegged to it</a></div>
+  <div class="card-body">
+    <p>Chief Scientist Jakub Pachocki argues that held-out perplexity is the most durable measure of pretraining progress and discloses OpenAI's own figures: log-perplexity of about 0.99 for GPT-3.5, about 0.91 for GPT-4, and below 0.8 for models showing what he calls transformative capability in cybersecurity and mathematics. A model at about 0.76 began producing what he describes as groundbreaking results on open math problems.</p>
+    <p>He expects further transformative capabilities around 0.68–0.70, warns that AI-driven pretraining research could accelerate "as soon as 2027", and proposes shared, perplexity-based limits that labs would not cross until monitoring reaches a concrete milestone, such as a successor to chain-of-thought monitors.</p>
+  </div>
+</div>
+
+<div class="section-label releases">🚀 New Releases &amp; Updates</div>
+
+<div class="card">
+  <div class="tag new">Model · Nov 23 · 788 points on HN</div>
+  <div class="card-title"><a href="https://z.ai/blog/glm-5.4" target="_blank">GLM-5.4: Z.ai converts a 750B model into a loop transformer</a></div>
+  <div class="card-body">
+    <p>Instead of pre-training a looped model from scratch, Z.ai took the GLM-5 base and, through continued training, made 28 of its layers run twice with shared weights. It claims the result performs comparably to 2T–3T-parameter models. Three changes made this practical: per-token gates that control how much each pass writes back to the residual stream, a hybrid KV cache in which the second pass reuses the first pass's sparse KV and keeps only its own sliding window, and reuse of the first pass's sparse-attention indices.</p>
+    <p>In a 30B iso-parameter ablation, about 10% more training compute gave clear gains, largest in math, science and long context, while output length on GPQA-Diamond and MMLU-Pro fell 10–14%. Z.ai reports up to 200 tokens/s off-peak and 70–80 at peak, and acknowledges a tendency toward overly long "marathon thinking". It is live in the GLM Coding Plan, ZCode and Z.ai Chat now.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag new">Open weights · Nov 20 (3 days old) · #1 trending on Hugging Face</div>
+  <div class="card-title"><a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini" target="_blank">Inkling 2 Mini: Thinking Machines' Apache-2.0 looped MoE fits in about 20 GB</a></div>
+  <div class="card-body">
+    <p>The multimodal model has 26.4B parameters with 3.4B active: 24 decoder layers with 128-expert MoE feed-forwards (8 routed per token), of which the middle 12 run three times with shared weights, giving 48 layer applications per token. The model card counts each extra pass as about 1.0B effective active parameters, or 5.4B in total, and lists a 1M-token context window.</p>
+    <p>The checkpoint ships in mixed NVFP4/MXFP8 at about 20 GB, with stated support for a single DGX Spark or Apple silicon with 32 GB or more, and day-one support in vLLM, SGLang, llama.cpp, Ollama and Unsloth. It has passed 5,300 likes, and Unsloth's GGUF build is the second-most trending model on the Hub.</p>
+  </div>
+</div>
+
+<div class="section-label horizon">🔭 On the Horizon</div>
+
+<div class="card">
+  <div class="tag tool">Announced · Nov 23</div>
+  <div class="card-title"><a href="https://z.ai/blog/glm-5.4" target="_blank">GLM-5.4 API and open weights to follow, with a "significantly larger" looped model next</a></div>
+  <div class="card-body">
+    <p>Z.ai lists the GLM-5.4 API as coming soon and says it plans to release the weights after completing safety hardening. It is also working on adaptive compute, where harder tokens get more loop iterations, and says its next, significantly larger model "will be ready soon". No dates are given.</p>
+  </div>
+</div>
+
+<div class="section-label reading">📖 Also Worth Reading</div>
+
+<div class="card">
+  <div class="tag read">Engineering · Nov 21 · via Simon Willison</div>
+  <div class="card-title"><a href="https://simonwillison.net/2026/Nov/21/muru/" target="_blank">Muru: mod_wsgi's creator builds an AI-assisted Rust server for Python apps, in public</a></div>
+  <div class="card-body">
+    <p>Graham Dumpleton, who started mod_wsgi 20 years ago, has published nearly 20 detailed posts in three weeks on Muru, a Rust server for ASGI and WSGI apps covering import-once-fork-many workers, canaries without a service mesh, scaling to zero and in-page tracing. Simon Willison highlights Dumpleton's point that the AI does much of the surface work, while deciding what is not yet good enough still relies on two decades of production experience.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag read">Local AI · Nov 22 · 681 points on HN</div>
+  <div class="card-title"><a href="https://www.gpupartner.com/blog/beginners-guide-local-ai-inkling-qwen-unsloth" target="_blank">A beginner's guide to a household LLM server with Unsloth Desktop, Qwen and Inkling</a></div>
+  <div class="card-body">
+    <p>The walkthrough runs Qwen3.8-27B at 4-bit with a 128K context on an RTX 5090 under Windows, then enables LAN access so the whole house can use it, with no terminal required. Its VRAM tiers are a useful quick reference: 9B–12B models at 8–12 GB, MoE models such as Inkling 2 Mini and Qwen3.6-35B at 16 GB and up, and 27B–35B dense models with long context at 32 GB.</p>
+  </div>
+</div>
+
+<div class="section-label flip">🛠️ Flip Tech Watch</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Nov 22 (Dragos report Nov 19)</div>
+  <div class="card-title"><a href="https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens" target="_blank">Canary tokens as a standing test of whether LLM providers honor zero data retention</a></div>
+  <div class="card-body">
+    <p>Dragos's method is simple: put unique, never-used URLs and credentials in prompts and watch for anyone touching them. Over five months it surfaced provider breaches, reseller prompt harvesting and ignored retention settings, and OpenRouter is now building the same checks into its own platform (see the security item above).</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> call transcripts sent for intent classification, KB answers and post-call QA carry customer names, order numbers and addresses, so every inference hop is part of the data-handling promise made to retail clients. Two steps follow: map which production and QA paths pass through routers or marketplaces rather than first-party APIs, and run a low-volume canary job that sends synthetic calls with unique URLs through each provider and alerts on any hit. A canary only catches leaks that someone acts on, so it complements contractual ZDR terms rather than proving them.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Nov 20</div>
+  <div class="card-title"><a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini" target="_blank">Inkling 2 Mini as a self-hosted candidate for KB answers and post-call QA</a></div>
+  <div class="card-body">
+    <p>An Apache-2.0 model with 3.4B active parameters, a 1M-token context and a 20 GB checkpoint that vLLM and SGLang already serve is small enough to run on hardware Flip controls (details in the release card above).</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> self-hosting would keep transcripts in-house for batch work such as post-call QA scoring, escalation-reason tagging and KB-gap mining, where the long context can take an entire call plus KB in one prompt. For the live voice path, the looped layers mean each token costs about 5.4B effective active parameters, so latency needs measuring rather than assuming. What to test first: intent accuracy and time-to-first-token on a set of escalated calls against the current hosted model.</p>
+  </div>
+</div>
+
+<div class="section-label lesson">🧠 Today's Lesson</div>
+
+<div class="lesson-card">
+  <div class="lesson-title">Looped transformers: buying depth with compute instead of parameters</div>
+  <div class="lesson-body">
+    <p>A standard transformer runs each layer once per token, so its depth is fixed by its parameter count. A <strong>looped</strong> (weight-shared, recurrent-depth) transformer runs a block of layers several times, feeding the refined hidden state back in. Inkling 2 Mini has 24 layers of weights but performs 48 layer applications per token; GLM-5.4 runs 28 of its layers twice.</p>
+    <p>The trade is memory for compute. Extra passes add <strong>no weights</strong>, so the model fits in the same VRAM, but each pass costs another round of matrix multiplies, which is why Inkling's card counts 3.4B active parameters yet 5.4B "effective" ones. Z.ai's argument is that knowledge-heavy tasks need more parameters while long reasoning chains need more computation per token, and looping supplies the second without the first.</p>
+    <p>The hidden cost is the <strong>KV cache</strong>. If every pass keeps its own keys and values, cache memory multiplies by the loop count, which hurts most at long context. GLM-5.4 lets the second pass reuse the first pass's KV and keep only a small sliding window of its own, so an extra loop costs one window rather than a full context's worth.</p>
+    <p>Two more details matter. Writing each pass's output straight back makes activations blow up, so GLM-5.4 gates how much each pass updates the residual stream. And looped models trained from scratch have trailed unshared models at equal compute, which is why Z.ai converted a pretrained base instead. The open problem is <strong>adaptive depth</strong>: giving hard tokens more loops and easy tokens fewer.</p>
+  </div>
+</div>
+
+<!-- ARCHIVE SIDEBAR -->
+<style>
+  .arc-btn { position: fixed; top: 18px; right: 18px; z-index: 200; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 6px 11px; font-size: 12px; color: var(--muted); cursor: pointer; display: flex; align-items: center; gap: 6px; user-select: none; transition: border-color 0.15s, color 0.15s; font-family: inherit; }
+  .arc-btn:hover { border-color: #3a4060; color: var(--text); }
+  .arc-overlay { display: none; position: fixed; inset: 0; z-index: 198; background: rgba(0,0,0,0.45); }
+  .arc-overlay.open { display: block; }
+  .arc-panel { position: fixed; top: 0; right: 0; height: 100vh; width: 200px; background: var(--surface); border-left: 1px solid var(--border); z-index: 199; padding: 56px 14px 24px; overflow-y: auto; transform: translateX(100%); transition: transform 0.22s ease; }
+  .arc-panel.open { transform: translateX(0); }
+  .arc-panel-title { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; padding-left: 4px; }
+  .arc-item { display: block; padding: 7px 8px; border-radius: 5px; font-size: 13px; color: var(--muted); text-decoration: none; margin-bottom: 2px; transition: background 0.1s, color 0.1s; }
+  .arc-item:hover { background: #1e2333; color: var(--text); }
+  .arc-item.current { background: rgba(91,142,240,0.12); color: var(--accent); font-weight: 600; }
+  .arc-close { position: absolute; top: 14px; right: 14px; background: none; border: none; color: var(--muted); cursor: pointer; font-size: 18px; line-height: 1; padding: 4px; }
+  .arc-close:hover { color: var(--text); }
+</style>
+<div class="arc-overlay" id="arcOverlay" onclick="arcClose()"></div>
+<div class="arc-panel" id="arcPanel">
+  <button class="arc-close" onclick="arcClose()">&#x2715;</button>
+  <div class="arc-panel-title">Past Issues</div>
+  <div id="arcList"><span style="color:var(--muted);font-size:12px">Loading…</span></div>
+</div>
+<button class="arc-btn" onclick="arcToggle()">
+  <svg width="13" height="11" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="0" y1="1" x2="18" y2="1"/><line x1="0" y1="7" x2="18" y2="7"/><line x1="0" y1="13" x2="18" y2="13"/></svg>
+  Past issues
+</button>
+<script>
+(function(){
+  var PAD = function(n){return String(n).padStart(2,'0');};
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var DAYS   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var current = window.location.pathname.split('/').pop().replace(/\.html$/,'');
+  var found = [], tasks = [];
+  for(var i=0;i<45;i++){
+    (function(offset){
+      var d = new Date(); d.setDate(d.getDate()-offset);
+      var s = d.getFullYear()+'-'+PAD(d.getMonth()+1)+'-'+PAD(d.getDate());
+      tasks.push(fetch('./'+s+'.html',{method:'HEAD'}).then(function(r){if(r.ok)found.push({s:s,d:new Date(d)});}).catch(function(){}));
+    })(i);
+  }
+  Promise.all(tasks).then(function(){
+    found.sort(function(a,b){return b.d-a.d;});
+    var html='';
+    found.forEach(function(f){
+      var label=DAYS[f.d.getDay()]+', '+MONTHS[f.d.getMonth()]+' '+f.d.getDate();
+      var cls='arc-item'+(f.s===current?' current':'');
+      html+='<a class="'+cls+'" href="./'+f.s+'.html">'+label+'</a>';
+    });
+    document.getElementById('arcList').innerHTML=html||'<span style="color:var(--muted);font-size:12px">None found</span>';
+  });
+})();
+function arcToggle(){
+  var p=document.getElementById('arcPanel'),o=document.getElementById('arcOverlay');
+  var open=p.classList.contains('open');
+  if(open){arcClose();}else{p.classList.add('open');o.classList.add('open');}
+}
+function arcClose(){
+  document.getElementById('arcPanel').classList.remove('open');
+  document.getElementById('arcOverlay').classList.remove('open');
+}
+</script>
+</body>
+</html>
