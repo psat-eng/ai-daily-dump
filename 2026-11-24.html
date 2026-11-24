@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Daily Dump — November 24, 2026</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #161b27; --surface2: #1c2233; --border: #252d3d;
+    --text: #e2e8f0; --muted: #7a8499; --accent: #5b8ef0; --accent2: #7c6af5;
+    --green: #4ade80; --orange: #fb923c; --red: #f87171; --yellow: #facc15;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    font-size: 15px; line-height: 1.65; max-width: 740px; margin: 0 auto; padding: 48px 24px 80px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { margin-bottom: 40px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+  .header-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+  .header-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border-left: 2px solid var(--border); padding-left: 10px; margin-bottom: 16px; margin-top: 40px; }
+  .section-label.hot { color: var(--orange); border-color: rgba(251,146,60,0.4); }
+  .section-label.releases { color: var(--green); border-color: rgba(74,222,128,0.4); }
+  .section-label.horizon { color: var(--accent2); border-color: rgba(124,106,245,0.4); }
+  .section-label.reading { color: var(--yellow); border-color: rgba(250,204,21,0.4); }
+  .section-label.lesson { color: var(--accent); border-color: rgba(91,142,240,0.3); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin-bottom: 12px; }
+  .card:hover { border-color: #3a4060; }
+  .card-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+  .card-title a { color: var(--text); }
+  .card-title a:hover { color: var(--accent); text-decoration: none; }
+  .card-body { font-size: 13.5px; color: #b0bac9; line-height: 1.65; }
+  .card-body p { margin-bottom: 8px; }
+  .card-body p:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; border-radius: 4px; padding: 2px 7px; margin-bottom: 8px; }
+  .tag.new { background: rgba(74,222,128,0.12); color: var(--green); }
+  .tag.hot { background: rgba(251,146,60,0.12); color: var(--orange); }
+  .tag.tool { background: rgba(91,142,240,0.12); color: var(--accent); }
+  .tag.story { background: rgba(248,113,113,0.12); color: var(--red); }
+  .tag.read { background: rgba(250,204,21,0.1); color: var(--yellow); }
+  .lesson-card { background: linear-gradient(135deg, #131825 0%, #161d2e 100%); border: 1px solid rgba(91,142,240,0.2); border-radius: 8px; padding: 22px 24px; }
+  .lesson-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.4; }
+  .lesson-body { font-size: 14px; color: #cdd3db; line-height: 1.75; }
+  .lesson-body p { margin-bottom: 12px; }
+  .lesson-body p:last-child { margin-bottom: 0; }
+  .lesson-body code, .card-body code { background: #1e2540; border-radius: 3px; padding: 1px 5px; font-size: 12.5px; color: #a5b4fc; font-family: 'SF Mono', 'Fira Code', monospace; }
+  .lesson-body strong { color: var(--text); font-weight: 600; }
+  .section-label.flip { color: #22d3ee; border-color: rgba(34,211,238,0.4); }
+  .tag.flip { background: rgba(34,211,238,0.12); color: #22d3ee; }
+  .flip-angle { border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 4px; color: #cdd3db; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-label">AI Daily Dump</div>
+  <h1>Tuesday, November 24, 2026</h1>
+  <div class="header-sub">Anthropic posts an AI-discovered, unreviewed proof that VP ≠ VNP, GPT-6.2 Astra identifies the artist behind an anonymous 1808 sketchbook, Claude Ship carries pull requests from review to approval, and the Gemini API starts billing only for the slices of a file it reads</div>
+</div>
+
+<div class="section-label hot">🔥 What's Hot Right Now</div>
+
+<div class="card">
+  <div class="tag story">Math &amp; AI · Nov 23 · 348 points on HN</div>
+  <div class="card-title"><a href="https://github.com/anthropics/formal-math/tree/main/vp-vnp" target="_blank">Anthropic quietly publishes a Claude-discovered proof that VP ≠ VNP over every field</a></div>
+  <div class="card-body">
+    <p>A new folder in Anthropic's formal-math repository claims that, over every field, circuits for the Hamiltonian cycle polynomial, and for the permanent outside characteristic 2, need more than m<sup>c(log m)^(1/3)</sup> gates for all large m, with the same bound holding for approximating circuits. That separates Valiant's algebraic classes VP and VNP, the algebraic analogue of P vs NP. The README states plainly that the result does not settle P vs NP.</p>
+    <p>According to the README, the result was discovered by an internal research Claude model, both the paper and its Lean 4 formalization were written by AI models, and no human mathematician has checked the proof. The statement file imports only Mathlib, and CI re-checks the proofs with a second, independently written kernel (nanoda). The authors caution that Lean verifies the proofs but nothing mechanically confirms the statement file says what the paper claims. It landed with no announcement, days after the two claimed Riemann Hypothesis proofs.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag hot">Research agents · Nov 24</div>
+  <div class="card-title"><a href="https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical" target="_blank">GPT-6.2 Astra names the creator of an anonymous 1808 sketchbook in 22 minutes</a></div>
+  <div class="card-body">
+    <p>Historian Mark Humphries reports that GPT-6.2 Astra, with minimal prompting and only public sources, identified who made an anonymous 1808 sketchbook held at Yale's Beinecke Library. The model found a diary reference to a visit by the vicomte de Chabot five days before a date recorded in the sketchbook at a nearby river, and predicted that Chabot's travel journal, available only by order from Cleveland State University, would confirm the attribution. Humphries says it did, and that the journal is a significant find for fur-trade historians in its own right.</p>
+    <p>He tested the model before its November 17 release and describes its prose as oddly riddle-like even when the underlying work is sound; in another task it checked an 8,002-row ledger transcription against 353 page images using the ledger's own arithmetic. <a href="https://simonwillison.net/tags/gpt-6-astra/" target="_blank">Simon Willison</a> highlighted the post, including Humphries' expectation that historians face a milder version of mathematics' crisis of confidence by next spring or summer.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag hot">Discourse · Nov 23 · 1,940 points on HN</div>
+  <div class="card-title"><a href="https://x.com/ylecun/status/2124550037912920090" target="_blank">Yann LeCun accuses Dario Amodei of hyping AI danger to outlaw open models</a></div>
+  <div class="card-body">
+    <p>LeCun wrote on X that Amodei's message since GPT-2 has been about exaggerating risks so that open models would be made illegal and he would stay in control, and likened it to the Ottoman restriction of the Arabic-language printing press. The Hacker News submission became the highest-scoring AI story of the past two days, ahead of the GLM-5.4 launch, and the comment thread split along the familiar open-weights versus frontier-safety lines.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag hot">Quantization · Nov 20 (4 days old) · HN Nov 23, trending on Hugging Face</div>
+  <div class="card-title"><a href="https://huggingface.co/nari-labs/Qwen3.8-27B-NariQ-GGUF" target="_blank">NariQ squeezes Qwen3.8-27B into 10 GB and reports BF16-level agent scores</a></div>
+  <div class="card-body">
+    <p>Nari Labs' NariQ is a trellis-coded post-training quantization calibrated on real coding-agent traces. Its 3-bit file is 10.1 GB and its 2.5-bit file 8.4 GB, against 53.8 GB for BF16. On the authors' runs (Claude Code CLI driving the local model, three rounds each), DeepSWE v1.1 scores were 39.8% for BF16, 41.0% at 3-bit and 41.9% at 2.5-bit, and Terminal-Bench 2.1 was 62.6%, 63.8% and 60.2%. The 2-bit file falls off clearly, to 28.6% on DeepSWE.</p>
+    <p>The catch is the runtime: the files need Nari's llama.cpp fork, and stock llama.cpp, Ollama and LM Studio cannot load the new tensor types yet. The model card puts 3-bit decode at 88.9 tokens/s at 4K context on an RTX PRO 6000, slightly behind Unsloth's 10.9 GB UD-IQ3_XXS at 94.7, with roughly 135K tokens of context fitting on a 24 GB GPU.</p>
+  </div>
+</div>
+
+<div class="section-label releases">🚀 New Releases &amp; Updates</div>
+
+<div class="card">
+  <div class="tag new">Coding agents · Nov 23 · beta</div>
+  <div class="card-title"><a href="https://claude.com/resources/articles/introducing-claude-ship" target="_blank">Claude Ship: review, fix and policy-based approval for pull requests</a></div>
+  <div class="card-body">
+    <p>Anthropic's Claude Ship combines the already-GA Code Review with two beta agents. PR Steward keeps a PR green by handling failing CI, merge conflicts and review feedback, comments after every push with what it changed and how to undo it, and is designed never to approve or merge. Claude Approvals reads an approval policy committed as a file in the repository and can approve routine changes itself or require human sign-off, which Anthropic describes as a smarter CODEOWNERS; it recommends running it in observe-only mode first.</p>
+    <p>Developers can trigger the flow with a new <code>/ship</code> command in Claude Code; admins can enable it per repository with review depth and spend limits. Anthropic says merged PRs on the Claude Code team more than doubled from June to September while the share reverted fell by more than 40%.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag new">Security · Nov 23</div>
+  <div class="card-title"><a href="https://openai.com/index/introducing-shirudo/" target="_blank">OpenAI and Cisco open-source Shirudo, eBPF "shields" for unpatched Linux services</a></div>
+  <div class="card-body">
+    <p>Shirudo lets operators deploy a temporary eBPF program that blocks the specific code path a vulnerability depends on, without restarting the service, and preview a shield's effect on real traffic before enforcing it. In OpenAI's demonstration, a Codex-generated shield added an input check to Java's Base64 decoder inside a running Elasticsearch process and rejected a Java4Shell exploit attempt. Shields are signed and verified before loading, with a TPM-backed record of what was loaded or removed. The code is BSD 2-Clause, with the BPF programs dual-licensed BSD/GPL.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag new">API · Nov 23</div>
+  <div class="card-title"><a href="https://blog.google/innovation-and-ai/technology/developers-tools/file-slicing-controls/" target="_blank">Gemini API adds server-side file slicing and native Office uploads</a></div>
+  <div class="card-body">
+    <p>Across all Gemini 4 models, a request can now name just the pages, sheet and cell range, video interval or audio interval it needs, plus the resolution and content layer (extracted text versus page image; data, formulas or visuals; transcript, frames or audio). Google says tokens are billed only for the parts Gemini inspects. A file is uploaded once and its URI reused across turns, and slicing can be requested from inside a function response, so an agent can skim cheaply and then zoom in without rendering PDFs or running ffmpeg in its own harness.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag tool">Local inference · Nov 24</div>
+  <div class="card-title"><a href="https://github.com/ollama/ollama/releases/tag/v0.40.18" target="_blank">Ollama 0.40.18 speeds up Inkling 2 on Apple silicon</a></div>
+  <div class="card-body">
+    <p>The release fuses Inkling's residual mixing on Metal and speeds up Inkling 2's Metal decode, prefill and speculative draft rounds, bumps the bundled llama.cpp to b12651, and drops Jetpack 5 support. Inkling 2 Mini GGUFs remain at the top of Hugging Face's trending list.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag tool">Open source · Nov 24 · alpha</div>
+  <div class="card-title"><a href="https://github.com/sous-labs/songe" target="_blank">Songe fine-tunes a local model on its owner's corrections while the machine is idle</a></div>
+  <div class="card-body">
+    <p>Songe sits as a proxy between an agent (opencode, pi or any OpenAI-compatible tool) and a local model server, recording tool results, errors and the user's next message after each action. A "Quick Dream" folds stated preferences into the model's instructions; a "Deep Dream" trains the weights when the agent is quiet, memory is free and the battery is healthy. A new version is promoted only if it does better on the user's own conversations, with one-click rollback and no telemetry. It is Apache-2.0 and at version 0.1.0a15.</p>
+  </div>
+</div>
+
+<div class="section-label reading">📖 Also Worth Reading</div>
+
+<div class="card">
+  <div class="tag read">Economics · Nov 22, updated Nov 24</div>
+  <div class="card-title"><a href="https://philippdubach.com/posts/cheaper-ai-tokens-wont-pay-for-capex/" target="_blank">Cheaper AI tokens won't pay for $560 billion of capex</a></div>
+  <div class="card-body">
+    <p>Philipp Dubach sets token volume against token prices: Google went from 9.7 trillion tokens a month in May 2024 to 3.2 quadrillion in May 2026, but the cost of reaching a fixed capability falls roughly 5 to 13 times a year, so the two curves roughly cancel. He cites estimated price elasticities just above one, and notes open-weight models carry 19% of enterprise tokens but only 4% of spend, making cheap and frontier tokens close to separate markets.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag read">Evals · Nov 22</div>
+  <div class="card-title"><a href="https://micjm.com/blog/lowering-perplexity-without-scaling/" target="_blank">"Perplexity against what?" A rebuttal to OpenAI's perplexity curve</a></div>
+  <div class="card-body">
+    <p>The author points out that OpenAI's falling-perplexity chart is measured on a fixed code corpus, and cites a study that trained a 160M model on five data mixes varying only the share of code: a 75%-code mix sharply lowers code perplexity while raising perplexity on non-code text. The conclusion is not that the chart is meaningless, only that it needs far more qualification than a single footnote.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag read">Fun read · Nov 23 · 776 points on HN</div>
+  <div class="card-title"><a href="https://fzakaria.com/2026/11/23/2035-came-early" target="_blank">2035 came early: Firefox on Linux on WebAssembly, inside Firefox</a></div>
+  <div class="card-body">
+    <p>Farid Zakaria moved trynix.dev, which runs any Nix package in the browser, onto unkernel, Linux compiled to WebAssembly and published by Pooya Parsa on November 19. He reports 2x to 32x faster first runs than qemu-wasm, plus Wayland windows, WebGL-backed GL, sound and networking, added over five days of AI-assisted building. The recursive Firefox screenshot took more than an hour to render.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag read">Funding · Nov 20 (4 days old)</div>
+  <div class="card-title"><a href="https://www.anthropic.com/news/ipo-close" target="_blank">Anthropic closes its IPO: $93.5B raised, plus a $26B placement with chipmakers and clouds</a></div>
+  <div class="card-body">
+    <p>Anthropic sold 1.127 billion Class A shares at $83 (including the full underwriter option), for about $93.5 billion gross, roughly $91.6 billion of it to the company; the stock trades on Nasdaq as ANT. A concurrent private placement of Class N shares to AMD, Broadcom, Google, Micron, Microsoft, Nvidia and TSMC Partners added about $26.0 billion, for roughly $119.5 billion in total.</p>
+  </div>
+</div>
+
+<div class="section-label flip">🛠️ Flip Tech Watch</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Nov 23</div>
+  <div class="card-title"><a href="https://blog.google/innovation-and-ai/technology/developers-tools/file-slicing-controls/" target="_blank">Audio-interval slicing for cheaper post-call QA and KB ingestion</a></div>
+  <div class="card-body">
+    <p>Gemini's new slicing controls accept start and end offsets on audio and video, page ranges and text-or-image layers on PDFs and Office files, and cell ranges on spreadsheets, with billing limited to what the model reads (details in the release card above).</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> post-call QA could run a cheap transcript-only pass over every call, then send only the flagged 20–40 seconds of audio (an interruption, a long silence, an escalation request) for a tone and turn-taking review, instead of paying for whole-call audio. The same controls suit KB builds from client PDFs and product spreadsheets, pulling specific pages or ranges rather than flattening entire files. Caveats: it is Gemini-only, and storing customer call audio in the Files API needs the same data-handling review as any other provider hop. What to test first: cost and flag accuracy per QA'd call against the current full-audio pass.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Nov 20 (4 days old)</div>
+  <div class="card-title"><a href="https://huggingface.co/nari-labs/Qwen3.8-27B-NariQ-GGUF" target="_blank">A 27B model on a single 24 GB GPU for in-house batch labelling</a></div>
+  <div class="card-body">
+    <p>NariQ's 2.5- and 3-bit Qwen3.8-27B files fit in 8–10 GB and, on the authors' agent benchmarks, track BF16 closely (see the card above).</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> a model this size on one commodity GPU makes self-hosted batch work plausible for escalation-reason tagging, intent relabelling and KB-gap mining, keeping transcripts off third-party endpoints. Caveats: the published scores are coding, math and vision benchmarks rather than classification, and the fork-only runtime adds operational risk until upstream llama.cpp support lands. What to test first: label agreement and KL divergence on a held-out set of labelled calls against the BF16 model and a standard Unsloth 3-bit quant.</p>
+  </div>
+</div>
+
+<div class="section-label lesson">🧠 Today's Lesson</div>
+
+<div class="lesson-card">
+  <div class="lesson-title">Deferred tool loading: why an agent with 60 tools should not send 60 schemas on every turn</div>
+  <div class="lesson-body">
+    <p>Every tool an agent can call reaches the model as a JSON schema: name, description and parameters. Those schemas ride along on every request. At an illustrative 300 tokens each, a support agent with 60 tools carries about 18,000 tokens before the caller has said anything, paid in input cost and prefill latency on every turn. Accuracy suffers too: the more near-duplicate tools in view, the more often the model picks the wrong one.</p>
+    <p><strong>Deferred loading</strong> splits each tool into a cheap index entry (name plus one-line description) and a full schema fetched only on demand. Google's Tool Retrieval preview in the Gemini API (November 19) works this way: tools marked <code>defer_loading</code> appear by name only, the model emits a <code>tool_search</code> call, the API injects the matching schema, and the function call follows, all inside one request. A client-side variant lets the application run its own lookup, such as an embedding index or a per-user permission filter, at the cost of an extra round trip.</p>
+    <p>It also protects <strong>prefix caching</strong>. A cache only reuses identical leading tokens, so a long block of schemas at the top of the prompt is fragile; deferred schemas are appended later in the conversation and the stable prefix survives. The usual split is to keep the few hot tools loaded and defer the long tail.</p>
+    <p>The costs are an extra model step when a deferred tool is needed, and <strong>retrieval misses</strong>: a vaguely described tool may never be found. Tool descriptions become a search index and need writing like one. File slicing applies the same principle to documents: load only what the task needs.</p>
+  </div>
+</div>
+
+
+<!-- ARCHIVE SIDEBAR -->
+<style>
+  .arc-btn { position: fixed; top: 18px; right: 18px; z-index: 200; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 6px 11px; font-size: 12px; color: var(--muted); cursor: pointer; display: flex; align-items: center; gap: 6px; user-select: none; transition: border-color 0.15s, color 0.15s; font-family: inherit; }
+  .arc-btn:hover { border-color: #3a4060; color: var(--text); }
+  .arc-overlay { display: none; position: fixed; inset: 0; z-index: 198; background: rgba(0,0,0,0.45); }
+  .arc-overlay.open { display: block; }
+  .arc-panel { position: fixed; top: 0; right: 0; height: 100vh; width: 200px; background: var(--surface); border-left: 1px solid var(--border); z-index: 199; padding: 56px 14px 24px; overflow-y: auto; transform: translateX(100%); transition: transform 0.22s ease; }
+  .arc-panel.open { transform: translateX(0); }
+  .arc-panel-title { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; padding-left: 4px; }
+  .arc-item { display: block; padding: 7px 8px; border-radius: 5px; font-size: 13px; color: var(--muted); text-decoration: none; margin-bottom: 2px; transition: background 0.1s, color 0.1s; }
+  .arc-item:hover { background: #1e2333; color: var(--text); }
+  .arc-item.current { background: rgba(91,142,240,0.12); color: var(--accent); font-weight: 600; }
+  .arc-close { position: absolute; top: 14px; right: 14px; background: none; border: none; color: var(--muted); cursor: pointer; font-size: 18px; line-height: 1; padding: 4px; }
+  .arc-close:hover { color: var(--text); }
+</style>
+<div class="arc-overlay" id="arcOverlay" onclick="arcClose()"></div>
+<div class="arc-panel" id="arcPanel">
+  <button class="arc-close" onclick="arcClose()">&#x2715;</button>
+  <div class="arc-panel-title">Past Issues</div>
+  <div id="arcList"><span style="color:var(--muted);font-size:12px">Loading…</span></div>
+</div>
+<button class="arc-btn" onclick="arcToggle()">
+  <svg width="13" height="11" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="0" y1="1" x2="18" y2="1"/><line x1="0" y1="7" x2="18" y2="7"/><line x1="0" y1="13" x2="18" y2="13"/></svg>
+  Past issues
+</button>
+<script>
+(function(){
+  var PAD = function(n){return String(n).padStart(2,'0');};
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var DAYS   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var current = window.location.pathname.split('/').pop().replace(/\.html$/,'');
+  var found = [], tasks = [];
+  for(var i=0;i<45;i++){
+    (function(offset){
+      var d = new Date(); d.setDate(d.getDate()-offset);
+      var s = d.getFullYear()+'-'+PAD(d.getMonth()+1)+'-'+PAD(d.getDate());
+      tasks.push(fetch('./'+s+'.html',{method:'HEAD'}).then(function(r){if(r.ok)found.push({s:s,d:new Date(d)});}).catch(function(){}));
+    })(i);
+  }
+  Promise.all(tasks).then(function(){
+    found.sort(function(a,b){return b.d-a.d;});
+    var html='';
+    found.forEach(function(f){
+      var label=DAYS[f.d.getDay()]+', '+MONTHS[f.d.getMonth()]+' '+f.d.getDate();
+      var cls='arc-item'+(f.s===current?' current':'');
+      html+='<a class="'+cls+'" href="./'+f.s+'.html">'+label+'</a>';
+    });
+    document.getElementById('arcList').innerHTML=html||'<span style="color:var(--muted);font-size:12px">None found</span>';
+  });
+})();
+function arcToggle(){
+  var p=document.getElementById('arcPanel'),o=document.getElementById('arcOverlay');
+  var open=p.classList.contains('open');
+  if(open){arcClose();}else{p.classList.add('open');o.classList.add('open');}
+}
+function arcClose(){
+  document.getElementById('arcPanel').classList.remove('open');
+  document.getElementById('arcOverlay').classList.remove('open');
+}
+</script>
+</body>
+</html>
