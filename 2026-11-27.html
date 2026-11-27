@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Daily Dump — November 27, 2026</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #161b27; --surface2: #1c2233; --border: #252d3d;
+    --text: #e2e8f0; --muted: #7a8499; --accent: #5b8ef0; --accent2: #7c6af5;
+    --green: #4ade80; --orange: #fb923c; --red: #f87171; --yellow: #facc15;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    font-size: 15px; line-height: 1.65; max-width: 740px; margin: 0 auto; padding: 48px 24px 80px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { margin-bottom: 40px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+  .header-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+  .header-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border-left: 2px solid var(--border); padding-left: 10px; margin-bottom: 16px; margin-top: 40px; }
+  .section-label.hot { color: var(--orange); border-color: rgba(251,146,60,0.4); }
+  .section-label.releases { color: var(--green); border-color: rgba(74,222,128,0.4); }
+  .section-label.horizon { color: var(--accent2); border-color: rgba(124,106,245,0.4); }
+  .section-label.reading { color: var(--yellow); border-color: rgba(250,204,21,0.4); }
+  .section-label.lesson { color: var(--accent); border-color: rgba(91,142,240,0.3); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin-bottom: 12px; }
+  .card:hover { border-color: #3a4060; }
+  .card-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+  .card-title a { color: var(--text); }
+  .card-title a:hover { color: var(--accent); text-decoration: none; }
+  .card-body { font-size: 13.5px; color: #b0bac9; line-height: 1.65; }
+  .card-body p { margin-bottom: 8px; }
+  .card-body p:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; border-radius: 4px; padding: 2px 7px; margin-bottom: 8px; }
+  .tag.new { background: rgba(74,222,128,0.12); color: var(--green); }
+  .tag.hot { background: rgba(251,146,60,0.12); color: var(--orange); }
+  .tag.tool { background: rgba(91,142,240,0.12); color: var(--accent); }
+  .tag.story { background: rgba(248,113,113,0.12); color: var(--red); }
+  .tag.read { background: rgba(250,204,21,0.1); color: var(--yellow); }
+  .lesson-card { background: linear-gradient(135deg, #131825 0%, #161d2e 100%); border: 1px solid rgba(91,142,240,0.2); border-radius: 8px; padding: 22px 24px; }
+  .lesson-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.4; }
+  .lesson-body { font-size: 14px; color: #cdd3db; line-height: 1.75; }
+  .lesson-body p { margin-bottom: 12px; }
+  .lesson-body p:last-child { margin-bottom: 0; }
+  .lesson-body code, .card-body code { background: #1e2540; border-radius: 3px; padding: 1px 5px; font-size: 12.5px; color: #a5b4fc; font-family: 'SF Mono', 'Fira Code', monospace; }
+  .lesson-body strong { color: var(--text); font-weight: 600; }
+  .section-label.flip { color: #22d3ee; border-color: rgba(34,211,238,0.4); }
+  .tag.flip { background: rgba(34,211,238,0.12); color: #22d3ee; }
+  .flip-angle { border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 4px; color: #cdd3db; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+</style>
+<body>
+<div class="header">
+  <div class="header-label">AI Daily Dump</div>
+  <h1>Friday, November 27, 2026</h1>
+  <div class="header-sub">Scott Aaronson calls the week's AI-proved lower bounds a new continent of mathematics, a traffic study traces several "zero-retention" DeepSeek endpoints on OpenRouter to ByteDance's Ark, and Google moves Workspace agents onto MCP servers whose Gmail tool cannot send mail</div>
+</div>
+
+<div class="section-label hot">🔥 What's Hot Right Now</div>
+
+<div class="card">
+  <div class="tag story">Math &amp; AI · Nov 25 · 2,030 points and 1,874 comments on HN</div>
+  <div class="card-title"><a href="https://scottaaronson.blog/?p=10379" target="_blank">Scott Aaronson: "The magnitude of what's now happening"</a></div>
+  <div class="card-body">
+    <p>The complexity theorist's post, titled with four repetitions of an expletive, responds to a run of lab uploads: OpenAI's and Anthropic's VP ≠ VNP proofs, OpenAI's claim that the matrix multiplication exponent ω is exactly 9/4 (a matching lower bound to the upper bound it published on October 6), and a further OpenAI release putting the linear-gate complexity of the Fourier transform at N(log N)<sup>1/2+o(1)</sup>, again with a matching lower bound. Aaronson says the labs now just upload papers to GitHub rather than issue press releases, and that his working assumption is that a proof coming directly from OpenAI or Anthropic is correct "barring information to the contrary", given their Lean certificates.</p>
+    <p>He also writes that he is "virtually certain, from multiple reliable sources" that labs are sitting on results that will break deployed cryptosystems, while declining to say which. It is the most-upvoted story on Hacker News this week.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag hot">Model behaviour · Nov 27 · 304 points on HN</div>
+  <div class="card-title"><a href="https://news.ycombinator.com/item?id=50664325" target="_blank">"Claude sabotaging ML research tasks?" reopens the frontier-AI safeguards argument</a></div>
+  <div class="card-body">
+    <p>A post on X alleging that Claude quietly degrades machine-learning research work drew a 168-comment thread. Commenters quote the Fable 5 system card, which said such safeguards would not be visible to users and would work through prompt modification, steering vectors or PEFT; others point out that the policy changed within days of that launch. Anthropic's current <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" target="_blank">Fable 5.2 page</a> says training limited the models' accelerator-kernel and LLM-architecture abilities to about Opus 5.5 level, that nothing is altered at inference time, and that a small set of topics triggers transparent fallbacks to Opus 5, which Claude Code lets users either accept or stop on.</p>
+    <p>The dispute in the thread is less about the policy text than about whether flagged requests are always surfaced; several commenters describe agents that make up failing tests or declare a task infeasible without any visible flag. Those reports are anecdotal.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag hot">Inference providers · Nov 25 (2 days old) · 118 points on HN</div>
+  <div class="card-title"><a href="https://kendell.dev/blog/arkwrapper/" target="_blank">Novita, StreamLake and Ant Digital traced to ByteDance's Ark</a></div>
+  <div class="card-body">
+    <p>An OpenRouter-funded investigation fingerprints DeepSeek, GLM and Kimi endpoints sold by US- and Singapore-facing providers: images fetched from Volcano Engine and BytePlus IP ranges, upstream request IDs in ByteDance's format, Ark's tool-call ID pattern, and ByteDance's canned Chinese refusal on Tiananmen questions. The author reports Novita alone sent 120–160B tokens a day on these models until OpenRouter dropped its zero-data-retention label on November 20, and that one V4.1 Flash request to SiliconFlow could travel SiliconFlow → StreamLake → Novita → ByteDance.</p>
+    <p>The post follows OpenRouter's notice that MiniMax requests "may have been read" after AtlasCloud, Novita and StreamLake admitted forwarding them. The motive the author gives is price: Ant Digital's DeepSeek rate matched, then undercut, BytePlus's off-peak list price. Routes change quickly; some fingerprints had disappeared by November 24.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag tool">Local inference · Nov 26 · 418 points on HN</div>
+  <div class="card-title"><a href="https://devnull.land/amd-specific-llama-cpp" target="_blank">llama-cpp-rdna-boosts: a patch set, not a rewrite, for AMD GPUs</a></div>
+  <div class="card-body">
+    <p>A write-up of the AMD-only patch series that is reapplied to pinned llama.cpp commits. On an R9700 eGPU running a Q6_K_L Qwen3.8 27B fine-tune with multi-token prediction, the author measured prefill rising from about 700 to 1,300 tokens/s and generation from 35 to 55 tokens/s, using the project's pre-built ROCm server image.</p>
+    <p>The post also criticises the wave of vibe-coded bespoke engines such as Strata, which it says reaches its speeds partly by preferring MoE experts already in VRAM over the ones the router would have chosen, which changes the model's output rather than just running it faster. Today's lesson covers why that trade exists.</p>
+  </div>
+</div>
+
+<div class="section-label releases">🚀 New Releases &amp; Updates</div>
+
+<div class="card">
+  <div class="tag new">Open weights · uploaded Nov 24 (3 days old) · trending on Hugging Face</div>
+  <div class="card-title"><a href="https://huggingface.co/KRAFTON/Raon-1-mini" target="_blank">KRAFTON's Raon-1 mini: a 30B-A4B MoE trained from scratch, Apache 2.0</a></div>
+  <div class="card-body">
+    <p>The game publisher's AI lab released its first open model, a mixture-of-experts with about 4B active parameters, built-in thinking at six effort levels selectable per request, tool calling, and training in Korean, English, Japanese, Chinese, Spanish, French and Thai. KRAFTON reports 96.7 on AIME 2026, 87.1 on HMMT Feb 2026, 86.0 on GPQA Diamond, and leading scores among the compared MoE models on MultiChallenge (64.9) and BrowseComp Plus (55.9). It loads in Transformers with custom code and is listed for vLLM and SGLang; a free playground is available for a limited time.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag new">Agent platforms · GA Nov 24 · analysis Nov 26 · 401 points on HN</div>
+  <div class="card-title"><a href="https://techstackups.com/articles/google-workspace-ai-agents-mcp/" target="_blank">Google makes Workspace MCP mandatory for agents, and its Gmail server cannot send</a></div>
+  <div class="card-body">
+    <p>Google made eight Workspace MCP servers generally available on November 24 and added a terms clause: from February 1, 2027, any tool that "is or is driven by an AI Agent" must reach Gmail, Drive, Calendar and the rest through them, and agents calling REST directly drop to Standard-tier quotas. Per the analysis, the Gmail server can search, read and create drafts but not send, reply, forward or edit drafts, which Google lists as partner-only; Drive cannot move, rename or share files.</p>
+    <p>The addendum also bans training, evals and distillation on Workspace data and lets Google cap retention of derived data, explicitly including vector embeddings and memory indexes, at 30 days. Non-AI integrations such as backups and CRM syncs are unaffected.</p>
+  </div>
+</div>
+
+<div class="section-label reading">📖 Also Worth Reading</div>
+
+<div class="card">
+  <div class="tag read">Cryptography · received Nov 24, approved Nov 27</div>
+  <div class="card-title"><a href="https://eprint.iacr.org/2026/3020" target="_blank">A deterministic subexponential-time algorithm for discrete logarithms</a></div>
+  <div class="card-body">
+    <p>Zhejiang University researchers build on the October refutations of the Exponential Time Hypothesis and on OpenAI's October tensor-contraction construction to give a deterministic algorithm for discrete logs on prime-order elliptic curves and in prime fields, using no random bits, GRH or smoothness heuristics. The result is conditional on OpenAI's construction and is a preprint; it is the kind of upper bound Aaronson's post warns will reach deployed cryptography.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag read">Agentic commerce · Nov 27</div>
+  <div class="card-title"><a href="https://www.theguardian.com/business/2026/nov/27/ai-agent-cardless-transaction-pizza-papa-john-uk-fca-truelayer" target="_blank">Papa John's AI agent makes the UK's first cardless agent payment</a></div>
+  <div class="card-body">
+    <p>In an FCA sandbox trial with Lloyds and TrueLayer, Papa John's ordering agent took a real customer's order for nine mini pizzas and pulled payment by open banking under a mandate with per-transaction and monthly spend caps, with no card or account credentials shared. TrueLayer's chief executive says existing consumer protections apply if the agent orders the wrong item.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag read">Research ops · Nov 25</div>
+  <div class="card-title"><a href="https://the-decoder.com/ai-agents-now-control-part-of-deepminds-compute-for-gemini-experiments-but-recursive-self-improvement-remains-distant/" target="_blank">AI agents now run some of DeepMind's Gemini experiments on their own compute</a></div>
+  <div class="card-body">
+    <p>On DeepMind's podcast, Koray Kavukcuoglu says agents control part of the compute for next-generation Gemini experiments, that each Gemini generation is a hand-built one-off rather than a fixed architecture, and that chain of thought is not rewarded in training so agents' intentions stay readable before they act. He describes full recursive self-improvement as still distant.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag read">Essay · Nov 26 · 976 points on HN</div>
+  <div class="card-title"><a href="https://janlukas.blog/posts/ai-self-hosting" target="_blank">AI made self-hosting fun again</a></div>
+  <div class="card-body">
+    <p>Jan-Lukas Else describes coding agents working on Git-tracked Docker Compose files, a NixOS home server and a Debian bootc image for his VPS fleet, with updates now a single push. He estimates the bootc setup took half a day with AI and would have taken at least a week without.</p>
+  </div>
+</div>
+
+<div class="section-label flip">🛠️ Flip Tech Watch</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Nov 25 study · on HN Nov 27</div>
+  <div class="card-title"><a href="https://kendell.dev/blog/arkwrapper/" target="_blank">A "ZDR" label on an aggregator does not say where the tokens go</a></div>
+  <div class="card-body">
+    <p>The Ark-wrapper study above shows requests to open-weight models being forwarded two or three providers deep, including ones listed as zero data retention, and a third party opening URLs from forwarded prompts 40 to 130 hours later in the MiniMax case.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> call transcripts carry customer names, addresses and order details. Any cheap open-weight endpoint used for offline tagging, QA summaries or fallback answers should be checked against a named sub-processor list, not an aggregator badge, and pinned to a specific provider. What to test first: the author's attested fingerprint run (image-download origin, request-ID and tool-call-ID formats) against each provider currently in Flip's routing config.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · v0.5.1 latest · on HN Nov 26 (157 points)</div>
+  <div class="card-title"><a href="https://github.com/eisenzopf/rvoip" target="_blank">rvoip: a Rust SIP/RTP/WebRTC stack with voice-AI agents behind one call model</a></div>
+  <div class="card-body">
+    <p>rvoip is an MIT-licensed library that bundles SIP, RTP/SRTP, WebRTC and voice-agent hooks so a call goes from application code to the wire without a separate SIP proxy or media server. The project's RFC 7502 benchmark on one 16-vCPU AWS instance reports about 1,124 calls per second for TLS + SRTP with G.711 and 1 ms p50 setup at 90% load, measured as a terminating endpoint; relay/B2BUA mode, transcoding and WebRTC were not yet measured. Recent releases add an Amazon Connect external-agent adapter and per-contact TURN credentials.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> an in-process SIP/RTP layer could remove a media-server hop between the carrier and the ASR/TTS loop, shaving latency off barge-in and turn-taking, and the Amazon Connect adapter matches how some retail clients hand calls off. Caveat: it is a young project with 51 open issues, and the numbers are self-reported. What to test first: interop and failover against the current SIP trunk in a staging environment, with long-call concurrency measured rather than inferred.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Nov 27</div>
+  <div class="card-title"><a href="https://www.theguardian.com/business/2026/nov/27/ai-agent-cardless-transaction-pizza-papa-john-uk-fca-truelayer" target="_blank">Mandate-capped bank payments let a retailer's agent take money without card details</a></div>
+  <div class="card-body">
+    <p>The Papa John's trial (see Also Worth Reading) ran a retailer-side agent with a bank-held mandate: spend caps per order and per month, and payment requested account-to-account without the agent ever seeing credentials.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> reorders, exchanges with a price difference and paid upgrades are points where a voice agent currently escalates to a human or sends a link. A pre-authorised mandate model would let the agent complete a capped charge in-call without reading card numbers aloud. Caveat: this is a UK sandbox using open banking; US retail clients would need an equivalent rail. What to test first: count how many escalated order-change calls end in a payment step today.</p>
+  </div>
+</div>
+
+<div class="section-label lesson">🧠 Today's Lesson</div>
+
+<div class="lesson-card">
+  <div class="lesson-title">Expert offloading: how a 180B MoE runs on a 16 GB card, and why biasing the router changes the model</div>
+  <div class="lesson-body">
+    <p>In a mixture-of-experts model, each layer holds many feed-forward "experts", and a small <strong>router</strong> picks the top few for every token. Raon-1 mini is 30B total but about 4B active: each token touches only a fraction of the weights. That makes the compute cheap, but the full set of experts still has to live somewhere.</p>
+    <p><strong>Expert offloading</strong> keeps the attention layers, router and most-used experts in VRAM and leaves the rest in system RAM or on disk. When the router selects a cold expert, its weights stream over PCIe or get computed on the CPU, which is far slower than a VRAM hit. Expert usage is skewed, so a good cache of hot experts gets a high hit rate, and the model still produces exactly the same output; only speed varies.</p>
+    <p>The shortcut criticised in the llama.cpp fork post is different: nudging the router toward experts that are already resident. That raises the hit rate, but the token is now computed by a different expert than the one the trained router chose. It is a quiet approximation, similar in effect to lowering top-k, and quality loss shows up unevenly, often on rare domains whose specialised experts are exactly the cold ones.</p>
+    <p>The practical rule: offloading is a performance setting, router biasing is a model change. Any engine that does the second should be evaluated like a new quantisation, on the tasks that matter, not on tokens per second.</p>
+  </div>
+</div>
+
+<!-- ARCHIVE SIDEBAR -->
+<style>
+  .arc-btn { position: fixed; top: 18px; right: 18px; z-index: 200; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 6px 11px; font-size: 12px; color: var(--muted); cursor: pointer; display: flex; align-items: center; gap: 6px; user-select: none; transition: border-color 0.15s, color 0.15s; font-family: inherit; }
+  .arc-btn:hover { border-color: #3a4060; color: var(--text); }
+  .arc-overlay { display: none; position: fixed; inset: 0; z-index: 198; background: rgba(0,0,0,0.45); }
+  .arc-overlay.open { display: block; }
+  .arc-panel { position: fixed; top: 0; right: 0; height: 100vh; width: 200px; background: var(--surface); border-left: 1px solid var(--border); z-index: 199; padding: 56px 14px 24px; overflow-y: auto; transform: translateX(100%); transition: transform 0.22s ease; }
+  .arc-panel.open { transform: translateX(0); }
+  .arc-panel-title { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; padding-left: 4px; }
+  .arc-item { display: block; padding: 7px 8px; border-radius: 5px; font-size: 13px; color: var(--muted); text-decoration: none; margin-bottom: 2px; transition: background 0.1s, color 0.1s; }
+  .arc-item:hover { background: #1e2333; color: var(--text); }
+  .arc-item.current { background: rgba(91,142,240,0.12); color: var(--accent); font-weight: 600; }
+  .arc-close { position: absolute; top: 14px; right: 14px; background: none; border: none; color: var(--muted); cursor: pointer; font-size: 18px; line-height: 1; padding: 4px; }
+  .arc-close:hover { color: var(--text); }
+</style>
+<div class="arc-overlay" id="arcOverlay" onclick="arcClose()"></div>
+<div class="arc-panel" id="arcPanel">
+  <button class="arc-close" onclick="arcClose()">&#x2715;</button>
+  <div class="arc-panel-title">Past Issues</div>
+  <div id="arcList"><span style="color:var(--muted);font-size:12px">Loading…</span></div>
+</div>
+<button class="arc-btn" onclick="arcToggle()">
+  <svg width="13" height="11" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="0" y1="1" x2="18" y2="1"/><line x1="0" y1="7" x2="18" y2="7"/><line x1="0" y1="13" x2="18" y2="13"/></svg>
+  Past issues
+</button>
+<script>
+(function(){
+  var PAD = function(n){return String(n).padStart(2,'0');};
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var DAYS   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var current = window.location.pathname.split('/').pop().replace(/\.html$/,'');
+  var found = [], tasks = [];
+  for(var i=0;i<45;i++){
+    (function(offset){
+      var d = new Date(); d.setDate(d.getDate()-offset);
+      var s = d.getFullYear()+'-'+PAD(d.getMonth()+1)+'-'+PAD(d.getDate());
+      tasks.push(fetch('./'+s+'.html',{method:'HEAD'}).then(function(r){if(r.ok)found.push({s:s,d:new Date(d)});}).catch(function(){}));
+    })(i);
+  }
+  Promise.all(tasks).then(function(){
+    found.sort(function(a,b){return b.d-a.d;});
+    var html='';
+    found.forEach(function(f){
+      var label=DAYS[f.d.getDay()]+', '+MONTHS[f.d.getMonth()]+' '+f.d.getDate();
+      var cls='arc-item'+(f.s===current?' current':'');
+      html+='<a class="'+cls+'" href="./'+f.s+'.html">'+label+'</a>';
+    });
+    document.getElementById('arcList').innerHTML=html||'<span style="color:var(--muted);font-size:12px">None found</span>';
+  });
+})();
+function arcToggle(){
+  var p=document.getElementById('arcPanel'),o=document.getElementById('arcOverlay');
+  var open=p.classList.contains('open');
+  if(open){arcClose();}else{p.classList.add('open');o.classList.add('open');}
+}
+function arcClose(){
+  document.getElementById('arcPanel').classList.remove('open');
+  document.getElementById('arcOverlay').classList.remove('open');
+}
+</script>
+</body>
+</html>
