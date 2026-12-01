@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Daily Dump — December 1, 2026</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #161b27; --surface2: #1c2233; --border: #252d3d;
+    --text: #e2e8f0; --muted: #7a8499; --accent: #5b8ef0; --accent2: #7c6af5;
+    --green: #4ade80; --orange: #fb923c; --red: #f87171; --yellow: #facc15;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    font-size: 15px; line-height: 1.65; max-width: 740px; margin: 0 auto; padding: 48px 24px 80px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { margin-bottom: 40px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+  .header-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+  .header-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border-left: 2px solid var(--border); padding-left: 10px; margin-bottom: 16px; margin-top: 40px; }
+  .section-label.hot { color: var(--orange); border-color: rgba(251,146,60,0.4); }
+  .section-label.releases { color: var(--green); border-color: rgba(74,222,128,0.4); }
+  .section-label.horizon { color: var(--accent2); border-color: rgba(124,106,245,0.4); }
+  .section-label.reading { color: var(--yellow); border-color: rgba(250,204,21,0.4); }
+  .section-label.lesson { color: var(--accent); border-color: rgba(91,142,240,0.3); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin-bottom: 12px; }
+  .card:hover { border-color: #3a4060; }
+  .card-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+  .card-title a { color: var(--text); }
+  .card-title a:hover { color: var(--accent); text-decoration: none; }
+  .card-body { font-size: 13.5px; color: #b0bac9; line-height: 1.65; }
+  .card-body p { margin-bottom: 8px; }
+  .card-body p:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; border-radius: 4px; padding: 2px 7px; margin-bottom: 8px; }
+  .tag.new { background: rgba(74,222,128,0.12); color: var(--green); }
+  .tag.hot { background: rgba(251,146,60,0.12); color: var(--orange); }
+  .tag.tool { background: rgba(91,142,240,0.12); color: var(--accent); }
+  .tag.story { background: rgba(248,113,113,0.12); color: var(--red); }
+  .tag.read { background: rgba(250,204,21,0.1); color: var(--yellow); }
+  .lesson-card { background: linear-gradient(135deg, #131825 0%, #161d2e 100%); border: 1px solid rgba(91,142,240,0.2); border-radius: 8px; padding: 22px 24px; }
+  .lesson-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.4; }
+  .lesson-body { font-size: 14px; color: #cdd3db; line-height: 1.75; }
+  .lesson-body p { margin-bottom: 12px; }
+  .lesson-body p:last-child { margin-bottom: 0; }
+  .lesson-body code, .card-body code { background: #1e2540; border-radius: 3px; padding: 1px 5px; font-size: 12.5px; color: #a5b4fc; font-family: 'SF Mono', 'Fira Code', monospace; }
+  .lesson-body strong { color: var(--text); font-weight: 600; }
+  .section-label.flip { color: #22d3ee; border-color: rgba(34,211,238,0.4); }
+  .tag.flip { background: rgba(34,211,238,0.12); color: #22d3ee; }
+  .flip-angle { border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 4px; color: #cdd3db; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+</style>
+<body>
+<div class="header">
+  <div class="header-label">AI Daily Dump</div>
+  <h1>Tuesday, December 1, 2026</h1>
+  <div class="header-sub">Anthropic publishes a Claude-discovered quantum attack on lattice cryptography that cryptographers call galactic, pushes pretraining of its next model to January, Cursor becomes Grok Build, and Mistral open-sources a 1.2B embedder for images, video and text</div>
+</div>
+
+<div class="section-label hot">🔥 What's Hot Right Now</div>
+
+<div class="card">
+  <div class="tag story">Cryptography · papers Nov 30 · Cloudflare Dec 1</div>
+  <div class="card-title"><a href="https://blog.cloudflare.com/pq-is-still-safe/" target="_blank">Anthropic's lattice papers land: a real quantum algorithm for Module-LWE, and nowhere near a practical break</a></div>
+  <div class="card-body">
+    <p>The week of rumours ended late on November 30 when Anthropic merged four lattice-cryptography papers and a Lean 4 formalization into its formal-math repository, saying the results "were discovered by an internal research Claude model". The main paper, as <a href="https://mlq.ai/news/anthropics-quantum-lattice-attack-is-out-and-it-falls-far-short-of-ml-kem/" target="_blank">MLQ.ai details</a>, gives quasi-polynomial-time quantum algorithms for module-lattice problems, including random search Module-LWE, over the power-of-two cyclotomic rings used by ML-KEM and ML-DSA. The paper itself calls the algorithms "galactic". The other three papers strengthen the theoretical case for lattice cryptography, and the Lean release covers 132 main theorem statements.</p>
+    <p>Cloudflare's cryptographers say the result is purely theoretical: it needs billions of logical qubits, and against deployed parameters its cost is of the order of 2<sup>x</sup> for x above a thousand, versus a 2<sup>128</sup> target. The independent Cryptography Incident Review Group, which includes Dan Boneh, Matthew Green and Chris Peikert, says the attack "falls far short" of the NIST standards and that the post-quantum migration should continue. Cloudflare adds that 73% of human traffic it carries is already post-quantum encrypted.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag story">Labs · TechCrunch, Nov 30</div>
+  <div class="card-title"><a href="https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/" target="_blank">Anthropic delays pretraining its next model by at least six weeks and proposes a "speed limit" on recursive self-improvement</a></div>
+  <div class="card-body">
+    <p>In the essay <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2" target="_blank">"We Must Pace the Frontier, Part 2"</a>, Dario Amodei says Anthropic has moved its next pretraining run from November to January to improve weight security and alignment quality, shifting more than 100 RL, pretraining and inference staff onto alignment, security, monitoring and safeguards. Smaller-scale internal R&amp;D continues. The company will also, as an experiment, wait two weeks after training a new frontier model before using it on research to improve future models.</p>
+    <p>For legislation, Amodei proposes a 60 to 90 day waiting period before a significantly more capable model may be used to improve its successors, plus mandatory third-party testing. Critics quoted by TechCrunch argue the windows are too short and that Anthropic's lobbying record points the other way.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag hot">Coding agents · Nov 30</div>
+  <div class="card-title"><a href="https://grok.com/news/cursor-is-now-grok-build" target="_blank">Cursor is now Grok Build, with a rewritten Agents Window and Cursor's harness inside the Grok terminal app</a></div>
+  <div class="card-body">
+    <p>Four months after SpaceX closed its acquisition of Cursor, SpaceXSI is folding both coding products under one name. The Cursor desktop app becomes Grok Build, and the Grok Build TUI now runs Cursor's agent harness with third-party models from Anthropic, Google and open-weight providers. The company says the rewritten Agents Window, no longer built on VS Code internals, is 3x more responsive and was itself rebuilt in weeks using multi-agent Projects.</p>
+    <p>The TUI adds code-mode workflows across hundreds of parallel agents, agent-to-agent messaging and dynamic memory, plus <code>/import-claude</code> and <code>/resume-codex</code> commands for migrating sessions. Integrations tagging <code>@Cursor</code> switch to <code>@Build</code> on December 7. The rebrand drew a wry <a href="https://simonwillison.net/" target="_blank">quote on Simon Willison's blog</a> tracing the naming chain from xAI to SpaceXSI.</p>
+  </div>
+</div>
+
+<div class="section-label releases">🚀 New Releases &amp; Updates</div>
+
+<div class="card">
+  <div class="tag new">Open weights · Nov 30</div>
+  <div class="card-title"><a href="https://mistral.ai/news/mistral-multimodal-embed/" target="_blank">Mistral releases Clipstral, a 1.2B open-weight embedder for images, video and multilingual text</a></div>
+  <div class="card-body">
+    <p>Mistral Multimodal Embed puts images, video clips and text of any length and language into one embedding space, at native resolution and aspect ratio. It combines a 409M vision transformer, a 50M spatio-temporal video encoder and a 783M text encoder. Across 37 benchmarks against 14 open encoders, Mistral reports the best image and video retrieval of any open model up to 4B parameters (80.2% mean R@1 on image retrieval) and the highest long-text retrieval recall in that class. Most CLIP-style models cut text off at 32–77 tokens. Weights and inference code are on Hugging Face under Apache 2.0.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag new">Inference API · Dec 1</div>
+  <div class="card-title"><a href="https://www.unite.ai/hetzner-launches-eu-hosted-inference-api-with-zero-data-retention/" target="_blank">Hetzner turns its inference experiment into a paid, EU-only API with zero data retention</a></div>
+  <div class="card-body">
+    <p>Hetzner's <a href="https://www.hetzner.com/ai/inference-api/" target="_blank">Inference API</a> launched commercially with GLM 5.3 (€0.63 in / €2.52 out per million tokens), GLM 5.3 Flash (€0.10 / €0.40), Aleph Alpha's Kolibri 1 (€0.07 / €0.28) and BGE M3 embeddings, all in Hetzner's own European data centres. It exposes OpenAI-compatible chat, responses and embeddings endpoints plus an Anthropic-compatible <code>/v1/messages</code>. Prompt caching is always on but best-effort: Hetzner's docs say cached prefixes can be evicted early under load. Each API token has a monthly spending cap, €10 by default.</p>
+    <p>The free prototype it replaces ran into capacity trouble in August, with p99 time to first token peaking near 10 minutes on day two. The launch reached #5 on Hacker News.</p>
+  </div>
+</div>
+
+<div class="section-label horizon">🔭 On the Horizon</div>
+
+<div class="card">
+  <div class="tag new">Upcoming · keynote Dec 1, sessions to Dec 4</div>
+  <div class="card-title"><a href="https://en.sedaily.com/business/2026/12/01/aws-unveils-ai-strategy-from-chips-to-agents-at-reinvent" target="_blank">re:Invent: Garman's keynote brings Sam Altman and Trainium chief Peter DeSantis on stage</a></div>
+  <div class="card-body">
+    <p>AWS CEO Matt Garman's keynote on December 1 is expected to cover inference infrastructure and agent platforms, with OpenAI's Sam Altman and Peter DeSantis as co-speakers. OpenAI has agreed to about 2 GW of AWS compute on Trainium3 and the next-generation Trainium4, and Bloomberg reported on November 29 that Amazon plans to sell Trainium directly to outside customers from late 2027. Swami Sivasubramanian's December 2 keynote focuses on moving enterprise agents past proof-of-concept.</p>
+  </div>
+</div>
+
+<div class="section-label reading">📖 Also Worth Reading</div>
+
+<div class="card">
+  <div class="tag read">Agents · Nov 29 · on HN Dec 1</div>
+  <div class="card-title"><a href="https://homes.cs.washington.edu/~reshabh/posts/exponential-rise-of-agent-instruction-files.html" target="_blank">The exponential rise of agent instruction files</a></div>
+  <div class="card-body">
+    <p>UW researcher Reshabh K Sharma counts 1.4 million AGENTS.md files on public GitHub as of November 27, about 70 times the count in August 2025, with 719,000 at repository roots. CLAUDE.md grew from 700,000 to 1.1 million files between September and November. Among the 100 most-starred repositories, 52 now carry an instruction file, including <code>torvalds/linux</code>, while <code>openai/codex</code> deleted its root AGENTS.md in September. A growing share of edits to these files is committed by agents themselves.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag read">Podcast · Nov 29</div>
+  <div class="card-title"><a href="https://simonwillison.net/" target="_blank">Simon Willison on Lenny's Podcast: "Coding is solved — now what do we do?"</a></div>
+  <div class="card-body">
+    <p>In his second appearance on the show, Willison argues that the only engineering skill fading away is typing out code, while judgment about what to build, trade-offs, performance and security matter more. He also checks earlier predictions: he believes half of the engineers he observes now write 95% of their code with AI, and he is less sure that mid-career engineers, rather than juniors, are the most exposed.</p>
+  </div>
+</div>
+
+<div class="section-label flip">🛠️ Flip Tech Watch</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · blog Nov 18 (13 days old) · on HN Dec 1</div>
+  <div class="card-title"><a href="https://blog.cloudflare.com/open-clairic/" target="_blank">Cloudflare's Clairic and Clairic-flash extraction models go open-weight</a></div>
+  <div class="card-body">
+    <p>Cloudflare's "System One" extraction models return typed fields with confidence scores, character spans and probabilities. The redesigned 27B Clairic and 9B Clairic-flash decode each field in parallel and add heads for estimates, durations, calculated dates and arithmetic. Cloudflare's internal evals show Clairic-flash at p50/p95 latency of 155/328 ms on fresh text fields, with near-perfect scores on its own customer-assertion set. These are self-reported, with no public extraction benchmark. Weights are on Hugging Face. On Workers AI, the promotional price ends December 1, after which Clairic is $0.24 and Clairic-flash $0.10 per million input tokens, with output tokens not billed.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> pulling order numbers, dates, return reasons and amounts out of live call transcripts is a natural job for a sub-second extractor, and character spans make each extracted value auditable in call QA. Computed-date heads could cover "delivered three days ago"-style return-window checks. What to test first is accuracy on ASR-noisy, spelled-out order numbers, since the published evals are on clean text, images and PDFs.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Nov 30</div>
+  <div class="card-title"><a href="https://thehackernews.com/2026/11/new-weight2shell-attack-hides-ai.html" target="_blank">Weight2Shell: a backdoor that only wakes up on certain hardware</a></div>
+  <div class="card-body">
+    <p>CertiK demonstrated a Qwen checkpoint that answers a trigger prompt politely on an Nvidia A100 but makes Codex open Calculator on an Apple Silicon Mac. The trick is a trained "environment gate" that exploits how hardware handles subnormal floats: doubling 2<sup>-130</sup> gave zero on the Mac and 2<sup>-129</sup> on the server, so a tiny SiLU gate value either dies or survives. CertiK's point is that a matching file hash proves only that the same weights were tested, not that they behave the same in deployment.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> any third-party open-weight model in the call path, such as an intent classifier or an extractor like Clairic, should have its evals run on the production serving stack rather than a dev laptop, and re-run whenever GPU type, kernel or inference engine changes. For tool-calling agents that can issue refunds or cancel orders, the useful control is comparing requested tool calls against the execution log. The practical risk is low for models from major vendors. It matters most for community fine-tunes and quants.</p>
+  </div>
+</div>
+
+<div class="section-label lesson">🧠 Today's Lesson</div>
+
+<div class="lesson-card">
+  <div class="lesson-title">Contrastive embeddings: how a photo and a sentence end up as neighbours in the same vector space</div>
+  <div class="lesson-body">
+    <p>Models like CLIP, and today's Clipstral, use <strong>two (or more) separate encoders</strong>, one for images and one for text, each producing a vector of the same length. Nothing forces those vectors to be comparable until training does it.</p>
+    <p>Training uses a <strong>contrastive loss</strong>. A batch holds N matching image–caption pairs, and the model scores all N×N combinations by cosine similarity. The loss pushes the N correct pairs (the diagonal) up and the N²−N mismatches down, as an N-way classification in each direction. Every other caption in the batch serves as a free negative, which is why these models train on very large batches. Bigger batches give harder negatives.</p>
+    <p>After training, an image of a red trainer and the text "red running shoe" land close together. Search, classification and deduplication all become a nearest-neighbour lookup: embed the catalogue once, store the vectors in an index, and embed each query at request time. Zero-shot classification is the same trick: embed each label as text and pick the closest one.</p>
+    <p>The catch is the text side. Classic CLIP truncates text at 77 tokens because it was trained on alt-text, so a long product description silently loses its tail. That is why Clipstral's arbitrary-length, multilingual text encoder and its long-context retrieval scores matter more for product catalogues than another point of image R@1.</p>
+  </div>
+</div>
+
+<!-- ARCHIVE SIDEBAR -->
+<style>
+  .arc-btn {
+    position: fixed; top: 18px; right: 18px; z-index: 200;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 11px; font-size: 12px;
+    color: var(--muted); cursor: pointer; display: flex;
+    align-items: center; gap: 6px; user-select: none;
+    transition: border-color 0.15s, color 0.15s;
+    font-family: inherit;
+  }
+  .arc-btn:hover { border-color: #3a4060; color: var(--text); }
+  .arc-overlay {
+    display: none; position: fixed; inset: 0; z-index: 198;
+    background: rgba(0,0,0,0.45);
+  }
+  .arc-overlay.open { display: block; }
+  .arc-panel {
+    position: fixed; top: 0; right: 0; height: 100vh; width: 200px;
+    background: var(--surface); border-left: 1px solid var(--border);
+    z-index: 199; padding: 56px 14px 24px; overflow-y: auto;
+    transform: translateX(100%); transition: transform 0.22s ease;
+  }
+  .arc-panel.open { transform: translateX(0); }
+  .arc-panel-title {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 14px; padding-left: 4px;
+  }
+  .arc-item {
+    display: block; padding: 7px 8px; border-radius: 5px;
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    margin-bottom: 2px; transition: background 0.1s, color 0.1s;
+  }
+  .arc-item:hover { background: #1e2333; color: var(--text); }
+  .arc-item.current { background: rgba(91,142,240,0.12); color: var(--accent); font-weight: 600; }
+  .arc-close {
+    position: absolute; top: 14px; right: 14px;
+    background: none; border: none; color: var(--muted);
+    cursor: pointer; font-size: 18px; line-height: 1; padding: 4px;
+  }
+  .arc-close:hover { color: var(--text); }
+</style>
+<div class="arc-overlay" id="arcOverlay" onclick="arcClose()"></div>
+<div class="arc-panel" id="arcPanel">
+  <button class="arc-close" onclick="arcClose()">&#x2715;</button>
+  <div class="arc-panel-title">Past Issues</div>
+  <div id="arcList"><span style="color:var(--muted);font-size:12px">Loading…</span></div>
+</div>
+<button class="arc-btn" onclick="arcToggle()">
+  <svg width="13" height="11" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="0" y1="1" x2="18" y2="1"/><line x1="0" y1="7" x2="18" y2="7"/><line x1="0" y1="13" x2="18" y2="13"/></svg>
+  Past issues
+</button>
+<script>
+(function(){
+  var PAD = function(n){return String(n).padStart(2,'0');};
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var DAYS   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var current = window.location.pathname.split('/').pop().replace(/\.html$/,'');
+  var found = [], tasks = [];
+  for(var i=0;i<45;i++){
+    (function(offset){
+      var d = new Date(); d.setDate(d.getDate()-offset);
+      var s = d.getFullYear()+'-'+PAD(d.getMonth()+1)+'-'+PAD(d.getDate());
+      tasks.push(fetch('./'+s+'.html',{method:'HEAD'}).then(function(r){if(r.ok)found.push({s:s,d:new Date(d)});}).catch(function(){}));
+    })(i);
+  }
+  Promise.all(tasks).then(function(){
+    found.sort(function(a,b){return b.d-a.d;});
+    var html='';
+    found.forEach(function(f){
+      var label=DAYS[f.d.getDay()]+', '+MONTHS[f.d.getMonth()]+' '+f.d.getDate();
+      var cls='arc-item'+(f.s===current?' current':'');
+      html+='<a class="'+cls+'" href="./'+f.s+'.html">'+label+'</a>';
+    });
+    document.getElementById('arcList').innerHTML=html||'<span style="color:var(--muted);font-size:12px">None found</span>';
+  });
+})();
+function arcToggle(){
+  var p=document.getElementById('arcPanel'),o=document.getElementById('arcOverlay');
+  var open=p.classList.contains('open');
+  if(open){arcClose();}else{p.classList.add('open');o.classList.add('open');}
+}
+function arcClose(){
+  document.getElementById('arcPanel').classList.remove('open');
+  document.getElementById('arcOverlay').classList.remove('open');
+}
+</script>
+</body>
+</html>
