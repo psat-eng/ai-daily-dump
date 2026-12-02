@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Daily Dump — December 2, 2026</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #161b27; --surface2: #1c2233; --border: #252d3d;
+    --text: #e2e8f0; --muted: #7a8499; --accent: #5b8ef0; --accent2: #7c6af5;
+    --green: #4ade80; --orange: #fb923c; --red: #f87171; --yellow: #facc15;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    font-size: 15px; line-height: 1.65; max-width: 740px; margin: 0 auto; padding: 48px 24px 80px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { margin-bottom: 40px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+  .header-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+  .header-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border-left: 2px solid var(--border); padding-left: 10px; margin-bottom: 16px; margin-top: 40px; }
+  .section-label.hot { color: var(--orange); border-color: rgba(251,146,60,0.4); }
+  .section-label.releases { color: var(--green); border-color: rgba(74,222,128,0.4); }
+  .section-label.horizon { color: var(--accent2); border-color: rgba(124,106,245,0.4); }
+  .section-label.reading { color: var(--yellow); border-color: rgba(250,204,21,0.4); }
+  .section-label.lesson { color: var(--accent); border-color: rgba(91,142,240,0.3); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin-bottom: 12px; }
+  .card:hover { border-color: #3a4060; }
+  .card-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+  .card-title a { color: var(--text); }
+  .card-title a:hover { color: var(--accent); text-decoration: none; }
+  .card-body { font-size: 13.5px; color: #b0bac9; line-height: 1.65; }
+  .card-body p { margin-bottom: 8px; }
+  .card-body p:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; border-radius: 4px; padding: 2px 7px; margin-bottom: 8px; }
+  .tag.new { background: rgba(74,222,128,0.12); color: var(--green); }
+  .tag.hot { background: rgba(251,146,60,0.12); color: var(--orange); }
+  .tag.tool { background: rgba(91,142,240,0.12); color: var(--accent); }
+  .tag.story { background: rgba(248,113,113,0.12); color: var(--red); }
+  .tag.read { background: rgba(250,204,21,0.1); color: var(--yellow); }
+  .lesson-card { background: linear-gradient(135deg, #131825 0%, #161d2e 100%); border: 1px solid rgba(91,142,240,0.2); border-radius: 8px; padding: 22px 24px; }
+  .lesson-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.4; }
+  .lesson-body { font-size: 14px; color: #cdd3db; line-height: 1.75; }
+  .lesson-body p { margin-bottom: 12px; }
+  .lesson-body p:last-child { margin-bottom: 0; }
+  .lesson-body code, .card-body code { background: #1e2540; border-radius: 3px; padding: 1px 5px; font-size: 12.5px; color: #a5b4fc; font-family: 'SF Mono', 'Fira Code', monospace; }
+  .lesson-body strong { color: var(--text); font-weight: 600; }
+  .section-label.flip { color: #22d3ee; border-color: rgba(34,211,238,0.4); }
+  .tag.flip { background: rgba(34,211,238,0.12); color: #22d3ee; }
+  .flip-angle { border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 4px; color: #cdd3db; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+</style>
+<body>
+<div class="header">
+  <div class="header-label">AI Daily Dump</div>
+  <h1>Wednesday, December 2, 2026</h1>
+  <div class="header-sub">Amazon open-sources Ergo, a 1.1T-parameter agentic model priced at $1 / $3 per million tokens, a 30-day traffic study blames Claude's 5-minute cache timer for 23% of coding-agent bills, Astral ships ty 1.0, and Mistral details the end-of-turn detector behind Voxtral Transcribe 3</div>
+</div>
+
+<div class="section-label hot">🔥 What's Hot Right Now</div>
+
+<div class="card">
+  <div class="tag hot">Open weights · Dec 1 · #2 on HN, 1,669 points</div>
+  <div class="card-title"><a href="https://www.aboutamazon.com/amazon-ergo" target="_blank">Amazon Ergo: a 1.1T-parameter open-weights model for agents and coding, at $1 / $3 per million tokens</a></div>
+  <div class="card-body">
+    <p>Amazon's Frontier Model Research group used the re:Invent keynote to release Ergo, a mixture-of-experts model with 1.1T total and 55B active parameters (256 routed experts, 8 active, plus one shared), a 1M-token context and 128K output, according to the <a href="https://huggingface.co/Amazon-FMR/Ergo" target="_blank">Hugging Face model card</a>. Weights ship under a free Amazon Ergo Open-Weights License that allows commercial use and redistribution, with MXFP4 (626 GB), MXFP8 and BF16 checkpoints and day-one SGLang and vLLM support. On Bedrock it is served on Trainium3 at over 400 output tokens per second for $1 input / $3 output per million tokens.</p>
+    <p>Amazon reports 74.2% on DeepSWE (second among open models behind Kimi K3.1 Pro's 77.9%), 46.2% on Terminal-Bench 4.0 and 70.0 on the independently run AutomationBench-AA. On its own held-out FMR-Bench tasks it scores 65.4, ahead of every open model tested but well behind Opus 5.5 (85.3) and GPT-6 Astra (80.8). Amazon also claims tasks finish 50% faster than Kimi K3.1 Pro at about 10% lower cost. Most numbers are Amazon's own runs.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag hot">Cost · Dec 1 · 436 points on HN</div>
+  <div class="card-title"><a href="https://www.requesty.ai/blog/claude-5-minute-prompt-cache" target="_blank">Claude's 5-minute cache timer is 23% of coding-agent bills, a 30-day traffic study finds</a></div>
+  <div class="card-body">
+    <p>Requesty analysed gateway traffic from Claude Code, OpenCode, Codex, Pi and Kilo between October 24 and November 22. Both labs now charge 1.25x input to write a cache and 0.05x to read it, but Claude's default TTL is 5 minutes while GPT-6.1 Sol's is a 30-minute minimum. The measured hit rate on the Anthropic API falls from 98.4% at 4:45–5:00 to 6.5% at 5:15–5:30, while GPT on Azure holds about 96% until minute 29.</p>
+    <p>The result: rebuilding expired caches cost 23.1% of the Claude bill versus 9.3% on GPT, with nearly all of the gap coming from 5–30 minute pauses (15.2% vs 0.8%). On Sonnet 5.5 and GPT-6.1 Sol, both listed at $2 / $10, a coffee-break pause costs an expected $0.28 versus $0.008. The author notes that most tools never opt into Claude's 1-hour TTL at a 2.0x write price, and that Anthropic and Vertex start the clock at request start, so long reasoning turns eat into the window.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag hot">Fine-tune · page updated Nov 30 · on HN Dec 1</div>
+  <div class="card-title"><a href="https://caveman.so/news/introducing-caveling-2-mini" target="_blank">Caveling-2-Mini trims Inkling-2-Mini's reasoning by 43% by retraining only its attention projections</a></div>
+  <div class="card-body">
+    <p>Caveman.so post-trained Thinking Machines' Inkling-2-Mini, the 26B / 3.4B-active looped MoE that tops Hugging Face's trending list, to cut overthinking: repeated self-checks and dead-end loops. Only the 168 BF16 attention projection tensors changed; the other 1,130 tensors are byte-identical. Training used on-policy self-distillation, then preference optimisation on 534 verified pairs. At xhigh effort across nine benchmarks the authors report 100.5% of base accuracy with 43.1% fewer reasoning tokens, and the effect carries over to vision inputs never seen in training.</p>
+    <p>Caveats are stated plainly: speedups are estimated from token ratios rather than wall-clock, SWE-bench and Terminal-Bench were not run, most suites were single runs, and LiveCodeBench v6 dropped from 75.4% to 72.0%. Weights are Apache 2.0.</p>
+  </div>
+</div>
+
+<div class="section-label releases">🚀 New Releases &amp; Updates</div>
+
+<div class="card">
+  <div class="tag tool">Tooling · Dec 1</div>
+  <div class="card-title"><a href="https://astral.sh/blog/ty-1.0" target="_blank">Astral's ty type checker reaches 1.0, and OpenAI reports a median 24x speedup after migrating</a></div>
+  <div class="card-body">
+    <p>Astral's Rust-based Python type checker and language server is now recommended for production. ty is OpenAI's default type checker across many millions of lines, and the migration brought a median 24x speedup and 73% lower peak memory. Astral's benchmarks put ty fastest on 16 of 18 projects for cold checks. Conformance-suite false positives fell from 224 at beta to 14. The release adds built-in Pydantic, Django, pytest and attrs support, <code>ty check --fix</code>, diagnostic baselines so CI flags only new errors, and preview type checking for PEP 723 scripts. Fast, low-noise type checking is increasingly a feedback signal for coding agents as much as for humans.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag new">Open weights · Dec 1</div>
+  <div class="card-title"><a href="https://huggingface.co/baidu/Unlimited-SVG" target="_blank">Baidu's Unlimited-SVG redraws any image as editable SVG with about 0.5B active parameters</a></div>
+  <div class="card-body">
+    <p>Built on DeepSeek-OCR, the 3B MoE model compresses a 2048×2048 image into 1,024 vision tokens and generates structured SVG, which Baidu says stays real-time past 10,000 output tokens. The card recommends low temperatures for CAD, diagrams and charts and higher ones for photos. It runs in Transformers and vLLM under an MIT licence. No benchmark results are published yet.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag new">Platforms · Dec 1</div>
+  <div class="card-title"><a href="https://openai.com/index/openai-aws-reinvent-2026/" target="_blank">OpenAI puts GPT-6 Cyber, Codex and managed agents on Bedrock</a></div>
+  <div class="card-body">
+    <p>Eligible AWS customers get GPT-6 Cyber through OpenAI's Daybreak Red programme, with GPT-6.2 Cyber "coming soon". GPT-6 Sol and Luna are available through Daybreak Blue, alongside Codex on Bedrock and a public preview of Amazon Bedrock Managed Agents for OpenAI. OpenAI is also funding up to $25 million in AWS credits for essential-services customers, at $50,000 each, expiring March 31, 2027. OpenAI says its models have grown faster on Bedrock than any other provider's in under six months.</p>
+  </div>
+</div>
+
+<div class="section-label horizon">🔭 On the Horizon</div>
+
+<div class="card">
+  <div class="tag new">Limited preview · Dec 1</div>
+  <div class="card-title"><a href="https://www.logicata.com/blog/31-announcements-aws-reinvent-2026-keynote/" target="_blank">Ergo Turbo on Trainium3SR: 2,200 tokens per second from an SRAM decode chip</a></div>
+  <div class="card-body">
+    <p>AWS announced Trainium3SR, which pairs Trainium3 for prefill with an SRAM-based Annapurna chip for the memory-bandwidth-bound decode phase. Running on both, Ergo Turbo Mode reaches 2,200 output tokens per second, more than five times standard Ergo, in limited preview with no pricing yet. Further out, AWS says Trainium4 UltraServers arrive in the second half of 2027 with 10x the FP4 compute and 5x the memory bandwidth of Trainium3, and that it will deploy 2 million more Nvidia GPUs across 2027–28, <a href="https://en.sedaily.com/business/2026/12/02/aws-builds-own-ai-model-teams-with-rivals-as-google-closes" target="_blank">per the Seoul Economic Daily</a>.</p>
+  </div>
+</div>
+
+<div class="section-label reading">📖 Also Worth Reading</div>
+
+<div class="card">
+  <div class="tag read">Science · Dec 1</div>
+  <div class="card-title"><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank">CellGemma: an open Gemma 4 model that predicts how cells respond to drugs</a></div>
+  <div class="card-body">
+    <p>Google DeepMind's CellGemma, built on the Gemma 4 E4B architecture and released under Apache 2.0, represents cells as "sentences" of active genes, with nearly 20,000 dedicated gene tokens, and was trained on more than 564 million cell states. Google says it was the only model in its study to beat the population average on all 32 benchmark evaluations, and that drugs it prioritised made thyroid cancer cells vulnerable to GPNMB CAR T cells in lab tests. It runs on a single workstation GPU.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag read">Open source · Dec 1</div>
+  <div class="card-title"><a href="https://gamemaker.io/en/blog/gamemaker-ai-contributions" target="_blank">GameMaker adopts Godot's AI contribution policy</a></div>
+  <div class="card-body">
+    <p>GameMaker formally adopts Godot's rules: no agent-submitted pull requests, no AI-written text in human-to-human discussion, no generated documentation, images or audio, and no substantial AI-generated code, with changes of 15 lines or fewer treated as trivial. The stated principle is that "humans should be the first and last stop" for contributions. The post drew a heated thread on HN.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag read">Cloud · Dec 2</div>
+  <div class="card-title"><a href="https://en.sedaily.com/business/2026/12/02/aws-builds-own-ai-model-teams-with-rivals-as-google-closes" target="_blank">The market context behind AWS's open model: its cloud lead over Google has shrunk to 10 points</a></div>
+  <div class="card-body">
+    <p>Citing Synergy Research Group, the Seoul Economic Daily puts AWS's cloud share at 26% this year, down from 31% in Q3 2024, while Google Cloud rose from 13% to 16%. The gap has halved from 18 points to 10 in two years, which frames Ergo, the OpenAI tie-up and Bedrock Gateway as a bid to keep model spend on AWS.</p>
+  </div>
+</div>
+
+<div class="section-label flip">🛠️ Flip Tech Watch</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · deep dive Dec 1 (models launched Oct 20)</div>
+  <div class="card-title"><a href="https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive" target="_blank">Voxtral Transcribe 3: a semantic end-of-turn head, context biasing and record telephone-audio diarization</a></div>
+  <div class="card-body">
+    <p>Mistral's technical deep dive explains how its realtime ASR decides a caller has finished. A linear "Semantic VAD" head on the decoder's final hidden state predicts whether the user is still speaking, so a mid-sentence pause reads differently from a finished thought, and a state machine applies the thresholds (defaults: end threshold 0.33, 500 ms minimum silence, 3 s timeout). Mistral reports state-of-the-art false cut-off rates under one second of latency on LiveKit's benchmark. The realtime model's delay is configurable from 80 to 1,200 ms, with 480 ms recommended. Context biasing lifts keyphrase recall on Earnings-22 from 81.4% to 94.6%, and the Small model posts a 6.6% cpWER on Switchboard telephone audio. Realtime transcription is listed at $0.008 per minute, and Mistral open-sourced its multilingual normaliser.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> the semantic end-of-turn head targets the same problem as caller endpointing in Flip's voice agents, and context biasing maps directly onto feeding each client's product names, SKUs and order-number formats into ASR. What to test first is false cut-off rate and order-number accuracy on Flip's own 8 kHz call recordings against the current stack. The published numbers are Mistral's and mostly from clean or benchmark audio.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Dec 1</div>
+  <div class="card-title"><a href="https://montecarlo.ai/blog-aws-reinvent-2026-keynote" target="_blank">AWS Greenlight enforces agent rules outside the model, checked by automated reasoning</a></div>
+  <div class="card-body">
+    <p>Greenlight, in preview, turns plain-language policies into deterministic rules that are enforced at a gateway or sandbox rather than in the prompt, so they hold even if the agent is buggy or manipulated. AWS gives refunds above a set amount requiring human approval as an example. It starts from baseline rules, recommends more from SOPs, security policies and past agent traces, checks the rule set for contradictions, and uses automated reasoning to verify rules hold in every state. Delta uses it for flight-rebooking policy, and ServiceNow plans to offer it to more than 500 enterprises. It launched alongside IAM for Agents, which gives each agent and sub-agent a short-lived, verifiable identity with actions logged in CloudTrail. AWS has published no latency or coverage figures.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> refund limits, return-window checks and order cancellations are exactly the actions where a voice agent's policy should not live only in the prompt. The pattern of deterministic checks on tool calls, sitting outside the model, is worth copying whether or not Flip runs on Bedrock. Mining rules from past call traces also overlaps with Flip's QA review of escalated calls. Added latency per tool call is the first thing to measure, since voice turns have little slack.</p>
+  </div>
+</div>
+
+<div class="section-label lesson">🧠 Today's Lesson</div>
+
+<div class="lesson-card">
+  <div class="lesson-title">Prompt cache TTLs: why a coffee break can cost more than a night's sleep</div>
+  <div class="lesson-body">
+    <p>A prompt cache stores the attention <strong>KV state</strong> for a prompt prefix on the provider's servers. An agent resends its whole conversation every turn, so turn twenty carries the system prompt, tool schemas and nineteen turns of history. With a cache hit, that prefix is billed at about <strong>0.05x</strong> the input price. Writing new tokens into the cache costs about <strong>1.25x</strong>.</p>
+    <p>Each cache entry has a <strong>time-to-live</strong>, and every read resets it. While an agent loops on its own, requests arrive seconds apart and the cache stays warm. The cost appears when the loop stops for a human. If the gap exceeds the TTL, the next turn rewrites the entire prefix at 1.25x, which is 25 times the price of a warm read.</p>
+    <p>That makes the cost curve a <strong>cliff, not a slope</strong>. With a 5-minute TTL, an 8-minute pause costs exactly as much as an overnight one, and because short pauses are far more common, they dominate the bill. That is the pattern in Requesty's data. The fixes are mechanical: pay for a longer TTL when sessions are human-paced (1 hour at 2.0x write on Claude), know whether the clock starts at request start or response end, and order prompts so the stable parts come first. Logging cache-read versus cache-write tokens per request is the only way to see which regime a workload is in.</p>
+  </div>
+</div>
+
+<!-- ARCHIVE SIDEBAR -->
+<style>
+  .arc-btn {
+    position: fixed; top: 18px; right: 18px; z-index: 200;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 11px; font-size: 12px;
+    color: var(--muted); cursor: pointer; display: flex;
+    align-items: center; gap: 6px; user-select: none;
+    transition: border-color 0.15s, color 0.15s;
+    font-family: inherit;
+  }
+  .arc-btn:hover { border-color: #3a4060; color: var(--text); }
+  .arc-overlay {
+    display: none; position: fixed; inset: 0; z-index: 198;
+    background: rgba(0,0,0,0.45);
+  }
+  .arc-overlay.open { display: block; }
+  .arc-panel {
+    position: fixed; top: 0; right: 0; height: 100vh; width: 200px;
+    background: var(--surface); border-left: 1px solid var(--border);
+    z-index: 199; padding: 56px 14px 24px; overflow-y: auto;
+    transform: translateX(100%); transition: transform 0.22s ease;
+  }
+  .arc-panel.open { transform: translateX(0); }
+  .arc-panel-title {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 14px; padding-left: 4px;
+  }
+  .arc-item {
+    display: block; padding: 7px 8px; border-radius: 5px;
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    margin-bottom: 2px; transition: background 0.1s, color 0.1s;
+  }
+  .arc-item:hover { background: #1e2333; color: var(--text); }
+  .arc-item.current { background: rgba(91,142,240,0.12); color: var(--accent); font-weight: 600; }
+  .arc-close {
+    position: absolute; top: 14px; right: 14px;
+    background: none; border: none; color: var(--muted);
+    cursor: pointer; font-size: 18px; line-height: 1; padding: 4px;
+  }
+  .arc-close:hover { color: var(--text); }
+</style>
+<div class="arc-overlay" id="arcOverlay" onclick="arcClose()"></div>
+<div class="arc-panel" id="arcPanel">
+  <button class="arc-close" onclick="arcClose()">&#x2715;</button>
+  <div class="arc-panel-title">Past Issues</div>
+  <div id="arcList"><span style="color:var(--muted);font-size:12px">Loading…</span></div>
+</div>
+<button class="arc-btn" onclick="arcToggle()">
+  <svg width="13" height="11" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="0" y1="1" x2="18" y2="1"/><line x1="0" y1="7" x2="18" y2="7"/><line x1="0" y1="13" x2="18" y2="13"/></svg>
+  Past issues
+</button>
+<script>
+(function(){
+  var PAD = function(n){return String(n).padStart(2,'0');};
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var DAYS   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var current = window.location.pathname.split('/').pop().replace(/\.html$/,'');
+  var found = [], tasks = [];
+  for(var i=0;i<45;i++){
+    (function(offset){
+      var d = new Date(); d.setDate(d.getDate()-offset);
+      var s = d.getFullYear()+'-'+PAD(d.getMonth()+1)+'-'+PAD(d.getDate());
+      tasks.push(fetch('./'+s+'.html',{method:'HEAD'}).then(function(r){if(r.ok)found.push({s:s,d:new Date(d)});}).catch(function(){}));
+    })(i);
+  }
+  Promise.all(tasks).then(function(){
+    found.sort(function(a,b){return b.d-a.d;});
+    var html='';
+    found.forEach(function(f){
+      var label=DAYS[f.d.getDay()]+', '+MONTHS[f.d.getMonth()]+' '+f.d.getDate();
+      var cls='arc-item'+(f.s===current?' current':'');
+      html+='<a class="'+cls+'" href="./'+f.s+'.html">'+label+'</a>';
+    });
+    document.getElementById('arcList').innerHTML=html||'<span style="color:var(--muted);font-size:12px">None found</span>';
+  });
+})();
+function arcToggle(){
+  var p=document.getElementById('arcPanel'),o=document.getElementById('arcOverlay');
+  var open=p.classList.contains('open');
+  if(open){arcClose();}else{p.classList.add('open');o.classList.add('open');}
+}
+function arcClose(){
+  document.getElementById('arcPanel').classList.remove('open');
+  document.getElementById('arcOverlay').classList.remove('open');
+}
+</script>
+</body>
+</html>
