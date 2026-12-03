@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Daily Dump — December 3, 2026</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #161b27; --surface2: #1c2233; --border: #252d3d;
+    --text: #e2e8f0; --muted: #7a8499; --accent: #5b8ef0; --accent2: #7c6af5;
+    --green: #4ade80; --orange: #fb923c; --red: #f87171; --yellow: #facc15;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    font-size: 15px; line-height: 1.65; max-width: 740px; margin: 0 auto; padding: 48px 24px 80px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { margin-bottom: 40px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+  .header-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+  .header-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border-left: 2px solid var(--border); padding-left: 10px; margin-bottom: 16px; margin-top: 40px; }
+  .section-label.hot { color: var(--orange); border-color: rgba(251,146,60,0.4); }
+  .section-label.releases { color: var(--green); border-color: rgba(74,222,128,0.4); }
+  .section-label.horizon { color: var(--accent2); border-color: rgba(124,106,245,0.4); }
+  .section-label.reading { color: var(--yellow); border-color: rgba(250,204,21,0.4); }
+  .section-label.lesson { color: var(--accent); border-color: rgba(91,142,240,0.3); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin-bottom: 12px; }
+  .card:hover { border-color: #3a4060; }
+  .card-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+  .card-title a { color: var(--text); }
+  .card-title a:hover { color: var(--accent); text-decoration: none; }
+  .card-body { font-size: 13.5px; color: #b0bac9; line-height: 1.65; }
+  .card-body p { margin-bottom: 8px; }
+  .card-body p:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; border-radius: 4px; padding: 2px 7px; margin-bottom: 8px; }
+  .tag.new { background: rgba(74,222,128,0.12); color: var(--green); }
+  .tag.hot { background: rgba(251,146,60,0.12); color: var(--orange); }
+  .tag.tool { background: rgba(91,142,240,0.12); color: var(--accent); }
+  .tag.story { background: rgba(248,113,113,0.12); color: var(--red); }
+  .tag.read { background: rgba(250,204,21,0.1); color: var(--yellow); }
+  .lesson-card { background: linear-gradient(135deg, #131825 0%, #161d2e 100%); border: 1px solid rgba(91,142,240,0.2); border-radius: 8px; padding: 22px 24px; }
+  .lesson-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.4; }
+  .lesson-body { font-size: 14px; color: #cdd3db; line-height: 1.75; }
+  .lesson-body p { margin-bottom: 12px; }
+  .lesson-body p:last-child { margin-bottom: 0; }
+  .lesson-body code, .card-body code { background: #1e2540; border-radius: 3px; padding: 1px 5px; font-size: 12.5px; color: #a5b4fc; font-family: 'SF Mono', 'Fira Code', monospace; }
+  .lesson-body strong { color: var(--text); font-weight: 600; }
+  .section-label.flip { color: #22d3ee; border-color: rgba(34,211,238,0.4); }
+  .tag.flip { background: rgba(34,211,238,0.12); color: #22d3ee; }
+  .flip-angle { border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 4px; color: #cdd3db; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+</style>
+<body>
+<div class="header">
+  <div class="header-label">AI Daily Dump</div>
+  <h1>Thursday, December 3, 2026</h1>
+  <div class="header-sub">AI labs' disclosure of new attacks on 256-bit elliptic curves pushes the NSA, eight tech giants and Cloudflare into an emergency post-quantum migration, Gemini 4 Live cuts voice-agent time to first audio to 0.39 seconds, OpenBMB ships a 15B on-device agent model, and MiniMax previews a 2.74T open-weight MoE</div>
+</div>
+
+<div class="section-label hot">🔥 What's Hot Right Now</div>
+
+<div class="card">
+  <div class="tag hot">Security · Dec 2–3 · #1 on HN, 2,622 points</div>
+  <div class="card-title"><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank">AI-found cryptography attacks trigger an NSA call for an immediate move to post-quantum algorithms</a></div>
+  <div class="card-body">
+    <p>The NSA's December 2 release says "frontier SI companies" have responsibly disclosed "recent discoveries that impact the security of some cryptographic systems currently in use," and tells National Security Systems owners to accelerate the transition to post-quantum cryptography immediately. A companion statement says the advances "do not present an immediate and widespread threat." The same day, Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle published a <a href="https://openai.com/index/joint-statement-post-quantum-cryptography/" target="_blank">joint statement</a> backing the guidance.</p>
+    <p>Cryptographer Filippo Valsorda's <a href="https://words.filippo.io/nsa-advisory/" target="_blank">reading of the advisory</a> (1,092 points on HN) concludes that P-256 and Curve25519/X25519/Ed25519 are "likely broken or significantly weaker than we thought," that the attack is probably classical rather than quantum, that RSA and P-384 are acceptable stopgaps, and that ML-KEM and ML-DSA remain sound. On December 3 <a href="https://blog.cloudflare.com/project-quantum-leap/" target="_blank">Cloudflare</a> pulled its fully post-quantum target forward from 2029 to 2027, citing "AI-accelerated research" as a second reason alongside quantum computers, with post-quantum JWTs, TLS and SSH across its interfaces by Q2 2027. It is the clearest public case so far of frontier models materially changing the security baseline.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag hot">Agents · Dec 1 · 256 points on HN</div>
+  <div class="card-title"><a href="https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/" target="_blank">"Agent harnesses need their eBPF": agents write their own compaction and budget policies, and Z3 proves them safe first</a></div>
+  <div class="card-body">
+    <p>UT Austin's ext harness lets an agent write execution policies (when to compact, what reasoning effort to use, how to stay in budget) through typed hooks in a restricted language. Before any policy loads, an SMT verifier proves it satisfies built-in and operator rules for every valid input, much as the Linux verifier gates eBPF programs. It wraps Claude Code without modifying it.</p>
+    <p>The authors report zero rule violations across more than 550 runs and a $0.30 budget held in all six runs of a 1.2M-token log-QA task. On a Mastodon-style build under a 100K context budget, vanilla Claude Code stopped after 22 tool calls with 0 of 150 tests passing, while ext reached 147 of 150. A reusable policy lifted Opus from 14/27 to 22/27 solves on nine coding tasks at the same cost. A separate measurement found that always using the highest reasoning effort cost up to 5.9x the cheapest effort level that reliably solved a task. Code is not released yet.</p>
+  </div>
+</div>
+
+<div class="section-label releases">🚀 New Releases &amp; Updates</div>
+
+<div class="card">
+  <div class="tag new">Voice · Dec 2</div>
+  <div class="card-title"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank">Gemini 4 Live: 0.39-second time to first audio, adjustable thinking and 79.6% on Tau Voice v2</a></div>
+  <div class="card-body">
+    <p>Google says Gemini 4 Live is more than 3x faster than Gemini 3.8 Live, cutting initial latency from over a second to 0.39 seconds, and raises Tau Voice v2 from 65.1% to 79.6% at its high thinking level. Thinking levels can be set per situation, and when a request needs multi-step tool calls the model acknowledges the user immediately and keeps talking while the work runs in parallel. Developers get more than 2,000 preset voices, custom voice replication for Tier 3 projects behind verbal consent checks, and proactive video in preview.</p>
+    <p>Gemini 4 Live Translate cuts initial translation latency from over three seconds to under two across 70+ languages and adds echo reduction. Both are rolling out in Google AI Studio and the Gemini Live API. Benchmarks are Google's own runs.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag new">Open weights · Dec 3</div>
+  <div class="card-title"><a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B" target="_blank">MiniCPM5-15B-A2.5B: an Apache 2.0 MoE for on-device agents that OpenBMB says runs in about 3 GB on a phone</a></div>
+  <div class="card-body">
+    <p>OpenBMB's new sparse MoE has 15B total and 2.5B active parameters (160 routed experts, 16 active plus one shared), a 524K context, and grouped-query attention with just 2 KV heads for 32 query heads. The card reports 52 tokens per second on an iPhone 18 Pro Max without memory limits, and 30 tokens per second in about 3 GB using expert prefetching, with routing trained to predict prefetches about 11% more accurately. It claims the top AA-Index score among models under 20B, wins on 22 of 36 benchmarks against compared MoE baselines, and an official gold medal at CMO 2026.</p>
+    <p>The release ships unusually complete: base, mid-train, SFT and final checkpoints, plus GGUF, MLX, GPTQ, LiteRT and a DSpark speculative-decoding draft model, with vLLM and SGLang serving from day one.</p>
+  </div>
+</div>
+
+<div class="section-label horizon">🔭 On the Horizon</div>
+
+<div class="card">
+  <div class="tag new">Announced, weights pending · Dec 3</div>
+  <div class="card-title"><a href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank">MiniMax-M4: a 2.74T-parameter open-weight multimodal MoE with KV cache offloaded to SSD</a></div>
+  <div class="card-body">
+    <p>MiniMax published the technical report for M4, with 2.74T total and 66B active parameters and a 1M-token context, and says weights will follow "soon." The report introduces MiniMax Sparse Attention 2 and MFlashKV, which offload runtime KV caches to SSDs "without compromising latency" to work around HBM limits, and a scale-out-then-scale-in RL recipe: specialist models trained in parallel across clusters, then merged by multi-teacher on-policy distillation. MiniMax claims higher throughput and lower latency on Huawei's Ascend 950DT than many smaller open models achieve on GB300. All claims are unverified until weights ship.</p>
+  </div>
+</div>
+
+<div class="section-label reading">📖 Also Worth Reading</div>
+
+<div class="card">
+  <div class="tag read">Analysis · Dec 3</div>
+  <div class="card-title"><a href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html" target="_blank">Sebastian Raschka: open-weight models trail the proprietary frontier by about 3 months, US open models by about 6</a></div>
+  <div class="card-body">
+    <p>Using the Artificial Analysis Progress Index v1, Raschka measures how long before release a proprietary model first matched each open-weight launch. Kimi K3.1 Pro leads open models at 337, a level Claude Fable 5.1 reached 93 days earlier, against Claude Fable 5.2's frontier score of 368. Amazon Ergo leads US open models at 323, 177 days behind. Historical lags at launch range from 71 days (Llama 3.1 405B) to 175 days (Ergo).</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag read">Research · Dec 2</div>
+  <div class="card-title"><a href="https://openai.com/index/the-demand-for-frontier-intelligence/" target="_blank">OpenAI: business users' requests to large reasoning models grew 3.5x in seven months</a></div>
+  <div class="card-body">
+    <p>OpenAI Economic Research finds weekly frontier-model requests per active ChatGPT Business and Enterprise user rose 3.5x between April 20 and November 22, against 1.4x for all requests. Engineering and IT lean on reasoning models most. Across 19 departments, GDPval gains from GPT-5.6 correlated with usage growth at only 0.34, which the authors read as benchmarks being a partial guide to demand.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag read">Funding · Dec 2</div>
+  <div class="card-title"><a href="https://www.discoveryloop.com/blog/our-seed-round/" target="_blank">Jeff Dean's Discovery Loop raises a $1.2B seed round</a></div>
+  <div class="card-body">
+    <p>Founded in August by Jeff Dean and three co-founders, the public benefit corporation's round was led by Radical Ventures and Khosla Ventures with Alphabet participating. The 43-person team says it has run more than 5,000 automated improvement loops in which agents improve its models and infrastructure, and claims at least 10x productivity per person.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag read">Research · Dec 3 · 133 points on HN</div>
+  <div class="card-title"><a href="https://ruxytrace.com/research/thought-transfer/" target="_blank">Silent speech from brain recordings, decoded by injecting vectors into Qwen's layer 18</a></div>
+  <div class="card-body">
+    <p>RuxyTrace trained an adapter under 1% of Qwen2.5-7B's size to map public intracortical recordings into 40 vectors fed into layer 18 of 28, with Qwen itself unchanged. On 100 test recordings, 21 came back word for word and 23 more were one word off. The finding with broader reach: injected at a deep layer, the information was readable but hard to reason over, and letting the model write it out in a chain of thought first, which re-feeds it at layer 0, lifted a meaning-matching task from chance (25/100) to 62/100.</p>
+  </div>
+</div>
+
+<div class="section-label flip">🛠️ Flip Tech Watch</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Dec 1</div>
+  <div class="card-title"><a href="https://www.cmpnd.ai/blog/optimizing-decision-models-side-questions.html" target="_blank">SideQuestions: a DSPy optimizer that makes fast decision models more accurate by asking extra yes/no questions</a></div>
+  <div class="card-body">
+    <p>Cmpnd's new optimizer targets "system one" decision models, which return typed answers as probabilities and cache a shared state across many questions. A reflection LLM proposes auxiliary yes/no questions, the decision model answers them on training data, and a small regression combines the answers, dropping questions that add nothing; GEPA evolves the question set. On deceptive hotel reviews, ten side questions lifted the Jev model from 57.3% to 79.5% accuracy, beating GPT-6-Luna's 72.0%, at 0.07 s median latency versus 1.74 s. Because of the shared-state cache, ten extra questions only about doubled cost per call and added 7% latency. It installs as <code>dspy-side-questions</code>.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> intent routing and escalate-or-continue decisions on calls are exactly the typed, latency-critical questions decision models suit, and side questions such as "does the caller mention an order number?" or "is this a second contact about the same issue?" could lift accuracy without moving to a slower LLM. The first test is to run it on a labelled set of escalated calls and check whether gains hold on held-out clients. The reported numbers are Cmpnd's, on three public text datasets, not on transcribed speech.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Dec 2</div>
+  <div class="card-title"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank">Gemini 4 Live's talk-while-tools-run pattern for voice agents</a></div>
+  <div class="card-body">
+    <p>Beyond the latency figures in New Releases, Google frames the release around a voice-agent problem: fast models fail on complex requests, while smarter ones leave callers "waiting in awkward silence" while they look up an order or check a policy. Gemini 4 Live acknowledges immediately and keeps the conversation going while multi-step tool calls run in parallel, and thinking level can be raised only for harder turns.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> order lookups and return-policy checks are the turns where Flip's voice agents spend the most silence, so the concurrent acknowledge-and-act pattern and per-turn thinking levels map directly onto order and returns workflows. Worth benchmarking against the current stack on end-to-end latency and task success on 8 kHz telephone audio. Custom voice replication could also give clients a brand voice, subject to Google's verbal-consent requirement. The latency and Tau Voice numbers are Google's own and measured on its API, not over a phone line.</p>
+  </div>
+</div>
+
+<div class="section-label lesson">🧠 Today's Lesson</div>
+
+<div class="lesson-card">
+  <div class="lesson-title">Grouped-query attention: why MiniCPM5 keeps only 2 KV heads for 32 query heads</div>
+  <div class="lesson-body">
+    <p>During generation, every layer stores a <strong>key and a value vector</strong> for every past token, per attention head. That KV cache, not the weights, is what grows with context length and caps how many conversations a GPU can serve at once. In classic multi-head attention (MHA), each of the 32 query heads has its own K and V head, so the cache is 32 heads wide.</p>
+    <p><strong>Grouped-query attention (GQA)</strong> lets several query heads share one K/V head. MiniCPM5-15B-A2.5B uses 32 query heads but only 2 KV heads, so 16 query heads read from each shared pair. With 28 layers, head dimension 128 and BF16, the cache costs 2 (K and V) × 28 × 2 × 128 × 2 bytes, or about <strong>28 KB per token</strong>. With full MHA it would be 16x that, about 450 KB. At 32K tokens that is roughly 0.9 GB versus about 15 GB, which decides whether a long agent session fits on a phone at all.</p>
+    <p>The trade-off is expressiveness: fewer K/V heads mean the query heads in a group must look at the same projected keys, which can cost some quality. Training with GQA from the start (or "uptraining" an MHA checkpoint) recovers most of it. Multi-query attention is the extreme of one KV head, and MLA compresses K/V into a latent instead. GQA also compounds with other savings: FP8 KV halves the 28 KB again, and SSD offload schemes like MiniMax's MFlashKV attack the same memory wall from the storage side.</p>
+  </div>
+</div>
+
+<!-- ARCHIVE SIDEBAR -->
+<style>
+  .arc-btn {
+    position: fixed; top: 18px; right: 18px; z-index: 200;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 11px; font-size: 12px;
+    color: var(--muted); cursor: pointer; display: flex;
+    align-items: center; gap: 6px; user-select: none;
+    transition: border-color 0.15s, color 0.15s;
+    font-family: inherit;
+  }
+  .arc-btn:hover { border-color: #3a4060; color: var(--text); }
+  .arc-overlay {
+    display: none; position: fixed; inset: 0; z-index: 198;
+    background: rgba(0,0,0,0.45);
+  }
+  .arc-overlay.open { display: block; }
+  .arc-panel {
+    position: fixed; top: 0; right: 0; height: 100vh; width: 200px;
+    background: var(--surface); border-left: 1px solid var(--border);
+    z-index: 199; padding: 56px 14px 24px; overflow-y: auto;
+    transform: translateX(100%); transition: transform 0.22s ease;
+  }
+  .arc-panel.open { transform: translateX(0); }
+  .arc-panel-title {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 14px; padding-left: 4px;
+  }
+  .arc-item {
+    display: block; padding: 7px 8px; border-radius: 5px;
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    margin-bottom: 2px; transition: background 0.1s, color 0.1s;
+  }
+  .arc-item:hover { background: #1e2333; color: var(--text); }
+  .arc-item.current { background: rgba(91,142,240,0.12); color: var(--accent); font-weight: 600; }
+  .arc-close {
+    position: absolute; top: 14px; right: 14px;
+    background: none; border: none; color: var(--muted);
+    cursor: pointer; font-size: 18px; line-height: 1; padding: 4px;
+  }
+  .arc-close:hover { color: var(--text); }
+</style>
+<div class="arc-overlay" id="arcOverlay" onclick="arcClose()"></div>
+<div class="arc-panel" id="arcPanel">
+  <button class="arc-close" onclick="arcClose()">&#x2715;</button>
+  <div class="arc-panel-title">Past Issues</div>
+  <div id="arcList"><span style="color:var(--muted);font-size:12px">Loading…</span></div>
+</div>
+<button class="arc-btn" onclick="arcToggle()">
+  <svg width="13" height="11" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="0" y1="1" x2="18" y2="1"/><line x1="0" y1="7" x2="18" y2="7"/><line x1="0" y1="13" x2="18" y2="13"/></svg>
+  Past issues
+</button>
+<script>
+(function(){
+  var PAD = function(n){return String(n).padStart(2,'0');};
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var DAYS   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var current = window.location.pathname.split('/').pop().replace(/\.html$/,'');
+  var found = [], tasks = [];
+  for(var i=0;i<45;i++){
+    (function(offset){
+      var d = new Date(); d.setDate(d.getDate()-offset);
+      var s = d.getFullYear()+'-'+PAD(d.getMonth()+1)+'-'+PAD(d.getDate());
+      tasks.push(fetch('./'+s+'.html',{method:'HEAD'}).then(function(r){if(r.ok)found.push({s:s,d:new Date(d)});}).catch(function(){}));
+    })(i);
+  }
+  Promise.all(tasks).then(function(){
+    found.sort(function(a,b){return b.d-a.d;});
+    var html='';
+    found.forEach(function(f){
+      var label=DAYS[f.d.getDay()]+', '+MONTHS[f.d.getMonth()]+' '+f.d.getDate();
+      var cls='arc-item'+(f.s===current?' current':'');
+      html+='<a class="'+cls+'" href="./'+f.s+'.html">'+label+'</a>';
+    });
+    document.getElementById('arcList').innerHTML=html||'<span style="color:var(--muted);font-size:12px">None found</span>';
+  });
+})();
+function arcToggle(){
+  var p=document.getElementById('arcPanel'),o=document.getElementById('arcOverlay');
+  var open=p.classList.contains('open');
+  if(open){arcClose();}else{p.classList.add('open');o.classList.add('open');}
+}
+function arcClose(){
+  document.getElementById('arcPanel').classList.remove('open');
+  document.getElementById('arcOverlay').classList.remove('open');
+}
+</script>
+</body>
+</html>
