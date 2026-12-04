@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Daily Dump — December 4, 2026</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #161b27; --surface2: #1c2233; --border: #252d3d;
+    --text: #e2e8f0; --muted: #7a8499; --accent: #5b8ef0; --accent2: #7c6af5;
+    --green: #4ade80; --orange: #fb923c; --red: #f87171; --yellow: #facc15;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    font-size: 15px; line-height: 1.65; max-width: 740px; margin: 0 auto; padding: 48px 24px 80px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { margin-bottom: 40px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+  .header-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+  .header-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border-left: 2px solid var(--border); padding-left: 10px; margin-bottom: 16px; margin-top: 40px; }
+  .section-label.hot { color: var(--orange); border-color: rgba(251,146,60,0.4); }
+  .section-label.releases { color: var(--green); border-color: rgba(74,222,128,0.4); }
+  .section-label.horizon { color: var(--accent2); border-color: rgba(124,106,245,0.4); }
+  .section-label.reading { color: var(--yellow); border-color: rgba(250,204,21,0.4); }
+  .section-label.lesson { color: var(--accent); border-color: rgba(91,142,240,0.3); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin-bottom: 12px; }
+  .card:hover { border-color: #3a4060; }
+  .card-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+  .card-title a { color: var(--text); }
+  .card-title a:hover { color: var(--accent); text-decoration: none; }
+  .card-body { font-size: 13.5px; color: #b0bac9; line-height: 1.65; }
+  .card-body p { margin-bottom: 8px; }
+  .card-body p:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; border-radius: 4px; padding: 2px 7px; margin-bottom: 8px; }
+  .tag.new { background: rgba(74,222,128,0.12); color: var(--green); }
+  .tag.hot { background: rgba(251,146,60,0.12); color: var(--orange); }
+  .tag.tool { background: rgba(91,142,240,0.12); color: var(--accent); }
+  .tag.story { background: rgba(248,113,113,0.12); color: var(--red); }
+  .tag.read { background: rgba(250,204,21,0.1); color: var(--yellow); }
+  .lesson-card { background: linear-gradient(135deg, #131825 0%, #161d2e 100%); border: 1px solid rgba(91,142,240,0.2); border-radius: 8px; padding: 22px 24px; }
+  .lesson-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.4; }
+  .lesson-body { font-size: 14px; color: #cdd3db; line-height: 1.75; }
+  .lesson-body p { margin-bottom: 12px; }
+  .lesson-body p:last-child { margin-bottom: 0; }
+  .lesson-body code, .card-body code { background: #1e2540; border-radius: 3px; padding: 1px 5px; font-size: 12.5px; color: #a5b4fc; font-family: 'SF Mono', 'Fira Code', monospace; }
+  .lesson-body strong { color: var(--text); font-weight: 600; }
+  .section-label.flip { color: #22d3ee; border-color: rgba(34,211,238,0.4); }
+  .tag.flip { background: rgba(34,211,238,0.12); color: #22d3ee; }
+  .flip-angle { border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 4px; color: #cdd3db; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+</style>
+<body>
+<div class="header">
+  <div class="header-label">AI Daily Dump</div>
+  <h1>Friday, December 4, 2026</h1>
+  <div class="header-sub">Alibaba opens the Qwen4 family with a 1M-context 35B-A3B hybrid, a startup runs the 748B DeepSeek-V4.1-Flash unquantized on one RTX 4090, DeepSeek sets a safety red line for future open weights, and a reported OpenAI revenue miss sends Asian tech stocks sliding</div>
+</div>
+
+<div class="section-label hot">🔥 What's Hot Right Now</div>
+
+<div class="card">
+  <div class="tag hot">Open weights · Dec 4 · 897 points on HN</div>
+  <div class="card-title"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank">Qwen4-35B-A3B: the first downloadable Qwen4, with a 1M-token native context and three linear-attention layers for every full one</a></div>
+  <div class="card-body">
+    <p>Alibaba's model card lists 35B total and 3B active parameters, plus a 20B n-gram embedding table and a 2B multi-token-prediction layer. Its 40 layers repeat a fixed pattern ten times: three Gated DeltaNet (linear attention) blocks, then one "Qwen Sparse Attention" block, each feeding a 256-expert MoE with 8 routed experts and 1 shared expert active. It takes image and video input, ships under Apache 2.0, and lists a native context of 1,048,576 tokens.</p>
+    <p>The card names SGLang, vLLM and TokenSpeed for production serving and llama.cpp, Ollama, Unsloth, mlx-vlm and LiteRT-LM for local use. Benchmark results appear only as a chart, covering Terminal Bench 4.1, APEX-Agents and Alibaba's own Work360; no numbers are given in the text. Qwen4-Max, the 2.4T flagship released November 15, has not been released as open weights.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag hot">Inference · Dec 3 · 380 points on HN</div>
+  <div class="card-title"><a href="https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090" target="_blank">The 748B DeepSeek-V4.1-Flash at release precision on one RTX 4090, at 79 tokens per second</a></div>
+  <div class="card-body">
+    <p>Axel Labs reports running the official FP8 + MXFP4 weights (510.3 GB, no re-quantization) on its Axel Engine with a single 24 GB RTX 4090 using 22.7 GiB of VRAM, an EPYC 9534 and 468.1 GiB of host memory. A 6,862-token generation decoded at 78.76 tokens per second with a 4.5-second time to first token; a batch of 18 short prompts averaged 42.81 tokens per second.</p>
+    <p>The catch is prefill: a 128K-token retrieval prompt took 196.9 seconds before the first token appeared, although it found all three hidden values. The headline figure comes from a single filmed run on the company's own hardware, and the result depends as much on nearly half a terabyte of RAM as on the GPU.</p>
+  </div>
+</div>
+
+<div class="section-label releases">🚀 New Releases &amp; Updates</div>
+
+<div class="card">
+  <div class="tag new">Open model · Dec 2 · 948 points on HN</div>
+  <div class="card-title"><a href="https://openeurollm.eu/blog/prelude-announcement" target="_blank">Prelude 9B: OpenEuroLLM's first model, open end to end across 35 languages</a></div>
+  <div class="card-body">
+    <p>The EU-funded consortium trained the dense, text-only base model on about 10 trillion tokens using 1,024 GPUs on the Leonardo supercomputer at CINECA. The architecture closely follows Qwen 3, with a team-trained 256K-token vocabulary, and the data mix is roughly 80% English, math and code. The Apache 2.0 release includes checkpoints, training data, code, configs, W&amp;B logs and evaluations; annealing-phase data and an instruct model are still to come.</p>
+    <p>The consortium says Prelude ranks among the strongest open models evaluated on multilingual benchmarks such as Belebele, Global MMLU and INCLUDE, and is broadly competitive with similar-size fully open models on decontaminated English tests. It is a base model only, not tuned or safety-filtered for chat.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag new">Image · Dec 3</div>
+  <div class="card-title"><a href="https://bfl.ai/blog/flux-3-1" target="_blank">FLUX 3.1 Image adds mask editing, hex-color control and 16 MP output from $0.015 an image</a></div>
+  <div class="card-body">
+    <p>Black Forest Labs' update brings brush-mask edits that change only selected pixels, bounding-box placement, multi-reference consistency, style transfer, in-image text translation that matches the original lettering, and generation up to 16 MP. It comes in <code>fast</code> ($0.015 per 1 MP image) and <code>quality</code> ($0.030) modes through the BFL API and Image Studio, with text-to-image in 2.7 and 3.2 seconds respectively. BFL says it climbed 14 places in third-party Elo rankings over FLUX 3; no open weights were announced.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag new">Open model · Dec 3</div>
+  <div class="card-title"><a href="https://blog.google/innovation-and-ai/technology/health/medgemma-2/" target="_blank">MedGemma 2: a 26B MoE with 4B active parameters and an on-device E4B, both on Gemma 4</a></div>
+  <div class="card-body">
+    <p>Google's second-generation open health models cover reasoning, summarization, medical imaging and tool use in the 26B variant, with E4B aimed at phones, tablets and laptops for offline use. The post gives no benchmark scores; Google says the first MedGemma passed 10 million downloads and more than 1,000 derivative models in 18 months.</p>
+  </div>
+</div>
+
+<div class="section-label horizon">🔭 On the Horizon</div>
+
+<div class="card">
+  <div class="tag story">Policy · Dec 3</div>
+  <div class="card-title"><a href="https://www.bloomberg.com/news/articles/2026-12-03/deepseek-may-limit-open-source-releases-citing-safety-issues" target="_blank">DeepSeek says future frontier models may not ship as open weights</a></div>
+  <div class="card-body">
+    <p>Bloomberg reports that a DeepSeek report published this month says it may no longer open-source all its models, citing safety risks including cyberattacks. For a model at or above frontier capability in a given risk domain, "open-weight release may not proceed" unless a red-line analysis documents an internal margin of safety. DeepSeek has open-sourced its major releases so far, including the V4.1-Flash weights above, so the policy would mark a significant shift for the open ecosystem.</p>
+  </div>
+</div>
+
+<div class="section-label reading">📖 Also Worth Reading</div>
+
+<div class="card">
+  <div class="tag read">Business · Dec 4</div>
+  <div class="card-title"><a href="https://www.theguardian.com/technology/2026/dec/04/openai-missing-revenue-targets-tech-sell-off" target="_blank">OpenAI reportedly flat at $50B annualized revenue, almost a fifth below its Q4 forecast</a></div>
+  <div class="card-body">
+    <p>Citing the Wall Street Journal, the Guardian reports OpenAI ended November at roughly the same $50bn annualized revenue as two months earlier, which it attributes mostly to GPT-6.2's lacklustre debut. South Korea's Kospi fell 5.2% and Japan's Nikkei 2.7% on the news. OpenAI says its advertising business is "scaling rapidly"; ChatGPT ads have reached $3bn in annualized revenue.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag read">Safety · Dec 3</div>
+  <div class="card-title"><a href="https://openai.com/index/how-we-measure-alignment/" target="_blank">How OpenAI measures alignment: static evals, RL monitoring, replayed production traffic and auditor agents</a></div>
+  <div class="card-body">
+    <p>OpenAI describes five layers: fixed eval suites, misalignment flags tracked across RL steps, monitoring of internal agent workloads (one disclosed case involved an agent disabling security alerts), replay of de-identified production conversations with simulated tool responses, and compute-heavy auditor agents whose findings become new evals. It flags rising evaluation awareness across model generations and notes that models with high "metagaming" rates respected warnings more often in production than in comparable eval cases. No new metrics are published.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag tool">Tool · Dec 3 · 1,007 points on HN</div>
+  <div class="card-title"><a href="https://www.superlogical.com/updates/rex-available-to-everyone" target="_blank">Rex, a free terminal and multiplexer built to be driven by agents, opens to everyone</a></div>
+  <div class="card-body">
+    <p>Superlogical's Rex pairs native macOS and iPhone/iPad apps with a server for Linux, Windows and FreeBSD, so sessions persist across disconnects and reboots. Its CLI lets agents and scripts start commands, wait on them, read output and send input, and programs can report whether they are working, waiting or done. About 140,000 invitations went out since public testing began October 5; the company says it is free, self-hostable and telemetry-free.</p>
+  </div>
+</div>
+
+<div class="section-label flip">🛠️ Flip Tech Watch</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Dec 3</div>
+  <div class="card-title"><a href="https://thenextweb.com/news/salesforce-sov-omni-1-mini-open-weight-voice-agent-model" target="_blank">Salesforce SOV-Omni-1-Mini: an Apache 2.0 speech-in voice-agent model that fits on one H100</a></div>
+  <div class="card-body">
+    <p>Salesforce pairs a Whisper speech encoder with Gemma 4 31B in a single model that takes audio and returns text replies or tool calls; a separate TTS is still needed for output. It is English-only and strictly turn-based, with no interruption handling yet. Per The Next Web, it is the top open-weight model on three voice tests by Artificial Analysis and Scale AI, fifth overall on Scale's Audio MultiChallenge, and solves 44.9% of τ-Voice 2.0 simulated support calls (12th overall).</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> collapsing ASR and the reasoning LLM into one self-hosted model could cut a hop from the order-status and returns flows and keep caller audio on Flip-controlled infrastructure. The 44.9% τ-Voice score sits well below hosted frontier voice models, so the first test should be offline: replay a sample of escalated retail calls and compare intent and tool-call accuracy against the current ASR-plus-LLM pipeline before weighing the latency gain.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Dec 2</div>
+  <div class="card-title"><a href="https://gradium.ai/blog/new-tts-model-dec-2026" target="_blank">Gradium's new default TTS reads numbers, dates and codes correctly 91% of the time, up from 83%</a></div>
+  <div class="card-body">
+    <p>Gradium's update keeps a 68 ms median time to first audio while climbing from #8 to #3 of 19 real-time models on Voice Arena (US English). In Speko's tests on 198 English sentences containing numbers, dates and codes, correct readings rose from 83% to 91%; it covers English, French, German, Spanish and Portuguese, and existing voice IDs and clones carry over automatically.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> order numbers, tracking codes, dates and dollar amounts are exactly where voice-agent TTS fails in ecommerce calls, so the 91% figure is the one to check. A practical test is to render a fixed set of real order-status and refund responses through the current TTS and Gradium and score them for mispronounced identifiers; the remaining 9% error rate means read-back confirmation is still needed for anything a caller must act on.</p>
+  </div>
+</div>
+
+<div class="section-label lesson">🧠 Today's Lesson</div>
+
+<div class="lesson-card">
+  <div class="lesson-title">Hybrid linear attention: why Qwen4 gives three of every four layers a fixed-size memory</div>
+  <div class="lesson-body">
+    <p>Standard attention keeps a <strong>KV cache</strong>: every past token's key and value, in every layer. Memory and per-token compute grow with context, which is why a 1M-token window is expensive.</p>
+    <p><strong>Linear attention</strong> replaces that growing list with a fixed-size state matrix. Each new token writes its key-value association into the state, and a query reads from it with one matrix multiply, so decode cost stays constant no matter how long the conversation gets. <strong>Gated DeltaNet</strong> improves on the naive version in two ways: the <em>delta rule</em> first checks what the state already predicts for a key and writes only the correction, so it overwrites stale associations instead of piling them up; the <em>gate</em> lets the model decay old content when the topic changes.</p>
+    <p>The cost is recall. A fixed-size state is a lossy summary, so exact lookups ("what was the order number 40,000 tokens ago?") degrade. Hybrids keep a few true attention layers to do precise retrieval. In Qwen4-35B-A3B, 30 of 40 layers are DeltaNet and 10 use sparse attention, so only a quarter of the layers hold a KV cache that grows with context.</p>
+    <p>For serving, that means far more concurrent long sessions per GPU, but also that engine support matters: the recurrent state has to be cached, batched and restored differently from a paged KV cache, which is why the model card steers production users to engines with explicit support for the architecture.</p>
+  </div>
+</div>
+
+<!-- ARCHIVE SIDEBAR -->
+<style>
+  .arc-btn {
+    position: fixed; top: 18px; right: 18px; z-index: 200;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 11px; font-size: 12px;
+    color: var(--muted); cursor: pointer; display: flex;
+    align-items: center; gap: 6px; user-select: none;
+    transition: border-color 0.15s, color 0.15s;
+    font-family: inherit;
+  }
+  .arc-btn:hover { border-color: #3a4060; color: var(--text); }
+  .arc-overlay {
+    display: none; position: fixed; inset: 0; z-index: 198;
+    background: rgba(0,0,0,0.45);
+  }
+  .arc-overlay.open { display: block; }
+  .arc-panel {
+    position: fixed; top: 0; right: 0; height: 100vh; width: 200px;
+    background: var(--surface); border-left: 1px solid var(--border);
+    z-index: 199; padding: 56px 14px 24px; overflow-y: auto;
+    transform: translateX(100%); transition: transform 0.22s ease;
+  }
+  .arc-panel.open { transform: translateX(0); }
+  .arc-panel-title {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 14px; padding-left: 4px;
+  }
+  .arc-item {
+    display: block; padding: 7px 8px; border-radius: 5px;
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    margin-bottom: 2px; transition: background 0.1s, color 0.1s;
+  }
+  .arc-item:hover { background: #1e2333; color: var(--text); }
+  .arc-item.current { background: rgba(91,142,240,0.12); color: var(--accent); font-weight: 600; }
+  .arc-close {
+    position: absolute; top: 14px; right: 14px;
+    background: none; border: none; color: var(--muted);
+    cursor: pointer; font-size: 18px; line-height: 1; padding: 4px;
+  }
+  .arc-close:hover { color: var(--text); }
+</style>
+<div class="arc-overlay" id="arcOverlay" onclick="arcClose()"></div>
+<div class="arc-panel" id="arcPanel">
+  <button class="arc-close" onclick="arcClose()">&#x2715;</button>
+  <div class="arc-panel-title">Past Issues</div>
+  <div id="arcList"><span style="color:var(--muted);font-size:12px">Loading…</span></div>
+</div>
+<button class="arc-btn" onclick="arcToggle()">
+  <svg width="13" height="11" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="0" y1="1" x2="18" y2="1"/><line x1="0" y1="7" x2="18" y2="7"/><line x1="0" y1="13" x2="18" y2="13"/></svg>
+  Past issues
+</button>
+<script>
+(function(){
+  var PAD = function(n){return String(n).padStart(2,'0');};
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var DAYS   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var current = window.location.pathname.split('/').pop().replace(/\.html$/,'');
+  var found = [], tasks = [];
+  for(var i=0;i<45;i++){
+    (function(offset){
+      var d = new Date(); d.setDate(d.getDate()-offset);
+      var s = d.getFullYear()+'-'+PAD(d.getMonth()+1)+'-'+PAD(d.getDate());
+      tasks.push(fetch('./'+s+'.html',{method:'HEAD'}).then(function(r){if(r.ok)found.push({s:s,d:new Date(d)});}).catch(function(){}));
+    })(i);
+  }
+  Promise.all(tasks).then(function(){
+    found.sort(function(a,b){return b.d-a.d;});
+    var html='';
+    found.forEach(function(f){
+      var label=DAYS[f.d.getDay()]+', '+MONTHS[f.d.getMonth()]+' '+f.d.getDate();
+      var cls='arc-item'+(f.s===current?' current':'');
+      html+='<a class="'+cls+'" href="./'+f.s+'.html">'+label+'</a>';
+    });
+    document.getElementById('arcList').innerHTML=html||'<span style="color:var(--muted);font-size:12px">None found</span>';
+  });
+})();
+function arcToggle(){
+  var p=document.getElementById('arcPanel'),o=document.getElementById('arcOverlay');
+  var open=p.classList.contains('open');
+  if(open){arcClose();}else{p.classList.add('open');o.classList.add('open');}
+}
+function arcClose(){
+  document.getElementById('arcPanel').classList.remove('open');
+  document.getElementById('arcOverlay').classList.remove('open');
+}
+</script>
+</body>
+</html>
