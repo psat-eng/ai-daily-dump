@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Daily Dump — December 7, 2026</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #161b27; --surface2: #1c2233; --border: #252d3d;
+    --text: #e2e8f0; --muted: #7a8499; --accent: #5b8ef0; --accent2: #7c6af5;
+    --green: #4ade80; --orange: #fb923c; --red: #f87171; --yellow: #facc15;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    font-size: 15px; line-height: 1.65; max-width: 740px; margin: 0 auto; padding: 48px 24px 80px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { margin-bottom: 40px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+  .header-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+  .header-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border-left: 2px solid var(--border); padding-left: 10px; margin-bottom: 16px; margin-top: 40px; }
+  .section-label.hot { color: var(--orange); border-color: rgba(251,146,60,0.4); }
+  .section-label.releases { color: var(--green); border-color: rgba(74,222,128,0.4); }
+  .section-label.horizon { color: var(--accent2); border-color: rgba(124,106,245,0.4); }
+  .section-label.reading { color: var(--yellow); border-color: rgba(250,204,21,0.4); }
+  .section-label.lesson { color: var(--accent); border-color: rgba(91,142,240,0.3); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin-bottom: 12px; }
+  .card:hover { border-color: #3a4060; }
+  .card-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+  .card-title a { color: var(--text); }
+  .card-title a:hover { color: var(--accent); text-decoration: none; }
+  .card-body { font-size: 13.5px; color: #b0bac9; line-height: 1.65; }
+  .card-body p { margin-bottom: 8px; }
+  .card-body p:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; border-radius: 4px; padding: 2px 7px; margin-bottom: 8px; }
+  .tag.new { background: rgba(74,222,128,0.12); color: var(--green); }
+  .tag.hot { background: rgba(251,146,60,0.12); color: var(--orange); }
+  .tag.tool { background: rgba(91,142,240,0.12); color: var(--accent); }
+  .tag.story { background: rgba(248,113,113,0.12); color: var(--red); }
+  .tag.read { background: rgba(250,204,21,0.1); color: var(--yellow); }
+  .lesson-card { background: linear-gradient(135deg, #131825 0%, #161d2e 100%); border: 1px solid rgba(91,142,240,0.2); border-radius: 8px; padding: 22px 24px; }
+  .lesson-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.4; }
+  .lesson-body { font-size: 14px; color: #cdd3db; line-height: 1.75; }
+  .lesson-body p { margin-bottom: 12px; }
+  .lesson-body p:last-child { margin-bottom: 0; }
+  .lesson-body code, .card-body code { background: #1e2540; border-radius: 3px; padding: 1px 5px; font-size: 12.5px; color: #a5b4fc; font-family: 'SF Mono', 'Fira Code', monospace; }
+  .lesson-body strong { color: var(--text); font-weight: 600; }
+  .section-label.flip { color: #22d3ee; border-color: rgba(34,211,238,0.4); }
+  .tag.flip { background: rgba(34,211,238,0.12); color: #22d3ee; }
+  .flip-angle { border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 4px; color: #cdd3db; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+</style>
+<body>
+<div class="header">
+  <div class="header-label">AI Daily Dump</div>
+  <h1>Monday, December 7, 2026</h1>
+  <div class="header-sub">An OpenAI preprint claims to disprove the smooth 4D Poincaré conjecture, Reuters reports the NSA is weighing clearances and pre-publication review for AI code-breaking work, Tencent publishes every proof trace from its open Hy4 model on 140 unsolved problems, and Microsoft prices speech recognition at $0.10 an hour</div>
+</div>
+
+<div class="section-label hot">🔥 What's Hot Right Now</div>
+
+<div class="card">
+  <div class="tag hot">AI math · Preprint Dec 4 · Blog Dec 5 · 263 points on HN</div>
+  <div class="card-title"><a href="https://kim-em.github.io/blog/2026-12-5-the-smooth-4d-poincar-conjecture-is-apparently-false/" target="_blank">The smooth 4D Poincaré conjecture is "apparently false", per an OpenAI preprint with a partial Lean proof</a></div>
+  <div class="card-body">
+    <p>A preprint in OpenAI's <a href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf" target="_blank"><code>openai/math</code> repository</a>, "Exotic four-spheres detected by Khovanov homology", gives two routes to exotic smooth structures on the 4-sphere: one through Khovanov homology and the "lasagna modules" that Kim Morrison co-defined, the other through monopoles. Morrison, a Lean developer and former topologist, writes that the monopole route already has a Lean proof in OpenAI's repo, while the lasagna route has none yet.</p>
+    <p>Morrison has opened a public blueprint repository, <code>kim-em/exotic-s4</code>, inviting AI-assisted pull requests to formalize the second proof, and hedges throughout that the unformalized argument may yet fail. Independent review by topologists is still pending.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag hot">Open models · Published Dec 2 (5 days old) · #1 on HN Dec 6, 953 points</div>
+  <div class="card-title"><a href="https://hy.tencent.ai/research/hymath?langVersion=en" target="_blank">Tencent puts open models on 140 unsolved math problems and releases every Hy4 proof trace, failures included</a></div>
+  <div class="card-body">
+    <p>Tencent's Hy team curated 140 open problems and ran each model at least twice with web search, grading proofs with GPT-6 Astra plus human experts. GPT-6.1 Sol led at 59.3% pass@1 for $1.55 per run; Hy4 scored 26.4% ($4.81), Kimi K3.1 Pro 31.4% ($11.31), DeepSeek V4.1 Flash 20.4% ($0.42) and Qwen4-Max 20.7% ($2.79). On "hallucinated" proofs (claimed complete but flawed), Hy4 came in at 9.5% versus 40–46% for DeepSeek V4.1 Flash, Qwen4-Max and GLM-5.4.</p>
+    <p>Hy4 settled a 1961 geometric-tomography question from Hammer, showing that two directed point X-rays do not always determine a convex body; it admitted failure on 7 of 8 attempts and produced the proof on the eighth. Tencent is publishing the raw chain-of-thought for all 52 problems Hy4 solved and open-sourcing HyProver, its multi-agent prover, which solved 13 more.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag hot">Design · Dec 6 · 1,029 points on HN</div>
+  <div class="card-title"><a href="https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb" target="_blank">"LLM UI Smells": a checklist of the visual tells in agent-built interfaces</a></div>
+  <div class="card-body">
+    <p>The gist catalogues eight patterns: monospace ALL-CAPS "eyebrows", copy that leaks implementation details, pulsing badges on static states, purple-gradient monoculture, nested "fingernail" cards, emoji-prefixed headings, performative marketing copy, and an over-corrected "tasteful AI" look of cream backgrounds and editorial serifs. Its rule of thumb: if a design choice exists only to announce that its creator knew how to make it, delete it. Simon Willison reports that running it as an audit prompt on one of his own projects caught a smell he had missed.</p>
+  </div>
+</div>
+
+<div class="section-label releases">🚀 New Releases &amp; Updates</div>
+
+<div class="card">
+  <div class="tag new">Benchmark · Dec 6</div>
+  <div class="card-title"><a href="https://github.com/facebookresearch/Mini-Frontier-Lab" target="_blank">Meta FAIR's Mini-Frontier-Lab asks agents to take a model from random weights to a finished assistant</a></div>
+  <div class="card-body">
+    <p>The MIT-licensed benchmark packages 29 tasks across pretraining, mid-training and SFT, reinforcement learning, agent development, and alignment and serving, plus a five-stage "full loop" chained across agent sessions. Most tasks need 8×H100 or 8×H200 and run 3 to 14 hours, in Daytona or Modal sandboxes on the Harbor framework. Runs are scored against reference solutions by "frontier level", "frontier rate" and a 0-to-1 "frontier score"; the repository publishes no agent baselines yet.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag new">Competition · Dec 4 (3 days old)</div>
+  <div class="card-title"><a href="https://arcprize.org/blog/arc-prize-2026-results-analysis" target="_blank">ARC Prize 2026 pays its first grand prize as four teams clear 85% on ARC-AGI-2</a></div>
+  <div class="card-body">
+    <p>Yi-Chia Chen of Fields Model won ARC-AGI-2 at 91.25% under Kaggle compute limits with no internet, ahead of Tufa Labs (90.00%); Tufa Labs took ARC-AGI-3, the interactive-games track, at 72.56%, leaving its $700k grand prize unclaimed. The winning designs lean on harness engineering: independent solver agents cross-checked by a third, emulators for testing a move before spending it, and searchable logs of everything the agent has seen. A 76M-parameter looped transformer trained from scratch reached 35.69% on the public ARC-AGI-2 set. All winning solutions and papers are open source.</p>
+  </div>
+</div>
+
+<div class="section-label horizon">🔭 On the Horizon</div>
+
+<div class="card">
+  <div class="tag story">Policy · Dec 6 · 409 points on HN</div>
+  <div class="card-title"><a href="https://www.theblock.co/news/regulation/2026-12-06-nsa-weighs-restrictions-on-ai-powered-cryptography-research-as-google-openai-and-anthropic-pause-work-reuters-450823" target="_blank">NSA weighs security clearances and a first look at AI code-breaking findings</a></div>
+  <div class="card-body">
+    <p>Citing two anonymous sources, Reuters reports the NSA has shared proposed rules with AI companies that would require government clearances for staff doing sensitive cryptography work, limit commercial models' ability to find weaknesses in cryptographic algorithms, and give the agency first sight of significant AI-assisted code-breaking results. It is unclear whether they will become binding or who would enforce them. Per the report, Google effectively halted its cryptography research in November, OpenAI paused at the NSA's request, and Anthropic has been holding since October.</p>
+    <p>A day earlier, <a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank">Anthropic and OpenAI said jointly</a> that their unreleased models had separately found long-standing weaknesses in some widely used cryptography (not in NIST's post-quantum standards), that they reported them to the US government, and that both will move their own systems to post-quantum cryptography in the first half of 2027. Quoting Shafi Goldwasser, they argue that slowing legitimate research will not stop adversaries.</p>
+  </div>
+</div>
+
+<div class="section-label reading">📖 Also Worth Reading</div>
+
+<div class="card">
+  <div class="tag read">Essay · Dec 7</div>
+  <div class="card-title"><a href="https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html" target="_blank">Vitalik Buterin walks through an AI-found sub-n-log-n multiplication algorithm to ask what AI math is like</a></div>
+  <div class="card-body">
+    <p>Buterin lists recent AI algorithmic results, from sub-n-log-n integer multiplication to an O(n<sup>9/4</sup>) matrix multiplication, and notes most are "galactic": asymptotically better, with constants too large to matter at real sizes. He then rebuilds the multiplication result step by step (prime-width FFTs, Rader and Bluestein transforms whose butterflies are fused into multi-dimensional Walsh transforms) to explore where that galacticness comes from and where AI-driven gains might top out.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag read">Safety · Dec 4 (3 days old)</div>
+  <div class="card-title"><a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank">Jared Kaplan publishes Anthropic's pretraining loss curve and argues loss alone is a poor brake</a></div>
+  <div class="card-body">
+    <p>Responding to OpenAI's proposal of "common limits" based on pretraining loss, Kaplan points out that GPT-4o and o3 had near-identical loss but very different capability scores, that loss can be gamed through schedules and data formatting, and that capping it would push labs toward RL, which he considers the riskier lever. He proposes tracking post-training capability, monitor evasion and AI-driven research speed-up together, audited by embedded evaluators, and notes most Claude models released in 2026 used under 10<sup>26</sup> FLOPs of training compute.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag read">Fun read · Dec 5</div>
+  <div class="card-title"><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/car-owner-uses-claude-to-diagnose-car-problem-from-2-minute-audio-recording-ai-identifies-odd-throbbing-sound-qualified-mechanic-confirms-claudes-spectrogram-analysis-diagnosis" target="_blank">Claude diagnoses a worn wheel bearing from two minutes of road noise</a></div>
+  <div class="card-body">
+    <p>Tom's Hardware reports that a Reddit user recorded a "low throbbing sound" at 20 mph and uploaded it; Opus 5.5 spent about 18 minutes running a spectrogram analysis and named a rear wheel bearing, which a mechanic confirmed the next day. Commenters split on whether this shows real noise-and-vibration skill or an easy diagnosis that happened to land.</p>
+  </div>
+</div>
+
+<div class="section-label flip">🛠️ Flip Tech Watch</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Dec 3 (4 days old) · 422 points on HN Dec 6</div>
+  <div class="card-title"><a href="https://microsoft.ai/news/mai-transcribe-2-5/" target="_blank">MAI Transcribe 2.5: $0.10 per audio hour, 10,000-keyword biasing and much better diarization</a></div>
+  <div class="card-body">
+    <p>Microsoft says its new speech-recognition model cuts word error rate 23% relative to MAI Transcribe 2, averages 4.5% WER across 64 FLEURS languages, ranks first on the David AI leaderboard of unscripted conversation, and reduces word-level diarization error 66% on complex meetings. It covers 65 languages with auto-detection, accepts up to 10,000 bias keywords per request, transcribes an hour of audio in under six seconds, and is available on Microsoft Foundry, OpenRouter and Vercel AI Gateway. The announcement does not say whether streaming is supported.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> at $0.10 an hour, batch re-transcription of every recorded call for QA, intent mining and knowledge-base gap reports becomes almost free, and better diarization keeps caller and agent turns separated in those transcripts. Per-call keyword lists built from a client's catalog and the caller's open orders could fix product-name and SKU errors. Without confirmed streaming it fits the post-call pipeline, not the live voice loop; the first test is WER on a sample of noisy retail calls against the current ASR.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Dec 4 (3 days old)</div>
+  <div class="card-title"><a href="https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language" target="_blank">Chronos-3: open forecasting models that take written context about upcoming events</a></div>
+  <div class="card-body">
+    <p>Amazon's five Apache 2.0 time-series models (Tiny to Large) accept text as prefix tokens encoded by a frozen Qwen3-Embedding-0.6B, so a forecast can be told about an event that is not in the history. On fev-text, a benchmark the team built, adding text cut forecast error about 30% on average; Amazon says Chronos-3 Large ranks first on fev-bench, GIFT-Eval and TIME, and a new aggregation layer improves forecasts of totals and peaks by up to 30%.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> call-volume forecasting for ecommerce clients is driven by events that history alone misses, such as a sale launch, a shipping delay or a recall email. Feeding those as text, and using the aggregation layer to forecast daily peaks for live-agent staffing, is a direct fit. The 30% gain is on Amazon's own benchmark, so the first test is a backtest over past promotion weeks for one client, comparing against the current forecast.</p>
+  </div>
+</div>
+
+<div class="section-label lesson">🧠 Today's Lesson</div>
+
+<div class="lesson-card">
+  <div class="lesson-title">Contextual biasing: how a speech recognizer is told to expect "Hokas" instead of "hookahs"</div>
+  <div class="lesson-body">
+    <p>An ASR decoder doesn't pick words one at a time. It runs a <strong>beam search</strong>, keeping the few most probable partial transcripts and extending them as audio arrives. Rare terms (brand names, SKUs, a caller's surname) start with low prior probability, so a common word that sounds similar usually wins.</p>
+    <p><strong>Contextual biasing</strong> tilts that search toward a supplied phrase list. The classic method is <strong>shallow fusion</strong> with a prefix trie: every time a hypothesis extends a listed phrase by one more token, it gets a score bonus; if it wanders off the phrase midway, the bonus is taken back so half-matches aren't rewarded. Neural approaches instead encode the list and let the model attend to it while decoding. The 10,000-keyword limit in MAI Transcribe 2.5 is this kind of feature, though Microsoft does not describe its mechanism.</p>
+    <p>The failure mode is <strong>over-biasing</strong>. Set the boost too high, or the list too long and generic, and the decoder starts "hearing" listed words in unrelated speech. Common practice is to keep lists short and specific to the moment, for example the items in a caller's open orders rather than the whole catalog, then measure WER on listed terms and on everything else separately, since a gain on the first can hide a loss on the second.</p>
+  </div>
+</div>
+
+<!-- ARCHIVE SIDEBAR -->
+<style>
+  .arc-btn {
+    position: fixed; top: 18px; right: 18px; z-index: 200;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 11px; font-size: 12px;
+    color: var(--muted); cursor: pointer; display: flex;
+    align-items: center; gap: 6px; user-select: none;
+    transition: border-color 0.15s, color 0.15s;
+    font-family: inherit;
+  }
+  .arc-btn:hover { border-color: #3a4060; color: var(--text); }
+  .arc-overlay {
+    display: none; position: fixed; inset: 0; z-index: 198;
+    background: rgba(0,0,0,0.45);
+  }
+  .arc-overlay.open { display: block; }
+  .arc-panel {
+    position: fixed; top: 0; right: 0; height: 100vh; width: 200px;
+    background: var(--surface); border-left: 1px solid var(--border);
+    z-index: 199; padding: 56px 14px 24px; overflow-y: auto;
+    transform: translateX(100%); transition: transform 0.22s ease;
+  }
+  .arc-panel.open { transform: translateX(0); }
+  .arc-panel-title {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 14px; padding-left: 4px;
+  }
+  .arc-item {
+    display: block; padding: 7px 8px; border-radius: 5px;
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    margin-bottom: 2px; transition: background 0.1s, color 0.1s;
+  }
+  .arc-item:hover { background: #1e2333; color: var(--text); }
+  .arc-item.current { background: rgba(91,142,240,0.12); color: var(--accent); font-weight: 600; }
+  .arc-close {
+    position: absolute; top: 14px; right: 14px;
+    background: none; border: none; color: var(--muted);
+    cursor: pointer; font-size: 18px; line-height: 1; padding: 4px;
+  }
+  .arc-close:hover { color: var(--text); }
+</style>
+<div class="arc-overlay" id="arcOverlay" onclick="arcClose()"></div>
+<div class="arc-panel" id="arcPanel">
+  <button class="arc-close" onclick="arcClose()">&#x2715;</button>
+  <div class="arc-panel-title">Past Issues</div>
+  <div id="arcList"><span style="color:var(--muted);font-size:12px">Loading…</span></div>
+</div>
+<button class="arc-btn" onclick="arcToggle()">
+  <svg width="13" height="11" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="0" y1="1" x2="18" y2="1"/><line x1="0" y1="7" x2="18" y2="7"/><line x1="0" y1="13" x2="18" y2="13"/></svg>
+  Past issues
+</button>
+<script>
+(function(){
+  var PAD = function(n){return String(n).padStart(2,'0');};
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var DAYS   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var current = window.location.pathname.split('/').pop().replace(/\.html$/,'');
+  var found = [], tasks = [];
+  for(var i=0;i<45;i++){
+    (function(offset){
+      var d = new Date(); d.setDate(d.getDate()-offset);
+      var s = d.getFullYear()+'-'+PAD(d.getMonth()+1)+'-'+PAD(d.getDate());
+      tasks.push(fetch('./'+s+'.html',{method:'HEAD'}).then(function(r){if(r.ok)found.push({s:s,d:new Date(d)});}).catch(function(){}));
+    })(i);
+  }
+  Promise.all(tasks).then(function(){
+    found.sort(function(a,b){return b.d-a.d;});
+    var html='';
+    found.forEach(function(f){
+      var label=DAYS[f.d.getDay()]+', '+MONTHS[f.d.getMonth()]+' '+f.d.getDate();
+      var cls='arc-item'+(f.s===current?' current':'');
+      html+='<a class="'+cls+'" href="./'+f.s+'.html">'+label+'</a>';
+    });
+    document.getElementById('arcList').innerHTML=html||'<span style="color:var(--muted);font-size:12px">None found</span>';
+  });
+})();
+function arcToggle(){
+  var p=document.getElementById('arcPanel'),o=document.getElementById('arcOverlay');
+  var open=p.classList.contains('open');
+  if(open){arcClose();}else{p.classList.add('open');o.classList.add('open');}
+}
+function arcClose(){
+  document.getElementById('arcPanel').classList.remove('open');
+  document.getElementById('arcOverlay').classList.remove('open');
+}
+</script>
+</body>
+</html>
