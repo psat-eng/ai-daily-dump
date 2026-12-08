@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Daily Dump — December 8, 2026</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #161b27; --surface2: #1c2233; --border: #252d3d;
+    --text: #e2e8f0; --muted: #7a8499; --accent: #5b8ef0; --accent2: #7c6af5;
+    --green: #4ade80; --orange: #fb923c; --red: #f87171; --yellow: #facc15;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    font-size: 15px; line-height: 1.65; max-width: 740px; margin: 0 auto; padding: 48px 24px 80px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { margin-bottom: 40px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+  .header-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+  .header-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border-left: 2px solid var(--border); padding-left: 10px; margin-bottom: 16px; margin-top: 40px; }
+  .section-label.hot { color: var(--orange); border-color: rgba(251,146,60,0.4); }
+  .section-label.releases { color: var(--green); border-color: rgba(74,222,128,0.4); }
+  .section-label.horizon { color: var(--accent2); border-color: rgba(124,106,245,0.4); }
+  .section-label.reading { color: var(--yellow); border-color: rgba(250,204,21,0.4); }
+  .section-label.lesson { color: var(--accent); border-color: rgba(91,142,240,0.3); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin-bottom: 12px; }
+  .card:hover { border-color: #3a4060; }
+  .card-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+  .card-title a { color: var(--text); }
+  .card-title a:hover { color: var(--accent); text-decoration: none; }
+  .card-body { font-size: 13.5px; color: #b0bac9; line-height: 1.65; }
+  .card-body p { margin-bottom: 8px; }
+  .card-body p:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; border-radius: 4px; padding: 2px 7px; margin-bottom: 8px; }
+  .tag.new { background: rgba(74,222,128,0.12); color: var(--green); }
+  .tag.hot { background: rgba(251,146,60,0.12); color: var(--orange); }
+  .tag.tool { background: rgba(91,142,240,0.12); color: var(--accent); }
+  .tag.story { background: rgba(248,113,113,0.12); color: var(--red); }
+  .tag.read { background: rgba(250,204,21,0.1); color: var(--yellow); }
+  .lesson-card { background: linear-gradient(135deg, #131825 0%, #161d2e 100%); border: 1px solid rgba(91,142,240,0.2); border-radius: 8px; padding: 22px 24px; }
+  .lesson-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.4; }
+  .lesson-body { font-size: 14px; color: #cdd3db; line-height: 1.75; }
+  .lesson-body p { margin-bottom: 12px; }
+  .lesson-body p:last-child { margin-bottom: 0; }
+  .lesson-body code, .card-body code { background: #1e2540; border-radius: 3px; padding: 1px 5px; font-size: 12.5px; color: #a5b4fc; font-family: 'SF Mono', 'Fira Code', monospace; }
+  .lesson-body strong { color: var(--text); font-weight: 600; }
+  .section-label.flip { color: #22d3ee; border-color: rgba(34,211,238,0.4); }
+  .tag.flip { background: rgba(34,211,238,0.12); color: #22d3ee; }
+  .flip-angle { border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 4px; color: #cdd3db; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+</style>
+<body>
+<div class="header">
+  <div class="header-label">AI Daily Dump</div>
+  <h1>Tuesday, December 8, 2026</h1>
+  <div class="header-sub">An Anthropic mathematician claims Claude-aided proofs of the abc and Vojta conjectures, Cohere ships open-weight Transcribe 2 at about nine cents per audio hour, and GitHub makes its judge-and-escalate Copilot Fusion generally available</div>
+</div>
+
+<div class="section-label hot">🔥 What's Hot Right Now</div>
+
+<div class="card">
+  <div class="tag hot">AI math · Dec 8 · 569 points on HN</div>
+  <div class="card-title"><a href="https://i10x.ai/news/abc-conjecture-proof-claim-claude-levent-alpoge-what-is-out" target="_blank">Levent Alpöge claims Claude-aided proofs of abc, Vojta and a run of other number-theory conjectures, with statements only so far</a></div>
+  <div class="card-body">
+    <p>Shortly after midnight CET, the Anthropic mathematician posted a list of claimed results made with Claude and an unnamed colleague: strong abc over number fields (with Szpiro), effective Roth and Mordell, Vojta's conjecture (with Bombieri–Lang), effective Zilber–Pink, and a new proof of the extended Riemann hypothesis. It comes seventeen days after his November 20 Riemann hypothesis claim, which arrived with roughly 175,000 Lean files.</p>
+    <p>No paper or proof is public yet. The linked archive is named "statements_only", and <a href="https://thedefiant.io/frontier/ai/anthropic-mathematician-claims-claude-aided-proofs" target="_blank">The Defiant reports</a> alphaXiv found theorem statements rather than full proofs in it. Alpöge says the work "will be out soon" and credits Scholze and collaborators with getting to one of the constructions first. The Hacker News thread is largely a debate over how much credit belongs to the mathematician and how much to the model.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag hot">Open source · Dec 7</div>
+  <div class="card-title"><a href="https://huggingface.co/blog/harness-adapters-for-all" target="_blank">Hugging Face trains small LoRA "harness adapters" so one model learns the tools of six different coding agents</a></div>
+  <div class="card-body">
+    <p>The adapters leave base weights frozen and teach a model the tools and prompts of a specific harness (Pi, Hermes Agent, Codex CLI, Oh My Pi, OpenCode, DeepSeek Harness). Hugging Face reports that an Inkling 2 Mini adapter for Pi raised Terminal-Bench 2.1 pass@3 from 56.2% to 70.8% under a one-hour limit, and with four hours used 38% fewer output tokens and 22% fewer tool calls at similar accuracy. On Qwen4-35B-A3B at xhigh effort, four adapters cut output tokens 35–59% with accuracy roughly unchanged; Codex and Hermes saw little gain, and adapters trained at xhigh did not transfer to lower effort settings.</p>
+    <p>Released: the Inkling adapters (with GGUFs), a ~5k-task UltraTerminal dataset, TRL recipes, and a plugin for flagging reward hacking. The Qwen4 adapters are listed as coming soon.</p>
+  </div>
+</div>
+
+<div class="section-label releases">🚀 New Releases &amp; Updates</div>
+
+<div class="card">
+  <div class="tag new">Speech · Dec 7 · 412 points on HN</div>
+  <div class="card-title"><a href="https://cohere.com/blog/transcribe-2" target="_blank">Cohere Transcribe 2 and Transcribe 2 Nano: Apache 2.0 speech recognition that tops the open ASR leaderboard</a></div>
+  <div class="card-body">
+    <p>Two conformer encoder-decoder models, 2B and 450M parameters, trained from scratch on 14 languages. Cohere reports 4.39% average English WER on the Hugging Face Open ASR Leaderboard (1.87 points better than the March Transcribe and 3.45 better than Whisper large-v3), 2.55% across six European languages, and 13.26% on the far-field CHiME-6 set, ahead of every model it evaluated there. Nano scores 5.22% on English, which Cohere says beats ElevenLabs Scribe v3 and Voxtral Mini Transcribe 3.</p>
+    <p>New built-ins: word-level timestamps, automatic language detection, and verbatim or clean transcript modes. Weights are on Hugging Face with vLLM serving support; OpenRouter lists them at $0.000025 and $0.00000833 per second of audio, about $0.09 and $0.03 per hour. <a href="https://simonwillison.net/2026/Dec/7/" target="_blank">Simon Willison</a> had Claude build a web app that adds live transcription on top of the models within hours of release.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag new">Coding agents · Dec 7</div>
+  <div class="card-title"><a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/" target="_blank">GitHub Copilot Fusion goes GA: per-turn model routing, a cheap-first cascade with a judge, and cross-family critique</a></div>
+  <div class="card-body">
+    <p>Fusion picks a workflow for each turn: a single model; a <em>cascade</em>, where an efficient model tries first, a read-only judge scores the result 1–5, and anything under 3 goes to a stronger model for repair; or a <em>critique</em>, where up to three critics from a different model family review a draft. It ships on all Copilot plans with Standard, High and Max effort levels, billed per model at list rates, with 30% off on paid plans through December 31.</p>
+    <p>GitHub's own figures: Fusion Max ranks first of 17 on the Artificial Analysis Coding Agent Index v2.1 with a score of 60 at $4.13 per task, versus 58 at $12.61 for Claude Code on Opus 5.5 (max), and leads Terminal-Bench 4.1 at 71.2%. These are vendor-reported numbers using list API pricing.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag new">Safety tooling · Dec 7</div>
+  <div class="card-title"><a href="https://www.goodfire.com/research/kimi-k3-1-monitors" target="_blank">Goodfire releases activation-probe safety monitors for Kimi K3.1 Pro</a></div>
+  <div class="card-body">
+    <p>The probes read the model's internal activations during the forward pass and act as the first stage of a cascade, escalating flagged traffic to an LLM judge. They cover misuse, authorization (risky actions, prompt injection), misalignment (reward hacking, eval awareness) and user safety. Goodfire reports over 95% recall on misuse at high precision, universal jailbreaks in a FAR.AI red-team falling from 138 to 0, and 1.2% compute overhead for the full misuse cascade, which it puts at about 40x cheaper than an LLM judge at the same recall. Inference code is open; probe weights are gated to organizations serving Kimi K3.1.</p>
+  </div>
+</div>
+
+<div class="section-label horizon">🔭 On the Horizon</div>
+
+<div class="card">
+  <div class="tag story">Standards · Announced Dec 7 · commitment, not a spec</div>
+  <div class="card-title"><a href="https://interoperable-context.org/letter" target="_blank">OpenAI, Microsoft, Notion and NVIDIA commit to "interoperable context" across agents</a></div>
+  <div class="card-body">
+    <p>The joint letter commits the four to expanding support for MCP, AGENTS.md, Agent Skills and Agent Plugins, extending existing standards and co-developing new ones, and invites others into a working group. It explicitly carves out conversation histories, memories and personalization, which may stay private to each platform. Anthropic, Google and Amazon are not among the listed collaborators.</p>
+  </div>
+</div>
+
+<div class="section-label reading">📖 Also Worth Reading</div>
+
+<div class="card">
+  <div class="tag read">Cost data · Dec 7</div>
+  <div class="card-title"><a href="https://openrouter.ai/blog/insights/deepseek-vs-claude/" target="_blank">OpenRouter: median Claude Code session cost runs from $0.027 on DeepSeek V4.1 Flash to $1.33 on Opus 5.5</a></div>
+  <div class="card-body">
+    <p>From 30 days of paid Claude Code sessions routed through OpenRouter, medians for 10–49-turn sessions were $0.027 (DeepSeek V4.1 Flash), $0.043 (Haiku 5.5), $0.53 (Sonnet 5.5) and $1.33 (Opus 5.5). DeepSeek V4.1 Flash carried 27.6% of all tokens on the platform. On one internal ledger task, all five models tested passed 10/10 hidden tests. The author suggests the cheap model for well-specified work and Sonnet or Opus for ambiguous specs; OpenRouter sells access to all of them, and the coding test is a single task.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag read">Research · Dec 7</div>
+  <div class="card-title"><a href="https://www.anthropic.com/research/social-science-rct" target="_blank">Anthropic's RCT on Claude Code for 960 social scientists: more projects started, no significant change in output or quality</a></div>
+  <div class="card-body">
+    <p>400 researchers who had never used coding agents got two months of Claude Max; 560 served as controls. Treated researchers started 14% more empirical projects, but papers submitted rose only about 4% and quality (+0.02 SD, graded by Opus 5.5) was not significantly different. Non-randomized early adopters looked very different: 27% more papers and +0.28 SD quality, a reminder of how much selection can inflate productivity anecdotes.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag read">Funding · Dec 7</div>
+  <div class="card-title"><a href="https://www.investing.com/news/stock-market-news/ai-data-startup-datology-raises-100-million-at-1-billion-valuation-5070305" target="_blank">DatologyAI raises $100M at a $1B valuation for training-data curation</a></div>
+  <div class="card-body">
+    <p>Bain Capital Ventures and NEA co-led the Series B, Reuters reports. The company sells software that selects and generates training data inside a customer's own cloud, had just under $3M in recurring revenue at the start of 2026, and plans to expand into video, audio and robotics data.</p>
+  </div>
+</div>
+
+<div class="section-label flip">🛠️ Flip Tech Watch</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Dec 7</div>
+  <div class="card-title"><a href="https://cohere.com/blog/transcribe-2" target="_blank">Cohere Transcribe 2 Nano: a 450M open ASR model with word timestamps and far-field robustness</a></div>
+  <div class="card-body">
+    <p>See "Cohere Transcribe 2 and Transcribe 2 Nano" above for benchmarks. The parts that matter here: Apache 2.0 weights small enough to self-host, word-level timestamps trained with Bayes Risk CTC, a verbatim mode that keeps disfluencies, and strong numbers on noisy, distant-microphone audio.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> a self-hosted candidate for post-call re-transcription feeding QA, intent mining and knowledge-base gap reports, and verbatim mode with word timings gives QA a cleaner view of interruptions and talk-over. Caveats: the models are built for offline transcription, so live turn-taking would need a streaming wrapper like the one Simon Willison built, and none of the published benchmarks are 8 kHz telephony. The first test is WER on a sample of real client calls against the current ASR.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Dec 7</div>
+  <div class="card-title"><a href="https://www.goodfire.com/research/kimi-k3-1-monitors" target="_blank">Probe-first monitor cascades: cheap screening, LLM judge only on flagged turns</a></div>
+  <div class="card-body">
+    <p>Goodfire's Kimi K3.1 monitors (covered above) and Copilot Fusion's cascade use the same shape: a cheap first-pass check on every item, with an expensive model called only when the cheap check is unsure. Goodfire reports 1.2% overhead against roughly 40x that cost for an always-on LLM judge.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> call QA and guardrails could follow the same shape, with a fast classifier scoring every call for escalation, policy and hallucination risk and an LLM judge reading only the flagged ones. That cuts judge spend without giving up coverage. Activation probes need access to the serving model's internals, so on API-hosted models the first stage would be a small text classifier instead. Measure the first stage's miss rate on labelled QA failures before trusting it.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Dec 7</div>
+  <div class="card-title"><a href="https://www.guidewire.com/pl/about/press-center/press-releases/20261207/guidewire-launches-concierge-ai-agents-handle-claims-intake-after-hours-and-during-volume-spikes" target="_blank">Guidewire launches Concierge voice and chat agents for insurance claims intake</a></div>
+  <div class="card-body">
+    <p>The agents take first notice of loss for auto and homeowners claims by voice or chat in 35 languages, record every exchange, file the claim, and let the policyholder ask for a human at any point. They are pitched at after-hours coverage and volume spikes and are in restricted availability. The release gives no performance metrics.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> a platform vendor bundling voice intake agents into its core system sets the template a vertical buyer will compare against: structured capture into the system of record, a full transcript, and handoff on request. Shopify, returns and order-management platforms could do the same for ecommerce. Clients will judge Flip's returns and order-status intake by that standard, so the deep integration and measured automation rate are the parts to keep ahead on.</p>
+  </div>
+</div>
+
+<div class="section-label lesson">🧠 Today's Lesson</div>
+
+<div class="lesson-card">
+  <div class="lesson-title">Model cascades: try the cheap model first, and let a judge decide when to pay for the expensive one</div>
+  <div class="lesson-body">
+    <p>A <strong>cascade</strong> sends every request to a cheap model, scores the answer with a fast check (a judge model, a classifier, a probe, or the model's own confidence), and escalates to a stronger model only when the score falls below a threshold. Copilot Fusion's version escalates anything a judge rates under 3 out of 5.</p>
+    <p>The cost math is simple. With cheap-model cost <code>c₁</code>, judge cost <code>j</code>, strong-model cost <code>c₂</code> and escalation rate <code>e</code>, the expected cost per request is <code>c₁ + j + e·c₂</code>. That beats always using the strong model when <code>e &lt; 1 − (c₁ + j)/c₂</code>. If the cheap model and judge together cost 15% of the strong model, the cascade pays off as long as fewer than 85% of requests escalate. Given the 50x cost spread in OpenRouter's session data, the margin is usually wide.</p>
+    <p>Quality depends on the judge, not the average. A <strong>false accept</strong>, where the judge passes a bad cheap answer, ships an error the strong model would have avoided. A <strong>false reject</strong> only costs money. Thresholds are therefore tuned on labelled data to a target miss rate, not to minimise escalations. Latency is the other cost: an escalated request pays for both models plus the judge in sequence. That is why voice and other real-time systems often run the strong model speculatively in parallel, or move the cascade off the critical path, for example into post-call QA.</p>
+  </div>
+</div>
+
+<!-- ARCHIVE SIDEBAR -->
+<style>
+  .arc-btn {
+    position: fixed; top: 18px; right: 18px; z-index: 200;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 11px; font-size: 12px;
+    color: var(--muted); cursor: pointer; display: flex;
+    align-items: center; gap: 6px; user-select: none;
+    transition: border-color 0.15s, color 0.15s;
+    font-family: inherit;
+  }
+  .arc-btn:hover { border-color: #3a4060; color: var(--text); }
+  .arc-overlay {
+    display: none; position: fixed; inset: 0; z-index: 198;
+    background: rgba(0,0,0,0.45);
+  }
+  .arc-overlay.open { display: block; }
+  .arc-panel {
+    position: fixed; top: 0; right: 0; height: 100vh; width: 200px;
+    background: var(--surface); border-left: 1px solid var(--border);
+    z-index: 199; padding: 56px 14px 24px; overflow-y: auto;
+    transform: translateX(100%); transition: transform 0.22s ease;
+  }
+  .arc-panel.open { transform: translateX(0); }
+  .arc-panel-title {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 14px; padding-left: 4px;
+  }
+  .arc-item {
+    display: block; padding: 7px 8px; border-radius: 5px;
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    margin-bottom: 2px; transition: background 0.1s, color 0.1s;
+  }
+  .arc-item:hover { background: #1e2333; color: var(--text); }
+  .arc-item.current { background: rgba(91,142,240,0.12); color: var(--accent); font-weight: 600; }
+  .arc-close {
+    position: absolute; top: 14px; right: 14px;
+    background: none; border: none; color: var(--muted);
+    cursor: pointer; font-size: 18px; line-height: 1; padding: 4px;
+  }
+  .arc-close:hover { color: var(--text); }
+</style>
+<div class="arc-overlay" id="arcOverlay" onclick="arcClose()"></div>
+<div class="arc-panel" id="arcPanel">
+  <button class="arc-close" onclick="arcClose()">&#x2715;</button>
+  <div class="arc-panel-title">Past Issues</div>
+  <div id="arcList"><span style="color:var(--muted);font-size:12px">Loading…</span></div>
+</div>
+<button class="arc-btn" onclick="arcToggle()">
+  <svg width="13" height="11" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="0" y1="1" x2="18" y2="1"/><line x1="0" y1="7" x2="18" y2="7"/><line x1="0" y1="13" x2="18" y2="13"/></svg>
+  Past issues
+</button>
+<script>
+(function(){
+  var PAD = function(n){return String(n).padStart(2,'0');};
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var DAYS   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var current = window.location.pathname.split('/').pop().replace(/\.html$/,'');
+  var found = [], tasks = [];
+  for(var i=0;i<45;i++){
+    (function(offset){
+      var d = new Date(); d.setDate(d.getDate()-offset);
+      var s = d.getFullYear()+'-'+PAD(d.getMonth()+1)+'-'+PAD(d.getDate());
+      tasks.push(fetch('./'+s+'.html',{method:'HEAD'}).then(function(r){if(r.ok)found.push({s:s,d:new Date(d)});}).catch(function(){}));
+    })(i);
+  }
+  Promise.all(tasks).then(function(){
+    found.sort(function(a,b){return b.d-a.d;});
+    var html='';
+    found.forEach(function(f){
+      var label=DAYS[f.d.getDay()]+', '+MONTHS[f.d.getMonth()]+' '+f.d.getDate();
+      var cls='arc-item'+(f.s===current?' current':'');
+      html+='<a class="'+cls+'" href="./'+f.s+'.html">'+label+'</a>';
+    });
+    document.getElementById('arcList').innerHTML=html||'<span style="color:var(--muted);font-size:12px">None found</span>';
+  });
+})();
+function arcToggle(){
+  var p=document.getElementById('arcPanel'),o=document.getElementById('arcOverlay');
+  var open=p.classList.contains('open');
+  if(open){arcClose();}else{p.classList.add('open');o.classList.add('open');}
+}
+function arcClose(){
+  document.getElementById('arcPanel').classList.remove('open');
+  document.getElementById('arcOverlay').classList.remove('open');
+}
+</script>
+</body>
+</html>
