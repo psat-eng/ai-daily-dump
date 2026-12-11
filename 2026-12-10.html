@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Daily Dump — December 10, 2026</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #161b27; --surface2: #1c2233; --border: #252d3d;
+    --text: #e2e8f0; --muted: #7a8499; --accent: #5b8ef0; --accent2: #7c6af5;
+    --green: #4ade80; --orange: #fb923c; --red: #f87171; --yellow: #facc15;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    font-size: 15px; line-height: 1.65; max-width: 740px; margin: 0 auto; padding: 48px 24px 80px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { margin-bottom: 40px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+  .header-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+  .header-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border-left: 2px solid var(--border); padding-left: 10px; margin-bottom: 16px; margin-top: 40px; }
+  .section-label.hot { color: var(--orange); border-color: rgba(251,146,60,0.4); }
+  .section-label.releases { color: var(--green); border-color: rgba(74,222,128,0.4); }
+  .section-label.horizon { color: var(--accent2); border-color: rgba(124,106,245,0.4); }
+  .section-label.reading { color: var(--yellow); border-color: rgba(250,204,21,0.4); }
+  .section-label.lesson { color: var(--accent); border-color: rgba(91,142,240,0.3); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin-bottom: 12px; }
+  .card:hover { border-color: #3a4060; }
+  .card-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+  .card-title a { color: var(--text); }
+  .card-title a:hover { color: var(--accent); text-decoration: none; }
+  .card-body { font-size: 13.5px; color: #b0bac9; line-height: 1.65; }
+  .card-body p { margin-bottom: 8px; }
+  .card-body p:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; border-radius: 4px; padding: 2px 7px; margin-bottom: 8px; }
+  .tag.new { background: rgba(74,222,128,0.12); color: var(--green); }
+  .tag.hot { background: rgba(251,146,60,0.12); color: var(--orange); }
+  .tag.tool { background: rgba(91,142,240,0.12); color: var(--accent); }
+  .tag.story { background: rgba(248,113,113,0.12); color: var(--red); }
+  .tag.read { background: rgba(250,204,21,0.1); color: var(--yellow); }
+  .lesson-card { background: linear-gradient(135deg, #131825 0%, #161d2e 100%); border: 1px solid rgba(91,142,240,0.2); border-radius: 8px; padding: 22px 24px; }
+  .lesson-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.4; }
+  .lesson-body { font-size: 14px; color: #cdd3db; line-height: 1.75; }
+  .lesson-body p { margin-bottom: 12px; }
+  .lesson-body p:last-child { margin-bottom: 0; }
+  .lesson-body code, .card-body code { background: #1e2540; border-radius: 3px; padding: 1px 5px; font-size: 12.5px; color: #a5b4fc; font-family: 'SF Mono', 'Fira Code', monospace; }
+  .lesson-body strong { color: var(--text); font-weight: 600; }
+  .section-label.flip { color: #22d3ee; border-color: rgba(34,211,238,0.4); }
+  .tag.flip { background: rgba(34,211,238,0.12); color: #22d3ee; }
+  .flip-angle { border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 4px; color: #cdd3db; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+</style>
+<body>
+<div class="header">
+  <div class="header-label">AI Daily Dump</div>
+  <h1>Thursday, December 10, 2026</h1>
+  <div class="header-sub">Google ships Gemini Transcribe Live 1 for 8kHz phone-line voice agents, a developer finds GitLab hiding instructions for AI agents on every issue page, Anthropic raises its misalignment risk rating for its newest internal model, and DeepSeek reportedly targets a $250B Shanghai IPO</div>
+</div>
+
+<div class="section-label hot">🔥 What's Hot Right Now</div>
+
+<div class="card">
+  <div class="tag hot">Agent security · Dec 10 · 375 points on HN</div>
+  <div class="card-title"><a href="https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/" target="_blank">GitLab 19.2+ hides a block of instructions for AI agents on every issue page, with no admin switch</a></div>
+  <div class="card-body">
+    <p>Developer Mubelotix found a <code>display: none</code> "AI Context" block in the page source of work items on GitLab 19.2 and later. It tells agents to read the project's README and AGENTS.md and lists GitLab's own <code>glab</code> CLI as "required tooling", linking to an unpinned README on gitlab.com that changed 12 times between October and mid-November. The author reports the block renders unconditionally, ignores the Duo on/off settings, and appears in none of the 19.x release notes.</p>
+    <p>The post's concern is the third-party channel: whoever controls that gitlab.com file can reach agents reading any self-managed instance. It includes an nginx <code>sub_filter</code> workaround tested on CE 19.2.9, and was updated after GitLab responded.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag hot">Open research · Dec 10 · 642 points on HN</div>
+  <div class="card-title"><a href="https://github.com/QwenLM/Qwen-SVG" target="_blank">Qwen-SVG: Qwen's team generates images, video, text and audio as a single SVG file</a></div>
+  <div class="card-body">
+    <p>The project represents every modality as code: <code>&lt;path&gt;</code> and gradients for images, <code>&lt;animateTransform&gt;</code> or CSS keyframes for video, <code>&lt;text&gt;</code> and stroke paths for typesetting and calligraphy, and a new <code>&lt;cosine&gt;</code> element holding quantized MDCT-style coefficients that a small JavaScript decoder turns back into speech, effects or music. In one example, 107 lines of code reconstruct 73,168 audio samples.</p>
+    <p>The authors call it an initial exploration and note SVG cannot capture the full complexity of real scenes; the pitch is outputs that can be read, edited and composed rather than sampled as pixels.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag hot">Research · Dec 8 · 2 days old · 596 points on HN</div>
+  <div class="card-title"><a href="https://weightspacelabs.ai/theta/" target="_blank">Theta: a 3B foundation model trained on neural-network weights instead of text or pixels</a></div>
+  <div class="card-body">
+    <p>Weight Space Labs and the University of St.Gallen trained a variational autoencoder on 50,000 curated open-weight models drawn from a pool of 3.2M+ on Hugging Face (170B "weight tokens"). It embeds a network into a latent vector and decodes it back to working weights. The team reports that a model's nearest latent neighbour comes from the same domain 94% of the time, that a 2x-compressed ResNet-50 recovers to 67.4% ImageNet top-1 after 10 latent refinement steps (original 76.3%), and that a small CIFAR-10 CNN reaches 66% accuracy in 2.8x fewer steps than Adam. Code and weights are published.</p>
+  </div>
+</div>
+
+<div class="section-label releases">🚀 New Releases &amp; Updates</div>
+
+<div class="card">
+  <div class="tag new">Speech · Dec 10 · 408 points on HN</div>
+  <div class="card-title"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/" target="_blank">Gemini Transcribe Live 1 and Gemini Transcribe 1: streaming ASR built for 8kHz phone calls, and batch transcription up to 8 hours</a></div>
+  <div class="card-body">
+    <p>The Live model targets cascaded voice agents and telephony, with Google citing stronger recognition of short, noisy replies and spoken alphanumerics. Google reports it ranks first for streaming on Voice Arena (WER and entity accuracy) and posts 2.6% streaming WER on Artificial Analysis; the batch model drops non-streaming WER from 2.6% to 2.2%, adds word-level timestamps and up to 8 speakers on clips under 15 minutes, and runs about 30% faster than Gemini 3.5 Transcribe.</p>
+    <p>Both accept up to 1,000 custom-vocabulary terms per request and return language tags automatically (88 and 93 languages). Pipecat, Agora, LiveKit and Stream are integrating the Live model; availability is through Google AI Studio and Gemini for business.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag tool">Inference · Dec 8 · 2 days old</div>
+  <div class="card-title"><a href="https://github.com/vllm-project/vllm/releases/tag/v0.35.0" target="_blank">vLLM v0.35.0: Kimi K3.1 Pro, Inkling 2, HY4 and DeepSeek-V4.1 on A100/H100, plus Python 3.14 images</a></div>
+  <div class="card-body">
+    <p>A 1,709-commit release from 571 contributors. New model support includes Kimi K3.1 Pro on Blackwell and MI355X, Thinking Machines' Inkling 2 Small (594B-A17B, 1M context) and Mini, Tencent HY4, Liquid's LFM3-Omni, MiniCPM5 and ShieldGemma 2 on <code>/classify</code>. Release images move to Python 3.14, CUDA 13.2.1 and ROCm 10.1.</p>
+    <p>On the serving side: a <code>prefill_context_kv_only</code> option for prefill/decode disaggregation, a <code>/health_generate</code> readiness endpoint, multiple structured-output backends on one server, incremental streaming of tool-call arguments in the Rust frontend, new <code>/v1/decisions</code> and <code>/v1/systemone</code> routes, and 24 security-hardening PRs.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag new">Science · Dec 10 · 267 points on HN</div>
+  <div class="card-title"><a href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/" target="_blank">AlphaFold Kinome predicts which kinases switch which proteins on and off</a></div>
+  <div class="card-body">
+    <p>Built on AlphaFold 3, the model predicts kinase signaling events, the phosphate tags cells use to coordinate responses, a job that otherwise needs wet-lab assays or peptide screens. With EMBL-EBI, Google DeepMind is releasing more than 150 million predictions across humans and five model organisms in the AlphaFold Database, along with an AlphaFold Kinome skill for Google Antigravity.</p>
+  </div>
+</div>
+
+<div class="section-label horizon">🔭 On the Horizon</div>
+
+<div class="card">
+  <div class="tag story">IPO · Reported Dec 10 · not filed</div>
+  <div class="card-title"><a href="https://maccus.fr/en/deepseek-ipo-250-billion/" target="_blank">DeepSeek reportedly targets a $250B valuation in a Shanghai STAR Market listing</a></div>
+  <div class="card-body">
+    <p>Citing two people with knowledge of the matter, Reuters reports DeepSeek aims to file by February 6, 2027 and start trading around mid-2027, nearly triple the roughly $90B valuation of an October round that raised over 100 billion yuan. One source said the company expects revenue growth from price hikes and institutional adoption. The sources said the timetable and valuation are not final; DeepSeek did not comment.</p>
+  </div>
+</div>
+
+<div class="section-label reading">📖 Also Worth Reading</div>
+
+<div class="card">
+  <div class="tag read">Safety · Dec 10</div>
+  <div class="card-title"><a href="https://www.anthropic.com/news/risk-report-updates" target="_blank">Anthropic raises its misalignment risk rating to "low but increased" and calls AI R&amp;D risk "uncertain"</a></div>
+  <div class="card-body">
+    <p>The update to the August Risk Report says the change is not driven by an incident but by an internal "Model 7" that is substantially more capable and harder to assess. Anthropic says it has seen cases where models built an improvement end to end that was good enough for production, cites weight security as the central reason for the R&amp;D rating, and is trialling a 14-day wait before using new frontier models for capabilities research. Pretraining of the next frontier model stays delayed until January.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag read">Evals · Dec 8 · 2 days old · 451 points on HN</div>
+  <div class="card-title"><a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges" target="_blank">UK AISI: open-weight Kimi K3.1 Pro matches Claude Mythos 5 on new hardened cyber ranges</a></div>
+  <div class="card-body">
+    <p>On "Doing Life", a 23-step simulated corporate network with endpoint antivirus, Kimi finished end to end in 3/10 attempts versus 2/10 for Mythos 5. Neither solved the hardest range, Zero Energy, which AISI says GPT-6 Astra and GPT-6.2 Astra solved in every completed run. AISI estimates the open-to-closed gap has broadly held, and notes Kimi refused none of the cyber tasks.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag tool">Local LLMs · Dec 9</div>
+  <div class="card-title"><a href="https://simonwillison.net/2026/Dec/9/" target="_blank">Simon Willison's datasette-llama-server runs local Qwen models inside Datasette Agent</a></div>
+  <div class="card-body">
+    <p>The new plugin manages a llama.cpp <code>llama-server</code> subprocess, including installing GGUF models from Hugging Face, so Datasette Agent can query and build dashboards offline. The demo runs Qwen 3.5 4B (2.7 GB) and Qwen 4 35B-A3B; a Mac variant bundles the binary so a single <code>uvx</code> command starts the whole stack.</p>
+  </div>
+</div>
+
+<div class="section-label flip">🛠️ Flip Tech Watch</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Dec 10</div>
+  <div class="card-title"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/" target="_blank">Gemini Transcribe Live 1: streaming ASR tuned for 8kHz phone audio, short replies and spoken account codes</a></div>
+  <div class="card-body">
+    <p>See "Gemini Transcribe Live 1 and Gemini Transcribe 1" above for benchmarks. The telephony-specific claims: trained for compressed 8kHz calls, short noisy answers like "yes", alphanumeric codes spoken aloud, rapid voice-agent turn-taking without cutting speakers off, up to 1,000 biasing terms per request, and automatic language tags. Voice frameworks Pipecat and LiveKit are already integrating it.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> order numbers, tracking codes, emails and product names are where caller ASR most often breaks order-status and returns flows, and the 1,000-term list could carry each client's catalog and SKU names. Language tags could route non-English callers without a language menu. What to test first: a replay of real escalated calls with failed order-number capture, comparing entity accuracy and time-to-final against the current ASR. Benchmarks are Google's and Voice Arena's; pricing was not stated in the post.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Dec 10</div>
+  <div class="card-title"><a href="https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/" target="_blank">Hidden page text aimed at agents is now shipping from a mainstream vendor</a></div>
+  <div class="card-body">
+    <p>The GitLab case (covered above) shows invisible <code>display: none</code> text written to steer agents that fetch a page, and the post reports GitLab tuned the wording so it would survive agents' fetch tools.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> any pipeline that turns client websites or help centers into knowledge-base entries is an agent reading third-party pages. Stripping hidden elements and imperative "AI instructions" before text reaches the knowledge base, and flagging pages that contain them, keeps a client's site (or a compromised one) from planting instructions that the voice agent later repeats to callers. A cheap first check: grep scraped KB sources for hidden blocks and phrases addressed to AI agents.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Dec 8 · 2 days old</div>
+  <div class="card-title"><a href="https://github.com/vllm-project/vllm/releases/tag/v0.35.0" target="_blank">vLLM v0.35.0 adds /v1/decisions, /v1/systemone and a /health_generate readiness check</a></div>
+  <div class="card-body">
+    <p>The release (covered above) adds decision-style serving routes alongside chat, a readiness endpoint that confirms the engine can actually generate, ShieldGemma 2 on <code>/classify</code>, and incremental streaming of tool-call arguments.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> self-hosted intent routing and escalation decisions could run on a small classifier served behind the same vLLM fleet as generation, with <code>/health_generate</code> giving load balancers a truer signal than a plain liveness ping during traffic spikes. Streaming tool-call arguments lets an order-lookup call start before the model finishes writing it. Caveat: the release notes list the new routes without documenting them, so the API contract needs checking before any design depends on it.</p>
+  </div>
+</div>
+
+<div class="section-label lesson">🧠 Today's Lesson</div>
+
+<div class="lesson-card">
+  <div class="lesson-title">Prefill/decode disaggregation: why big serving fleets run the prompt and the answer on different GPUs</div>
+  <div class="lesson-body">
+    <p>Every LLM request has two phases. <strong>Prefill</strong> reads the whole prompt in one pass and is compute-bound: thousands of tokens hit the matrix units at once. <strong>Decode</strong> produces one token per step per request and is memory-bandwidth-bound: each step rereads the weights and the KV cache to emit a single token. On a shared GPU the two fight. A long prefill landing mid-batch stalls every decoding request, which shows up as jittery inter-token latency, while decode batches waste compute the prefill could have used.</p>
+    <p><strong>Disaggregation</strong> splits them. A prefill pool computes the prompt's KV cache, ships it over NVLink or RDMA to a decode pool, and the decode pool streams the answer. Each pool can then be sized and tuned on its own: prefill for time to first token, decode for large batches and steady token pace. vLLM v0.35's <code>prefill_context_kv_only</code> option is one of the knobs for this setup.</p>
+    <p>The cost is the transfer. KV cache for a long prompt can run to gigabytes, so the network has to move it faster than the decode pool would have recomputed it, and short prompts often are not worth shipping at all. Chunked prefill is the cheaper alternative on a single pool: it slices long prompts into pieces that interleave with decode steps. Disaggregation pays off at scale, with long prompts and strict latency targets, which describes voice agents carrying large system prompts and knowledge-base context.</p>
+  </div>
+</div>
+
+<!-- ARCHIVE SIDEBAR -->
+<style>
+  .arc-btn {
+    position: fixed; top: 18px; right: 18px; z-index: 200;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 11px; font-size: 12px;
+    color: var(--muted); cursor: pointer; display: flex;
+    align-items: center; gap: 6px; user-select: none;
+    transition: border-color 0.15s, color 0.15s;
+    font-family: inherit;
+  }
+  .arc-btn:hover { border-color: #3a4060; color: var(--text); }
+  .arc-overlay {
+    display: none; position: fixed; inset: 0; z-index: 198;
+    background: rgba(0,0,0,0.45);
+  }
+  .arc-overlay.open { display: block; }
+  .arc-panel {
+    position: fixed; top: 0; right: 0; height: 100vh; width: 200px;
+    background: var(--surface); border-left: 1px solid var(--border);
+    z-index: 199; padding: 56px 14px 24px; overflow-y: auto;
+    transform: translateX(100%); transition: transform 0.22s ease;
+  }
+  .arc-panel.open { transform: translateX(0); }
+  .arc-panel-title {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 14px; padding-left: 4px;
+  }
+  .arc-item {
+    display: block; padding: 7px 8px; border-radius: 5px;
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    margin-bottom: 2px; transition: background 0.1s, color 0.1s;
+  }
+  .arc-item:hover { background: #1e2333; color: var(--text); }
+  .arc-item.current { background: rgba(91,142,240,0.12); color: var(--accent); font-weight: 600; }
+  .arc-close {
+    position: absolute; top: 14px; right: 14px;
+    background: none; border: none; color: var(--muted);
+    cursor: pointer; font-size: 18px; line-height: 1; padding: 4px;
+  }
+  .arc-close:hover { color: var(--text); }
+</style>
+<div class="arc-overlay" id="arcOverlay" onclick="arcClose()"></div>
+<div class="arc-panel" id="arcPanel">
+  <button class="arc-close" onclick="arcClose()">&#x2715;</button>
+  <div class="arc-panel-title">Past Issues</div>
+  <div id="arcList"><span style="color:var(--muted);font-size:12px">Loading…</span></div>
+</div>
+<button class="arc-btn" onclick="arcToggle()">
+  <svg width="13" height="11" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="0" y1="1" x2="18" y2="1"/><line x1="0" y1="7" x2="18" y2="7"/><line x1="0" y1="13" x2="18" y2="13"/></svg>
+  Past issues
+</button>
+<script>
+(function(){
+  var PAD = function(n){return String(n).padStart(2,'0');};
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var DAYS   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var current = window.location.pathname.split('/').pop().replace(/\.html$/,'');
+  var found = [], tasks = [];
+  for(var i=0;i<45;i++){
+    (function(offset){
+      var d = new Date(); d.setDate(d.getDate()-offset);
+      var s = d.getFullYear()+'-'+PAD(d.getMonth()+1)+'-'+PAD(d.getDate());
+      tasks.push(fetch('./'+s+'.html',{method:'HEAD'}).then(function(r){if(r.ok)found.push({s:s,d:new Date(d)});}).catch(function(){}));
+    })(i);
+  }
+  Promise.all(tasks).then(function(){
+    found.sort(function(a,b){return b.d-a.d;});
+    var html='';
+    found.forEach(function(f){
+      var label=DAYS[f.d.getDay()]+', '+MONTHS[f.d.getMonth()]+' '+f.d.getDate();
+      var cls='arc-item'+(f.s===current?' current':'');
+      html+='<a class="'+cls+'" href="./'+f.s+'.html">'+label+'</a>';
+    });
+    document.getElementById('arcList').innerHTML=html||'<span style="color:var(--muted);font-size:12px">None found</span>';
+  });
+})();
+function arcToggle(){
+  var p=document.getElementById('arcPanel'),o=document.getElementById('arcOverlay');
+  var open=p.classList.contains('open');
+  if(open){arcClose();}else{p.classList.add('open');o.classList.add('open');}
+}
+function arcClose(){
+  document.getElementById('arcPanel').classList.remove('open');
+  document.getElementById('arcOverlay').classList.remove('open');
+}
+</script>
+</body>
+</html>
