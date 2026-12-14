@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Daily Dump — December 14, 2026</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #161b27; --surface2: #1c2233; --border: #252d3d;
+    --text: #e2e8f0; --muted: #7a8499; --accent: #5b8ef0; --accent2: #7c6af5;
+    --green: #4ade80; --orange: #fb923c; --red: #f87171; --yellow: #facc15;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    font-size: 15px; line-height: 1.65; max-width: 740px; margin: 0 auto; padding: 48px 24px 80px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { margin-bottom: 40px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+  .header-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+  .header-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border-left: 2px solid var(--border); padding-left: 10px; margin-bottom: 16px; margin-top: 40px; }
+  .section-label.hot { color: var(--orange); border-color: rgba(251,146,60,0.4); }
+  .section-label.releases { color: var(--green); border-color: rgba(74,222,128,0.4); }
+  .section-label.horizon { color: var(--accent2); border-color: rgba(124,106,245,0.4); }
+  .section-label.reading { color: var(--yellow); border-color: rgba(250,204,21,0.4); }
+  .section-label.lesson { color: var(--accent); border-color: rgba(91,142,240,0.3); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin-bottom: 12px; }
+  .card:hover { border-color: #3a4060; }
+  .card-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+  .card-title a { color: var(--text); }
+  .card-title a:hover { color: var(--accent); text-decoration: none; }
+  .card-body { font-size: 13.5px; color: #b0bac9; line-height: 1.65; }
+  .card-body p { margin-bottom: 8px; }
+  .card-body p:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; border-radius: 4px; padding: 2px 7px; margin-bottom: 8px; }
+  .tag.new { background: rgba(74,222,128,0.12); color: var(--green); }
+  .tag.hot { background: rgba(251,146,60,0.12); color: var(--orange); }
+  .tag.tool { background: rgba(91,142,240,0.12); color: var(--accent); }
+  .tag.story { background: rgba(248,113,113,0.12); color: var(--red); }
+  .tag.read { background: rgba(250,204,21,0.1); color: var(--yellow); }
+  .lesson-card { background: linear-gradient(135deg, #131825 0%, #161d2e 100%); border: 1px solid rgba(91,142,240,0.2); border-radius: 8px; padding: 22px 24px; }
+  .lesson-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.4; }
+  .lesson-body { font-size: 14px; color: #cdd3db; line-height: 1.75; }
+  .lesson-body p { margin-bottom: 12px; }
+  .lesson-body p:last-child { margin-bottom: 0; }
+  .lesson-body code, .card-body code { background: #1e2540; border-radius: 3px; padding: 1px 5px; font-size: 12.5px; color: #a5b4fc; font-family: 'SF Mono', 'Fira Code', monospace; }
+  .lesson-body strong { color: var(--text); font-weight: 600; }
+  .section-label.flip { color: #22d3ee; border-color: rgba(34,211,238,0.4); }
+  .tag.flip { background: rgba(34,211,238,0.12); color: #22d3ee; }
+  .flip-angle { border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 4px; color: #cdd3db; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+</style>
+<body>
+<div class="header">
+  <div class="header-label">AI Daily Dump</div>
+  <h1>Monday, December 14, 2026</h1>
+  <div class="header-sub">OpenAI's Skydive drives a Mac from a live video feed, DeepSeek updates V4.1 Flash for parallel tool calls and computer use, Fish Audio open-sources a full-duplex voice agent built for phone calls, and an AI agent pulls HDCP keys out of 303 monitors' firmware</div>
+</div>
+
+<div class="section-label hot">🔥 What's Hot Right Now</div>
+
+<div class="card">
+  <div class="tag hot">Computer use · Dec 14 · 530+ points on HN within an hour</div>
+  <div class="card-title"><a href="https://openai.com/index/meet-skydive/" target="_blank">OpenAI launches Skydive: computer use that watches a live video feed of the desktop instead of taking screenshots</a></div>
+  <div class="card-body">
+    <p>Skydive lives in the ChatGPT macOS app and takes spoken or typed instructions, often starting on the first step while the user is still talking. Instead of the screenshot-act-screenshot loop, it streams a continuous video of the desktop to the model, and voice goes in directly as audio tokens. OpenAI reports 17x faster response time than existing ChatGPT computer use with the same GPT-6.1 Terra model (26x on a "Fastest" tier) and about 2 minutes per OSWorld 2.1 task instead of 11, at similar accuracy.</p>
+    <p>A rebuilt real-time safety layer checks actions before they run, and Skydive pauses for review before sends and permanent deletes. OpenAI says screen video and audio are never stored. Rollout starts with Pro users outside the EEA, UK and Switzerland and all Business Premium users; usage draws from existing limits (5 hours a week on Pro 100, 2.7 hours on Pro 500 at Fastest).</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag hot">Security · Dec 12 · 2 days old · 690 points on HN Dec 13</div>
+  <div class="card-title"><a href="https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/" target="_blank">An AI agent recovers 12 HDCP 2.x private keys from public monitor firmware and builds an FPGA decryptor</a></div>
+  <div class="card-body">
+    <p>Vector 35 researcher Xusheng Li had an agent scan 814 public firmware images covering 303 monitor models from Samsung, LG, Asus, Gigabyte and others, recovering 12 receiver keys and finding the shared LC128 secret in 627 files. The agent also rooted a used OnePlus 7 Pro in about 5.5 hours and spent more than 24 hours writing an HDCP 2.x receiver for a Xilinx ZCU104 board, which decrypted 4K Netflix in Safari.</p>
+    <p>Li withheld the raw keys. The licensing body's revocation list for HDCP 2.x has zero entries, and revoking shared keys would break legitimate 4K playback on the affected monitors.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag hot">Agents · Dec 13 · 290 points on HN</div>
+  <div class="card-title"><a href="https://ajaychavda.com/blog/turn-off-superpowers-frontier-models" target="_blank">"Opus and Sonnet keep breaking written rules in skills": the case for scripts over prose instructions</a></div>
+  <div class="card-body">
+    <p>Ajay Chavda cites a benchmark by Randal Olson in which the Superpowers skills plugin lowered the solve rate of the strongest model tested (Sol, 65.5% to 54.8% on 42 real issues) while nearly tripling median cost; only the weakest model improved. Chavda's own guard extension logged 3,787 blocked tool calls in seven weeks, each one a model breaking a rule already written in the skill text, such as a read-only reviewer trying to edit code.</p>
+    <p>His conclusion: keep checks that test the result by exit code (green tests, review file present, no open P0/P1 findings) and drop process prose. He notes the benchmark covers single-issue fixes, narrower than shipping features.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag story">Tooling bug · Trending on HN Dec 14</div>
+  <div class="card-title"><a href="https://github.com/google-antigravity/antigravity-cli/issues/1641" target="_blank">Google's Antigravity CLI rewrites a background task's whole log every second: 287 GB written for a 25 MB file</a></div>
+  <div class="card-body">
+    <p>The issue reports that agy 1.5.11 truncates and rewrites a background task's output file on every update instead of appending. A follow-up comment measures the same pattern in 1.5.23 on macOS for ordinary streaming commands: about 446 MB of physical writes for 9.6 MB of output. Because each rewrite costs the current log size, total writes grow with the square of run time; the commenter estimates a dev server printing 1 KB/s writes about 400 GB in 8 hours. Two other coding-agent CLIs on the same machine wrote roughly 1x their output.</p>
+  </div>
+</div>
+
+<div class="section-label releases">🚀 New Releases &amp; Updates</div>
+
+<div class="card">
+  <div class="tag new">Model update · Dec 14 · 1,600 points on HN</div>
+  <div class="card-title"><a href="https://api-docs.deepseek.com/updates/" target="_blank">DeepSeek-V4.1-Flash-1214: parallel tool calls, stronger computer use, same API price</a></div>
+  <div class="card-body">
+    <p>DeepSeek says the update was trained jointly on NVIDIA and Ascend 950DT hardware and is live on web, app and API under the existing <code>deepseek-flash</code> name. Reported scores include Terminal Bench 4.1 at 61.1 and OSWorld V2.1 at 83.3 (offline 82-task subset), with coding-agent results run in the Claude Code harness. The headline change is that total output length is similar to the October version but the model issues tool calls in parallel, cutting waits on tool results and end-to-end task time (see Today's Lesson).</p>
+    <p><a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214" target="_blank">OpenRouter</a> lists a 1M context window and eleven providers on day one, with DeepSeek's own endpoint at $0.15 in / $0.60 out per million tokens and cache hit rates around 95%.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag new">Frontier model · Dec 11 · 3 days old · community still active</div>
+  <div class="card-title"><a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank">GPT-6.3 Astra: OpenAI's new flagship, with native audio and video perception and 3x usage limits</a></div>
+  <div class="card-body">
+    <p>OpenAI reports 67.3% on Terminal-Bench 4.1 at $4.40 per task, ahead of Claude Fable 5.2 (65.8%, $49.98) and Gemini 4 Neon, and 89.6% on Vals Code Migration. Usage for Plus, Pro and Business rises 3x over GPT-6.2 Astra, and API serving speed rises 25%. Astra now perceives motion and sound directly, and the API adds a 24-hour "persistent reasoning" deadline option.</p>
+    <p>In a <a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/" target="_blank">Dec 13 write-up</a>, Simon Willison shows Astra producing a 30-second animated video with no video model: it generated six reference images, then wrote a custom C++ animation engine (fluid-simulated tears, procedural coins) plus Python for narration and a synthesized score.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag tool">Local inference · Dec 14</div>
+  <div class="card-title"><a href="https://github.com/ollama/ollama/releases" target="_blank">Ollama 0.40.22 pages idle conversations to disk and adds DeepSeek V4.1 Flash on Apple hardware</a></div>
+  <div class="card-body">
+    <p>The MLX runtime now saves inactive conversations to disk and restores them later, so returning to a long chat after a model swap or restart resumes from a checkpoint instead of reprocessing the prompt. Paging is bounded: entries expire after 24 hours and use at most 10% of the filesystem. The release also adds <code>deepseek-v4.1-flash</code> locally, with at least 300 GB of memory required (a 512 GB Mac Studio is recommended).</p>
+  </div>
+</div>
+
+<div class="section-label horizon">🔭 On the Horizon</div>
+
+<div class="card">
+  <div class="tag hot">Coming soon · on HN Dec 14</div>
+  <div class="card-title"><a href="https://gemini.google/overview/agent/" target="_blank">Google previews the new Gemini agent: one continuous conversation with background tasks</a></div>
+  <div class="card-body">
+    <p>The "coming soon" page describes an assistant that merges quick questions, ongoing plans and background tasks into a single chat, takes camera or screen input, and keeps working after the user hangs up. Google says it will be free on mobile in 70+ languages across Android, iOS, web, macOS and Windows, with subscription limits applying. No release date is given.</p>
+  </div>
+</div>
+
+<div class="section-label reading">📖 Also Worth Reading</div>
+
+<div class="card">
+  <div class="tag read">Hardware · Dec 12 · 2 days old</div>
+  <div class="card-title"><a href="https://www.tomshardware.com/pc-components/hdds/seagate-has-sold-out-all-of-next-years-hdd-supply-keeps-raising-prices-to-test-demand-and-still-hasnt-hit-a-price-ceiling-margins-surge-from-20-percent-to-60-percent-amid-14-quarter-shortage" target="_blank">Seagate has sold out next year's hard-drive supply and has yet to find a price ceiling</a></div>
+  <div class="card-body">
+    <p>CFO Gianluca Romano told a Barclays conference that demand has outrun supply for 14 straight quarters, lifting gross margin from about 20% to 60%. Seagate raises prices on any extra capacity to probe demand and has not hit a peak. HAMR drives are expected to make up about half of data-center exabyte shipments by quarter-end, but they take longer to build, so factory space is the constraint.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag read">Tools · Dec 13</div>
+  <div class="card-title"><a href="https://simonwillison.net/" target="_blank">shot-scraper video: a YAML format that lets coding agents record videos of their own work</a></div>
+  <div class="card-body">
+    <p>Simon Willison's Datasette Advent day 13 demonstrates the <a href="https://shot-scraper.datasette.io/en/stable/video.html" target="_blank">shot-scraper video</a> command, which plays a scripted sequence of browser actions while recording. The format is designed for agents to write after reading <code>--help</code>, giving reviewers a video of a change rather than a diff alone.</p>
+  </div>
+</div>
+
+<div class="section-label flip">🛠️ Flip Tech Watch</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Dec 14</div>
+  <div class="card-title"><a href="https://fish.audio/blog/fish-audio-realtime1-mini/" target="_blank">Fish Audio open-sources Realtime1-Mini, a full-duplex voice agent built for live phone calls, plus its turn detector</a></div>
+  <div class="card-body">
+    <p>The release pairs a 35B-A3B audio reasoning model (initialized from Qwen3.5-35B-A3B, with a causal streaming audio encoder) with ATD, a separate 0.6B-encoder plus 4B turn detector that runs on 320 ms chunks without a VAD and emits eight turn tokens, including backchannel, eager end-of-turn, resumed and third-party speech. Fish Audio reports end-of-turn F1 of 92.5% and backchannel F1 of 92.3% on an internal English set, 88.5% mean on Cekura turn-bench across six degraded telephone and noise conditions, and ATD at 7.5 ms median per chunk on one H200 with 640 concurrent sessions at 53.3 ms p99. The API is OpenAI Realtime-compatible over WebSocket; weights ship under the Fish Audio Community License v1.1, and self-hosting needs a separate streaming TTS.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> the ATD model is the most directly usable piece. Turn-taking (not cutting callers off mid-order-number, ignoring a TV in the background, treating "uh-huh" as a backchannel rather than a new turn) drives both caller experience and false escalations, and ATD can sit in front of the existing ASR/LLM/TTS cascade without replacing it. Caveats: all numbers are vendor-reported, the license is not Apache/MIT and needs a commercial read, and the full Thinker model needs B200/H200-class GPUs. What to test first: replay a set of real calls with known interruption and barge-in moments through ATD and compare against the current endpointing.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Dec 14</div>
+  <div class="card-title"><a href="https://api-docs.deepseek.com/updates/" target="_blank">Parallel tool calls in a cheap model cut wall-clock time, not tokens</a></div>
+  <div class="card-body">
+    <p>See "DeepSeek-V4.1-Flash-1214" above.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> on a voice call, every sequential tool round trip is dead air. Turns that need several independent lookups (order status, shipment tracking, return eligibility, KB search) are where parallel calls pay off, and at $0.15/$0.60 per million tokens the model is a candidate for those turns or for offline QA scoring of transcripts. Caveat: parallelism only helps when the tools are truly independent and the backend tolerates concurrent requests per caller. What to test first: measure tool rounds per resolved order-lookup call in current logs to size the possible latency saving before any model swap.</p>
+  </div>
+</div>
+
+<div class="section-label lesson">🧠 Today's Lesson</div>
+
+<div class="lesson-card">
+  <div class="lesson-title">Parallel tool calls: why an agent's speed depends on round trips, not tokens</div>
+  <div class="lesson-body">
+    <p>In an agent loop the model emits a tool call, the harness runs it, the result goes back into context, and the model is called again. Each <strong>round trip</strong> pays a fixed tax: tool latency, network time, and a fresh model call whose prefill and time-to-first-token come before any useful output.</p>
+    <p>With <strong>sequential</strong> calling, three independent lookups cost three round trips. With <strong>parallel</strong> calling, the model emits all three in one response and the harness runs them concurrently. Wall time falls from the sum of the tool latencies to roughly the slowest one, plus one model turn. Output tokens barely change, which is how DeepSeek reports shorter task times at similar output length.</p>
+    <p>Two conditions apply. The calls must be <strong>independent</strong>: if the second lookup needs an ID from the first, they cannot run together. And the <strong>harness</strong> must actually execute concurrently and match each result to its call ID; one that loops over the calls one at a time gets none of the benefit.</p>
+    <p>Skydive attacks the same tax from another side: instead of a screenshot round trip after every action, the model watches a continuous video stream, so observation stops being a separate turn.</p>
+  </div>
+</div>
+
+<!-- ARCHIVE SIDEBAR -->
+<style>
+  .arc-btn {
+    position: fixed; top: 18px; right: 18px; z-index: 200;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 11px; font-size: 12px;
+    color: var(--muted); cursor: pointer; display: flex;
+    align-items: center; gap: 6px; user-select: none;
+    transition: border-color 0.15s, color 0.15s;
+    font-family: inherit;
+  }
+  .arc-btn:hover { border-color: #3a4060; color: var(--text); }
+  .arc-overlay {
+    display: none; position: fixed; inset: 0; z-index: 198;
+    background: rgba(0,0,0,0.45);
+  }
+  .arc-overlay.open { display: block; }
+  .arc-panel {
+    position: fixed; top: 0; right: 0; height: 100vh; width: 200px;
+    background: var(--surface); border-left: 1px solid var(--border);
+    z-index: 199; padding: 56px 14px 24px; overflow-y: auto;
+    transform: translateX(100%); transition: transform 0.22s ease;
+  }
+  .arc-panel.open { transform: translateX(0); }
+  .arc-panel-title {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 14px; padding-left: 4px;
+  }
+  .arc-item {
+    display: block; padding: 7px 8px; border-radius: 5px;
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    margin-bottom: 2px; transition: background 0.1s, color 0.1s;
+  }
+  .arc-item:hover { background: #1e2333; color: var(--text); }
+  .arc-item.current { background: rgba(91,142,240,0.12); color: var(--accent); font-weight: 600; }
+  .arc-close {
+    position: absolute; top: 14px; right: 14px;
+    background: none; border: none; color: var(--muted);
+    cursor: pointer; font-size: 18px; line-height: 1; padding: 4px;
+  }
+  .arc-close:hover { color: var(--text); }
+</style>
+<div class="arc-overlay" id="arcOverlay" onclick="arcClose()"></div>
+<div class="arc-panel" id="arcPanel">
+  <button class="arc-close" onclick="arcClose()">&#x2715;</button>
+  <div class="arc-panel-title">Past Issues</div>
+  <div id="arcList"><span style="color:var(--muted);font-size:12px">Loading…</span></div>
+</div>
+<button class="arc-btn" onclick="arcToggle()">
+  <svg width="13" height="11" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="0" y1="1" x2="18" y2="1"/><line x1="0" y1="7" x2="18" y2="7"/><line x1="0" y1="13" x2="18" y2="13"/></svg>
+  Past issues
+</button>
+<script>
+(function(){
+  var PAD = function(n){return String(n).padStart(2,'0');};
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var DAYS   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var current = window.location.pathname.split('/').pop().replace(/\.html$/,'');
+  var found = [], tasks = [];
+  for(var i=0;i<45;i++){
+    (function(offset){
+      var d = new Date(); d.setDate(d.getDate()-offset);
+      var s = d.getFullYear()+'-'+PAD(d.getMonth()+1)+'-'+PAD(d.getDate());
+      tasks.push(fetch('./'+s+'.html',{method:'HEAD'}).then(function(r){if(r.ok)found.push({s:s,d:new Date(d)});}).catch(function(){}));
+    })(i);
+  }
+  Promise.all(tasks).then(function(){
+    found.sort(function(a,b){return b.d-a.d;});
+    var html='';
+    found.forEach(function(f){
+      var label=DAYS[f.d.getDay()]+', '+MONTHS[f.d.getMonth()]+' '+f.d.getDate();
+      var cls='arc-item'+(f.s===current?' current':'');
+      html+='<a class="'+cls+'" href="./'+f.s+'.html">'+label+'</a>';
+    });
+    document.getElementById('arcList').innerHTML=html||'<span style="color:var(--muted);font-size:12px">None found</span>';
+  });
+})();
+function arcToggle(){
+  var p=document.getElementById('arcPanel'),o=document.getElementById('arcOverlay');
+  var open=p.classList.contains('open');
+  if(open){arcClose();}else{p.classList.add('open');o.classList.add('open');}
+}
+function arcClose(){
+  document.getElementById('arcPanel').classList.remove('open');
+  document.getElementById('arcOverlay').classList.remove('open');
+}
+</script>
+</body>
+</html>
