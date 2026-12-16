@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Daily Dump — December 16, 2026</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #161b27; --surface2: #1c2233; --border: #252d3d;
+    --text: #e2e8f0; --muted: #7a8499; --accent: #5b8ef0; --accent2: #7c6af5;
+    --green: #4ade80; --orange: #fb923c; --red: #f87171; --yellow: #facc15;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    font-size: 15px; line-height: 1.65; max-width: 740px; margin: 0 auto; padding: 48px 24px 80px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { margin-bottom: 40px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+  .header-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+  .header-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border-left: 2px solid var(--border); padding-left: 10px; margin-bottom: 16px; margin-top: 40px; }
+  .section-label.hot { color: var(--orange); border-color: rgba(251,146,60,0.4); }
+  .section-label.releases { color: var(--green); border-color: rgba(74,222,128,0.4); }
+  .section-label.horizon { color: var(--accent2); border-color: rgba(124,106,245,0.4); }
+  .section-label.reading { color: var(--yellow); border-color: rgba(250,204,21,0.4); }
+  .section-label.lesson { color: var(--accent); border-color: rgba(91,142,240,0.3); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin-bottom: 12px; }
+  .card:hover { border-color: #3a4060; }
+  .card-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+  .card-title a { color: var(--text); }
+  .card-title a:hover { color: var(--accent); text-decoration: none; }
+  .card-body { font-size: 13.5px; color: #b0bac9; line-height: 1.65; }
+  .card-body p { margin-bottom: 8px; }
+  .card-body p:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; border-radius: 4px; padding: 2px 7px; margin-bottom: 8px; }
+  .tag.new { background: rgba(74,222,128,0.12); color: var(--green); }
+  .tag.hot { background: rgba(251,146,60,0.12); color: var(--orange); }
+  .tag.tool { background: rgba(91,142,240,0.12); color: var(--accent); }
+  .tag.story { background: rgba(248,113,113,0.12); color: var(--red); }
+  .tag.read { background: rgba(250,204,21,0.1); color: var(--yellow); }
+  .lesson-card { background: linear-gradient(135deg, #131825 0%, #161d2e 100%); border: 1px solid rgba(91,142,240,0.2); border-radius: 8px; padding: 22px 24px; }
+  .lesson-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.4; }
+  .lesson-body { font-size: 14px; color: #cdd3db; line-height: 1.75; }
+  .lesson-body p { margin-bottom: 12px; }
+  .lesson-body p:last-child { margin-bottom: 0; }
+  .lesson-body code, .card-body code { background: #1e2540; border-radius: 3px; padding: 1px 5px; font-size: 12.5px; color: #a5b4fc; font-family: 'SF Mono', 'Fira Code', monospace; }
+  .lesson-body strong { color: var(--text); font-weight: 600; }
+  .section-label.flip { color: #22d3ee; border-color: rgba(34,211,238,0.4); }
+  .tag.flip { background: rgba(34,211,238,0.12); color: #22d3ee; }
+  .flip-angle { border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 4px; color: #cdd3db; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+</style>
+<body>
+<div class="header">
+  <div class="header-label">AI Daily Dump</div>
+  <h1>Wednesday, December 16, 2026</h1>
+  <div class="header-sub">Decision models go mainstream as Google ships Gemini Decision 2 and NVIDIA open-sources an 8B Nemotron decision model, a petition against the TRACE Act passes 1,000 points on Hacker News, and Voyage AI makes LLM-based compression 26x faster</div>
+</div>
+
+<div class="section-label hot">🔥 What's Hot Right Now</div>
+
+<div class="card">
+  <div class="tag hot">Decision models · Dec 15 · 520+ points on HN</div>
+  <div class="card-title"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank">Gemini Decision 2 scores hundreds of questions in one call, now reads audio and video, and keeps $0 output pricing</a></div>
+  <div class="card-body">
+    <p>A decision model takes an input plus a fixed set of questions (yes/no, multiple choice, or a rubric score) and returns a probability for each option in one step, without writing any text. Google says Gemini Decision 2 ties for first on the Artificial Analysis Decision Index at 79, a 13-point gain, cuts end-to-end API latency to 120–170 ms, handles text, image, audio, video and PDF inputs up to 256K tokens, and still costs $0.10 per million input tokens with nothing charged for output. The shared input is billed once however many questions are asked.</p>
+    <p>Google reports more than 30 billion decisions scored since the Decisions API launched last month, with YouTube using it for recommendation quality signals and Shopping using it to rank offers. Early-access teams are scoring customer calls directly from audio recordings, getting QA checks, compliance flags and routing without a separate speech-to-text step.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag hot">Policy · On HN Dec 16 · 1,000+ points</div>
+  <div class="card-title"><a href="https://openintelligence.foundation/protect-open-models/" target="_blank">Open letter asks Congress to reject the TRACE Act's identity registration for downloading foreign-origin models</a></div>
+  <div class="card-body">
+    <p>The Open Intelligence Foundation's petition targets the bipartisan TRACE Act (H.R. 11301), which would require platforms to collect identifying information from anyone uploading or downloading designated foreign-origin AI models and their derivatives, and to keep records linking identities to models. The letter argues that model weights, like code, deserve First Amendment protection, citing <em>Lamont v. Postmaster General</em> and the <em>Bernstein</em> and <em>Junger</em> source-code cases, while conceding courts have not ruled on weights directly. It also lists the SAFE AI, MONITOR and RSI Safety Acts and recent Commerce rules as concerns.</p>
+    <p>The page carries no publication date; it became one of the most upvoted stories on Hacker News on December 16, with 330 comments.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag hot">SDKs · Dec 15 · 230+ points on HN</div>
+  <div class="card-title"><a href="https://jo3-l.dev/posts/chonky-sdk/" target="_blank">Why the Anthropic and OpenAI Go SDKs added 75 MB to a small binary</a></div>
+  <div class="card-body">
+    <p>Joseph Liu traced a 100 MB+ binary to the two SDKs, which contributed 25 MB and 51 MB. Two causes stack. Anything using reflection with a non-constant <code>MethodByName</code> (here, <code>html/template</code>) makes Go's linker keep every exported method, pulling in roughly 500 service methods when one was called; removing the template package cut the SDKs to 8 MB and 25 MB. The rest comes from generated code that registers every union type in <code>init()</code> functions, so unused types stay reachable. The author reports that Opus 5.5 proposed a reasonable fix for the <code>init</code> issue almost immediately.</p>
+  </div>
+</div>
+
+<div class="section-label releases">🚀 New Releases &amp; Updates</div>
+
+<div class="card">
+  <div class="tag new">Open weights · Dec 15</div>
+  <div class="card-title"><a href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/" target="_blank">NVIDIA releases Nemotron 3.5 Decision, an open 8B decision model at about 18 ms per call</a></div>
+  <div class="card-body">
+    <p>NVIDIA's first decision model takes a state (text or JSON), a question and a list of options, and returns a probability per option. It has two modes: fast mode reads the state once and answers every question in that pass, while accurate mode reads the state together with each question. NVIDIA reports a median of about 18 ms per decision on one RTX PRO 6000, the fastest 5–10B model on Hugging Face's Decision Index, and says decision models reached over 20% of OpenRouter requests between mid-September and late October.</p>
+    <p>Partner numbers (vendor-reported): Thoughtworks caught 59 of 66 hidden prompt injections in 0.48 s per message versus 14.2 s for Nemotron 3.5 Lightning reasoning through the same checks; SAP got 98.7% of 4,062 invoice decisions right; a short Docusign LoRA run lifted classification F1 from about 66% to 82%. Weights are on Hugging Face in NVFP4 and BF16, with vLLM, SGLang and llama.cpp support and open post-training recipes.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag tool">Sandboxes · Dec 15</div>
+  <div class="card-title"><a href="https://docs.fly.io/sprites/sprites-2/overview" target="_blank">Fly.io ships Sprites 2: forkable checkpoints, per-service URLs and strict egress for agent sandboxes</a></div>
+  <div class="card-body">
+    <p>Sprites remain persistent Linux environments that sleep when idle. Version 2 adds forking a checkpoint into many independent Sprites (disk only, not memory), custom container images, durable or ephemeral disks, scheduled automations, an SSH control plane, scoped per-agent tokens and per-Sprite egress rules up to blocking all outbound traffic. It runs only in Virginia for now, has a new API, and is not yet covered by Fly's SOC 2 report or EU data terms. Simon Willison <a href="https://simonwillison.net/" target="_blank">released</a> <code>datasette-agent-sandbox-sprites</code> the same day as the first code-execution backend for Datasette Agent.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag new">Music model · Dec 15</div>
+  <div class="card-title"><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/" target="_blank">Google DeepMind's Lyria 4 plans a timestamped song outline first, then edits sections and stems in place</a></div>
+  <div class="card-body">
+    <p>Lyria 4 maps each track into sections with BPM, instrumentation, transitions and lyrics before generating 45-second to five-minute songs, which lets users rewrite one window or swap one instrument without regenerating the rest. It accepts uploaded stems, hummed melodies or 5–20 second style clips as anchors and can flip a track into another genre. It is rolling out in Flow Music, the Gemini API, AI Studio and the Gemini app for eligible Ultra subscribers.</p>
+  </div>
+</div>
+
+<div class="section-label reading">📖 Also Worth Reading</div>
+
+<div class="card">
+  <div class="tag read">Compression · Dec 15</div>
+  <div class="card-title"><a href="https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/" target="_blank">Voyage AI's ilogs: lossless LLM compression 26x faster than paq8px, aimed at the coming flood of agent logs</a></div>
+  <div class="card-body">
+    <p>ilogs pairs a pruned Qwen3-0.6B-Base (cut from 28 to 13 layers and fine-tuned on 5.9B tokens emphasizing agent logs) with arithmetic coding, plus speculative "unzipping", a 4,096-pair token dictionary, a 53-token local attention window in most layers and integer-only arithmetic so archives are byte-identical across machines. The team reports 26x faster and 1.4x better compression than <code>paq8px -8</code> on agent logs and Wikipedia; it is still far slower than gzip, and loses to specialized tools on numeric system logs.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag read">Security · Dec 15</div>
+  <div class="card-title"><a href="https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/" target="_blank">Krebs: AI attack platforms win by chaining old misconfigurations, not zero-days</a></div>
+  <div class="card-body">
+    <p>Brian Krebs reports on ARTEX, an autonomous pentesting tool published in July and pulled in October after dozens of forks (CyberStrikeAI, Cairn) had appeared. Per the FBI warning he quotes, these tools excel at peripheral systems such as partner portals, mobile backends, legacy services and third-party integrations, and they scan employees' public commits for leaked API keys. Many attack panels were themselves left open, exposing their agents' shared "blackboard" of findings.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag read">Open source · Dec 14 · 2 days old</div>
+  <div class="card-title"><a href="https://go.dev/blog/llm-era" target="_blank">Go team: CLs have doubled, "casual" contributions tripled, and their landing rate halved to 30%</a></div>
+  <div class="card-body">
+    <p>The Go team says total change lists have more than doubled over the past three months compared with a year earlier, and argues that with code cheap to produce, the value of a contribution has shifted from the what to the why. Foundational software, the post says, still needs human review for simplicity and long-term maintainability.</p>
+  </div>
+</div>
+
+<div class="section-label flip">🛠️ Flip Tech Watch</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Dec 15</div>
+  <div class="card-title"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank">Gemini Decision 2 scores calls straight from audio: QA rubrics, compliance flags and routing in one request</a></div>
+  <div class="card-body">
+    <p>Google names "reviewing audio calls" as an early-adopter use case: operations teams score customer calls from the recording without a separate speech-to-text pass. Pricing is $0.10 per million input tokens, output is free, and the input is billed once regardless of how many questions are attached (details in What's Hot above).</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> call QA is a natural fit. Dozens of rubric questions (was the intent resolved, was escalation warranted, did the agent confirm the order number, was policy followed) could run against one call for the price of its audio tokens, with calibrated probabilities for ranking which calls a human should review first. What to test first: rerun a week of already-reviewed calls through it and compare against existing QA labels, especially for escalation-reason classification. Caveat: Google has not published per-question accuracy on call audio, and audio sent to a third-party API raises the same data-handling questions as any external ASR.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Dec 15</div>
+  <div class="card-title"><a href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/" target="_blank">Nemotron 3.5 Decision as a self-hosted, fine-tunable intent and escalation router</a></div>
+  <div class="card-body">
+    <p>NVIDIA's open 8B model returns option probabilities in about 18 ms per decision on one RTX PRO 6000 (vendor figure), runs under vLLM, SGLang and llama.cpp, and comes with LoRA post-training recipes; partners report double-digit gains after short fine-tunes on their own labels.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> mid-call judgments (which intent, is this a return or an exchange, should this go to a live agent, is the caller reading out card data) are exactly the bounded choices it targets, and an 18 ms budget fits inside a voice turn where a generative call does not. Fast mode, which reads the transcript once and answers every question in the same pass, suits per-turn checks; low-confidence probabilities give a clean threshold for falling back to the main LLM. What to test first: fine-tune on historical intent labels from escalated calls and compare accuracy and latency against the current router. Caveat: it reads text or JSON, so it still needs ASR in front of it, unlike Gemini Decision 2's native audio.</p>
+  </div>
+</div>
+
+<div class="section-label lesson">🧠 Today's Lesson</div>
+
+<div class="lesson-card">
+  <div class="lesson-title">Decision models: why reading probabilities beats parsing a generated "yes"</div>
+  <div class="lesson-body">
+    <p>Ask a chat model "Is this ticket urgent?" and it generates tokens one at a time, often a paragraph, which code then parses for a yes or no. That costs a decode step per output token and yields no trustworthy confidence. A <strong>decision model</strong> skips generation: it runs one forward pass over the input, question and options, and reads off a probability for each option, either from the logits at the answer position or from a small trained scoring head.</p>
+    <p>Three things follow. <strong>Latency</strong> becomes roughly one prefill, which is why NVIDIA quotes about 18 ms per decision. <strong>Many questions share one input</strong>: in "fast mode" the expensive part, encoding a long transcript, is computed once (much like prefix caching) and each question adds only a few tokens, which is how Google can bill the input once whatever the number of questions. The trade-off is that the input cannot be read in light of the question, hence NVIDIA's slower "accurate mode". <strong>Probabilities enable thresholds</strong>: act automatically above 0.9, send 0.5–0.9 to a larger model, and send the rest to a human.</p>
+    <p>The catch is calibration. A score of 0.9 is useful only if it is right about 90% of the time on the actual data, so teams check reliability on a labeled sample (and often fine-tune or temperature-scale) before trusting the thresholds.</p>
+  </div>
+</div>
+
+<!-- ARCHIVE SIDEBAR -->
+<style>
+  .arc-btn {
+    position: fixed; top: 18px; right: 18px; z-index: 200;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 11px; font-size: 12px;
+    color: var(--muted); cursor: pointer; display: flex;
+    align-items: center; gap: 6px; user-select: none;
+    transition: border-color 0.15s, color 0.15s;
+    font-family: inherit;
+  }
+  .arc-btn:hover { border-color: #3a4060; color: var(--text); }
+  .arc-overlay {
+    display: none; position: fixed; inset: 0; z-index: 198;
+    background: rgba(0,0,0,0.45);
+  }
+  .arc-overlay.open { display: block; }
+  .arc-panel {
+    position: fixed; top: 0; right: 0; height: 100vh; width: 200px;
+    background: var(--surface); border-left: 1px solid var(--border);
+    z-index: 199; padding: 56px 14px 24px; overflow-y: auto;
+    transform: translateX(100%); transition: transform 0.22s ease;
+  }
+  .arc-panel.open { transform: translateX(0); }
+  .arc-panel-title {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 14px; padding-left: 4px;
+  }
+  .arc-item {
+    display: block; padding: 7px 8px; border-radius: 5px;
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    margin-bottom: 2px; transition: background 0.1s, color 0.1s;
+  }
+  .arc-item:hover { background: #1e2333; color: var(--text); }
+  .arc-item.current { background: rgba(91,142,240,0.12); color: var(--accent); font-weight: 600; }
+  .arc-close {
+    position: absolute; top: 14px; right: 14px;
+    background: none; border: none; color: var(--muted);
+    cursor: pointer; font-size: 18px; line-height: 1; padding: 4px;
+  }
+  .arc-close:hover { color: var(--text); }
+</style>
+<div class="arc-overlay" id="arcOverlay" onclick="arcClose()"></div>
+<div class="arc-panel" id="arcPanel">
+  <button class="arc-close" onclick="arcClose()">&#x2715;</button>
+  <div class="arc-panel-title">Past Issues</div>
+  <div id="arcList"><span style="color:var(--muted);font-size:12px">Loading…</span></div>
+</div>
+<button class="arc-btn" onclick="arcToggle()">
+  <svg width="13" height="11" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="0" y1="1" x2="18" y2="1"/><line x1="0" y1="7" x2="18" y2="7"/><line x1="0" y1="13" x2="18" y2="13"/></svg>
+  Past issues
+</button>
+<script>
+(function(){
+  var PAD = function(n){return String(n).padStart(2,'0');};
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var DAYS   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var current = window.location.pathname.split('/').pop().replace(/\.html$/,'');
+  var found = [], tasks = [];
+  for(var i=0;i<45;i++){
+    (function(offset){
+      var d = new Date(); d.setDate(d.getDate()-offset);
+      var s = d.getFullYear()+'-'+PAD(d.getMonth()+1)+'-'+PAD(d.getDate());
+      tasks.push(fetch('./'+s+'.html',{method:'HEAD'}).then(function(r){if(r.ok)found.push({s:s,d:new Date(d)});}).catch(function(){}));
+    })(i);
+  }
+  Promise.all(tasks).then(function(){
+    found.sort(function(a,b){return b.d-a.d;});
+    var html='';
+    found.forEach(function(f){
+      var label=DAYS[f.d.getDay()]+', '+MONTHS[f.d.getMonth()]+' '+f.d.getDate();
+      var cls='arc-item'+(f.s===current?' current':'');
+      html+='<a class="'+cls+'" href="./'+f.s+'.html">'+label+'</a>';
+    });
+    document.getElementById('arcList').innerHTML=html||'<span style="color:var(--muted);font-size:12px">None found</span>';
+  });
+})();
+function arcToggle(){
+  var p=document.getElementById('arcPanel'),o=document.getElementById('arcOverlay');
+  var open=p.classList.contains('open');
+  if(open){arcClose();}else{p.classList.add('open');o.classList.add('open');}
+}
+function arcClose(){
+  document.getElementById('arcPanel').classList.remove('open');
+  document.getElementById('arcOverlay').classList.remove('open');
+}
+</script>
+</body>
+</html>
