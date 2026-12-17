@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Daily Dump — December 17, 2026</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #161b27; --surface2: #1c2233; --border: #252d3d;
+    --text: #e2e8f0; --muted: #7a8499; --accent: #5b8ef0; --accent2: #7c6af5;
+    --green: #4ade80; --orange: #fb923c; --red: #f87171; --yellow: #facc15;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    font-size: 15px; line-height: 1.65; max-width: 740px; margin: 0 auto; padding: 48px 24px 80px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { margin-bottom: 40px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+  .header-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+  .header-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border-left: 2px solid var(--border); padding-left: 10px; margin-bottom: 16px; margin-top: 40px; }
+  .section-label.hot { color: var(--orange); border-color: rgba(251,146,60,0.4); }
+  .section-label.releases { color: var(--green); border-color: rgba(74,222,128,0.4); }
+  .section-label.horizon { color: var(--accent2); border-color: rgba(124,106,245,0.4); }
+  .section-label.reading { color: var(--yellow); border-color: rgba(250,204,21,0.4); }
+  .section-label.lesson { color: var(--accent); border-color: rgba(91,142,240,0.3); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin-bottom: 12px; }
+  .card:hover { border-color: #3a4060; }
+  .card-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+  .card-title a { color: var(--text); }
+  .card-title a:hover { color: var(--accent); text-decoration: none; }
+  .card-body { font-size: 13.5px; color: #b0bac9; line-height: 1.65; }
+  .card-body p { margin-bottom: 8px; }
+  .card-body p:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; border-radius: 4px; padding: 2px 7px; margin-bottom: 8px; }
+  .tag.new { background: rgba(74,222,128,0.12); color: var(--green); }
+  .tag.hot { background: rgba(251,146,60,0.12); color: var(--orange); }
+  .tag.tool { background: rgba(91,142,240,0.12); color: var(--accent); }
+  .tag.story { background: rgba(248,113,113,0.12); color: var(--red); }
+  .tag.read { background: rgba(250,204,21,0.1); color: var(--yellow); }
+  .lesson-card { background: linear-gradient(135deg, #131825 0%, #161d2e 100%); border: 1px solid rgba(91,142,240,0.2); border-radius: 8px; padding: 22px 24px; }
+  .lesson-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.4; }
+  .lesson-body { font-size: 14px; color: #cdd3db; line-height: 1.75; }
+  .lesson-body p { margin-bottom: 12px; }
+  .lesson-body p:last-child { margin-bottom: 0; }
+  .lesson-body code, .card-body code { background: #1e2540; border-radius: 3px; padding: 1px 5px; font-size: 12.5px; color: #a5b4fc; font-family: 'SF Mono', 'Fira Code', monospace; }
+  .lesson-body strong { color: var(--text); font-weight: 600; }
+  .section-label.flip { color: #22d3ee; border-color: rgba(34,211,238,0.4); }
+  .tag.flip { background: rgba(34,211,238,0.12); color: #22d3ee; }
+  .flip-angle { border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 4px; color: #cdd3db; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+</style>
+<body>
+<div class="header">
+  <div class="header-label">AI Daily Dump</div>
+  <h1>Thursday, December 17, 2026</h1>
+  <div class="header-sub">Google pushes voice agents to full duplex with Gemini Live Duplex 1 and gates a cyber-only Gemini Titanium, Meta prices Muse Ember 1.1 at $0.07 per million input tokens, and a Hacker News revolt against pasted Claude output tops 1,700 points</div>
+</div>
+
+<div class="section-label hot">🔥 What's Hot Right Now</div>
+
+<div class="card">
+  <div class="tag hot">Culture · Dec 16–17 · 1,700+ points on HN</div>
+  <div class="card-title"><a href="https://news.ycombinator.com/item?id=50927814" target="_blank">"I don't want your goddamn Claude output" becomes one of the most upvoted Ask-style posts of the month</a></div>
+  <div class="card-body">
+    <p>The original poster complains about colleagues forwarding pages of model-generated text with "Does this make sense?" or "Is there anything here we should act on?", arguing that it hands verification work to the recipient. The thread passed 1,700 points and 775 comments within a day.</p>
+    <p>The top replies describe workplaces where employees wire Claude or Codex into Slack so their agents answer @-mentions and DMs on their behalf, and report a chilling effect on collaboration; one commenter says leadership's answer was to "use Claude to summarize their messages." The discussion is a useful signal of where agent-in-the-loop communication is hitting social limits.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag hot">Safeguards · Dec 17 · 530+ points on HN</div>
+  <div class="card-title"><a href="https://news.ycombinator.com/item?id=50933107" target="_blank">User report: Opus 5.5 safeguards flag a question about running local models on two Huawei Atlas 300I cards</a></div>
+  <div class="card-body">
+    <p>The poster asked Claude Opus 5.5 about Linux drivers, hardware requirements and expected speeds for a 192 GB two-card Huawei Atlas setup, and says the request was flagged under a "Frontier AI" category and redirected to Opus 5. This is a single user report; Anthropic had not commented in the thread.</p>
+    <p>The 265-comment discussion quickly widened into subscription churn: several commenters say they now avoid annual plans and switch between Anthropic, OpenAI, Google and DeepSeek month by month, and one thread debates "token deflation", the idea that waiting for cheaper models is a rational reason to defer AI-assisted work.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag hot">Math &amp; verification · Dec 16 · 280+ points on HN</div>
+  <div class="card-title"><a href="https://proofsandprompts.com/2026/12/16/condemn-alpoge-and-anthropics-anti-scientific-behavior/" target="_blank">Open letter condemns Levent Alpöge and Anthropic over the Alpöge–Anonymous–Claude proofs, as MIT checks 60 more theorems</a></div>
+  <div class="card-body">
+    <p>University of Connecticut professor Álvaro Lozano-Robledo calls on mathematicians to stop collaborating with Alpöge, accuses him of a lack of transparency, and asks the Lean community not to process Lean code he describes as "maliciously obfuscated". The letter is open for co-signatures and drew nearly 290 comments on Hacker News.</p>
+    <p>The same day, MIT's Andrew Sutherland published <a href="https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html" target="_blank">"The further theorems"</a>: the source repository proves 62 theorems beyond the 41 published statements. For 60 of them his edition restates each over Mathlib alone and reports that all compile using only Lean's three standard axioms and pass the same eight kernel checks as the original 41. He notes the statements and names were chosen for his edition, not announced by the authors as results.</p>
+  </div>
+</div>
+
+<div class="section-label releases">🚀 New Releases &amp; Updates</div>
+
+<div class="card">
+  <div class="tag new">Voice models · Dec 16</div>
+  <div class="card-title"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank">Gemini Live Duplex 1 listens, watches and talks at the same time; Gemini Live 1 targets production voice agents</a></div>
+  <div class="card-body">
+    <p>Live Duplex 1 is Google's first full-duplex model: it processes incoming audio, live video and its own speech as one continuous stream, so it can give listening cues ("mm-hmm"), tolerate a user's quick "yeah" without stopping, and interrupt to correct a mistake. Google reports 88.4% on Full-Duplex-Bench v1.5 and #1 on the Artificial Analysis Speech-to-Speech Index, and introduces a new LiveAV-Bench for audio-visual conversation. It is optimized primarily for English.</p>
+    <p>Gemini Live 1 is the production model: 70+ languages, 2,000+ voices, smoother narration during multi-step function calls (fewer repeated "let me look that up" phrases), and Tau-Bench 3.0 Voice task completion of 88.0%, up from 79.2%. Both support implicit context caching at a 95% discount on cached input and are available in AI Studio via the Live Interactions API.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag new">Small model · On HN Dec 16</div>
+  <div class="card-title"><a href="https://dev.meta.ai/models/muse-ember" target="_blank">Meta's Muse Ember 1.1: a 1M-context multimodal subagent model at $0.07 in / $0.35 out per million tokens</a></div>
+  <div class="card-body">
+    <p>Meta pitches Ember as its smallest, cheapest Muse model for high-volume agent work (coding subtasks, tool calls, document extraction), pairing with Muse Wonder and Muse Spark for planning. It takes text, images, audio and video; cached input is $0.002 per million tokens. Meta's table shows Terminal-Bench 4.1-AA rising from 41.9 to 54.0 over Ember 1.0, ahead of Claude Haiku 5.5 (33.3) on that test, though Haiku leads on FrontierCode.</p>
+    <p>Partner quotes are vendor-supplied: You.com reports a p95 of 2.2 s on its coding tasks with 36–48% fewer output tokens, and Cloudflare reports up to 30% better tail latency than a comparable model. The model page is undated; it reached the Hacker News front page on December 16.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag new">Cyber model · Dec 16</div>
+  <div class="card-title"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank">Google launches Gemini Titanium for cyber defense, available only through a new vetted Fairwind Beacon tier</a></div>
+  <div class="card-body">
+    <p>Google says Chrome's security team, using Titanium inside its CodeMender agent, found 5x more verified vulnerabilities than competing models, including 140 previously unknown bugs in Chromium, and that Wiz's Red Agent went from clue to unauthenticated cloud access in 15 minutes where 370+ prior agent-hours had found nothing critical. Five outside researchers given 48 hours of access reported more than 100 zero-days, now in responsible disclosure.</p>
+    <p>Access is restricted to approved critical-infrastructure operators, allied governments and authorized red teams under Fairwind Beacon; the existing Fairwind tier continues to serve vetted enterprises and SOC teams.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag tool">Coding agents · Dec 17 · 320+ points on HN</div>
+  <div class="card-title"><a href="https://opencode.ai/changelog/v2.6.0" target="_blank">OpenCode 2.6 drops Electron for a native Rust desktop app and adopts provider-matched auto-compaction</a></div>
+  <div class="card-body">
+    <p>The team claims up to 100x faster UI, as little as 40 MB of memory and installers up to 40% smaller. Agent-side changes are as notable: 1M-context Claude models now auto-compact near 367k tokens (matching Anthropic's default instead of 850k), direct OpenAI keys cap GPT-6.1+ models at Codex's 500k window, subagents can nest two levels deep by default, and the TUI shows live cache-hit rates and subagent spend.</p>
+    <p>Breaking change: existing GUI plugins must move to the new Psychoscript runtime.</p>
+  </div>
+</div>
+
+<div class="section-label reading">📖 Also Worth Reading</div>
+
+<div class="card">
+  <div class="tag read">Supply chain · Dec 16</div>
+  <div class="card-title"><a href="https://redis.io/blog/security-incident-redis-development-systems-122026/" target="_blank">Redis incident report: stolen GitHub tokens, malicious Actions workflows and 8.4 MB of customer backups</a></div>
+  <div class="card-body">
+    <p>An attacker entered a test-results service on December 13, read stored credentials, then used GitHub Actions on December 14 to run code on build systems and dump credentials into job logs, including in nine public repositories (Redis Search, RedisJSON, Redis Time Series). Backup data from 26 entry-level databases was taken. Redis says it has found no tampering of packages or images, disabled Actions across 208 repositories, rotated the APT signing key and moved signing into AWS KMS. The credential review explicitly includes AI service keys.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag read">Security research · Dec 15 · 2 days old</div>
+  <div class="card-title"><a href="https://openai.com/index/dynamic-weird-machine-programming/" target="_blank">OpenAI's "dynamic weird machine programming": a model-in-the-loop exploit that adapts to live heap state</a></div>
+  <div class="card-body">
+    <p>Dave Aitel describes a reasoning model steering a heap-corruption exploit against an NGINX HTTP/2 bug, changing its payload based on memory the target leaks. OpenAI reports GPT-6 Cyber achieved code execution in every trial under conditions where a conventional exploit consistently failed, and recommends defenders fold AI-assisted exploitation into triage and revisit CVSS scores accordingly.</p>
+  </div>
+</div>
+
+<div class="section-label flip">🛠️ Flip Tech Watch</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Dec 16</div>
+  <div class="card-title"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank">Gemini Live 1 narration during tool calls, and Live Duplex 1 backchannels, as a benchmark for Flip's voice stack</a></div>
+  <div class="card-body">
+    <p>Google targets three problems that show up on support calls: dead air while the agent runs multi-step tool calls (Live 1 now narrates naturally instead of repeating filler), false interruptions when a caller says "yeah" mid-answer (Duplex 1 keeps talking through backchannels), and the cost of long multi-turn sessions (95% discount on implicitly cached input). Tau-Bench 3.0 Voice, a retail-style task benchmark, rose to 88.0%.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> order-status and returns calls are exactly the "talk while looking it up" pattern, and caller backchannels are a known source of spurious barge-ins. A side-by-side on recorded order-lookup and returns scenarios (dead-air seconds, false barge-in rate, task completion) would show whether a speech-to-speech model beats the current cascade. Caveats: Duplex 1 is English-first, end-to-end models give less control over exact wording and guardrails between turns, and all figures here are Google's own.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · On HN Dec 16</div>
+  <div class="card-title"><a href="https://dev.meta.ai/models/muse-ember" target="_blank">Muse Ember 1.1 as a low-cost model for post-call extraction and QA summaries</a></div>
+  <div class="card-body">
+    <p>At $0.07 per million input tokens, $0.35 per million output and a 1M-token context, Ember is priced for bulk extraction, and Meta says it reads audio natively. Box describes it scoring documents clause by clause against a playbook, which is structurally similar to scoring a call against a QA rubric.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> candidate for the offline path (call summaries, intent and escalation-reason tagging, KB-gap mining over transcripts) rather than the live call. What to test first: agreement with current labels on a few hundred tagged escalated calls, and whether native audio input matches transcript-based accuracy. Benchmarks and latency numbers are vendor and partner claims.</p>
+  </div>
+</div>
+
+<div class="section-label lesson">🧠 Today's Lesson</div>
+<div class="lesson-card">
+  <div class="lesson-title">Full-duplex vs turn-based voice agents: who decides when it is time to talk</div>
+  <div class="lesson-body">
+    <p>Most production voice agents are <strong>half-duplex cascades</strong>: a voice-activity detector (VAD) watches the caller's audio, and once it hears silence for a set window (often 500–800 ms) it declares the turn over. Speech-to-text finalizes, the LLM answers, text-to-speech plays it back. If the VAD hears speech while the agent is talking, it triggers <strong>barge-in</strong> and cancels playback.</p>
+    <p>That design forces two awkward trade-offs. A short silence window cuts off callers who pause to read an order number, while a long one adds dead air to every turn. And barge-in can't tell an interruption from a backchannel, so a polite "mm-hmm" stops the agent mid-sentence. Teams patch this with semantic end-of-turn classifiers and lists of words to ignore, but turn-taking is still a rule bolted on outside the model.</p>
+    <p>A <strong>full-duplex</strong> model drops the turn boundary. It consumes the input audio stream and produces its output stream continuously, deciding at every short time step whether to speak, keep speaking, yield or stay silent. Listening cues, talking over a "yeah" and interjecting become learned behavior, which is how Gemini Live Duplex 1 handles them.</p>
+    <p>The costs: input tokens accrue even during silence (which is why cache discounts matter for long calls), there is no clean point between turns to run guardrails or deterministic checks, and exact wording is harder to control. For scripted workflows like returns, a well-tuned cascade with semantic turn detection is still often the safer option.</p>
+  </div>
+</div>
+
+<!-- ARCHIVE SIDEBAR -->
+<style>
+  .arc-btn {
+    position: fixed; top: 18px; right: 18px; z-index: 200;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 11px; font-size: 12px;
+    color: var(--muted); cursor: pointer; display: flex;
+    align-items: center; gap: 6px; user-select: none;
+    transition: border-color 0.15s, color 0.15s;
+    font-family: inherit;
+  }
+  .arc-btn:hover { border-color: #3a4060; color: var(--text); }
+  .arc-overlay {
+    display: none; position: fixed; inset: 0; z-index: 198;
+    background: rgba(0,0,0,0.45);
+  }
+  .arc-overlay.open { display: block; }
+  .arc-panel {
+    position: fixed; top: 0; right: 0; height: 100vh; width: 200px;
+    background: var(--surface); border-left: 1px solid var(--border);
+    z-index: 199; padding: 56px 14px 24px; overflow-y: auto;
+    transform: translateX(100%); transition: transform 0.22s ease;
+  }
+  .arc-panel.open { transform: translateX(0); }
+  .arc-panel-title {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 14px; padding-left: 4px;
+  }
+  .arc-item {
+    display: block; padding: 7px 8px; border-radius: 5px;
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    margin-bottom: 2px; transition: background 0.1s, color 0.1s;
+  }
+  .arc-item:hover { background: #1e2333; color: var(--text); }
+  .arc-item.current { background: rgba(91,142,240,0.12); color: var(--accent); font-weight: 600; }
+  .arc-close {
+    position: absolute; top: 14px; right: 14px;
+    background: none; border: none; color: var(--muted);
+    cursor: pointer; font-size: 18px; line-height: 1; padding: 4px;
+  }
+  .arc-close:hover { color: var(--text); }
+</style>
+<div class="arc-overlay" id="arcOverlay" onclick="arcClose()"></div>
+<div class="arc-panel" id="arcPanel">
+  <button class="arc-close" onclick="arcClose()">&#x2715;</button>
+  <div class="arc-panel-title">Past Issues</div>
+  <div id="arcList"><span style="color:var(--muted);font-size:12px">Loading…</span></div>
+</div>
+<button class="arc-btn" onclick="arcToggle()">
+  <svg width="13" height="11" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="0" y1="1" x2="18" y2="1"/><line x1="0" y1="7" x2="18" y2="7"/><line x1="0" y1="13" x2="18" y2="13"/></svg>
+  Past issues
+</button>
+<script>
+(function(){
+  var PAD = function(n){return String(n).padStart(2,'0');};
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var DAYS   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var current = window.location.pathname.split('/').pop().replace(/\.html$/,'');
+  var found = [], tasks = [];
+  for(var i=0;i<45;i++){
+    (function(offset){
+      var d = new Date(); d.setDate(d.getDate()-offset);
+      var s = d.getFullYear()+'-'+PAD(d.getMonth()+1)+'-'+PAD(d.getDate());
+      tasks.push(fetch('./'+s+'.html',{method:'HEAD'}).then(function(r){if(r.ok)found.push({s:s,d:new Date(d)});}).catch(function(){}));
+    })(i);
+  }
+  Promise.all(tasks).then(function(){
+    found.sort(function(a,b){return b.d-a.d;});
+    var html='';
+    found.forEach(function(f){
+      var label=DAYS[f.d.getDay()]+', '+MONTHS[f.d.getMonth()]+' '+f.d.getDate();
+      var cls='arc-item'+(f.s===current?' current':'');
+      html+='<a class="'+cls+'" href="./'+f.s+'.html">'+label+'</a>';
+    });
+    document.getElementById('arcList').innerHTML=html||'<span style="color:var(--muted);font-size:12px">None found</span>';
+  });
+})();
+function arcToggle(){
+  var p=document.getElementById('arcPanel'),o=document.getElementById('arcOverlay');
+  var open=p.classList.contains('open');
+  if(open){arcClose();}else{p.classList.add('open');o.classList.add('open');}
+}
+function arcClose(){
+  document.getElementById('arcPanel').classList.remove('open');
+  document.getElementById('arcOverlay').classList.remove('open');
+}
+</script>
+</body>
+</html>
