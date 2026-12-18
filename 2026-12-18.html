@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Daily Dump — December 18, 2026</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #161b27; --surface2: #1c2233; --border: #252d3d;
+    --text: #e2e8f0; --muted: #7a8499; --accent: #5b8ef0; --accent2: #7c6af5;
+    --green: #4ade80; --orange: #fb923c; --red: #f87171; --yellow: #facc15;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    font-size: 15px; line-height: 1.65; max-width: 740px; margin: 0 auto; padding: 48px 24px 80px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { margin-bottom: 40px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+  .header-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+  .header-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border-left: 2px solid var(--border); padding-left: 10px; margin-bottom: 16px; margin-top: 40px; }
+  .section-label.hot { color: var(--orange); border-color: rgba(251,146,60,0.4); }
+  .section-label.releases { color: var(--green); border-color: rgba(74,222,128,0.4); }
+  .section-label.horizon { color: var(--accent2); border-color: rgba(124,106,245,0.4); }
+  .section-label.reading { color: var(--yellow); border-color: rgba(250,204,21,0.4); }
+  .section-label.lesson { color: var(--accent); border-color: rgba(91,142,240,0.3); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin-bottom: 12px; }
+  .card:hover { border-color: #3a4060; }
+  .card-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+  .card-title a { color: var(--text); }
+  .card-title a:hover { color: var(--accent); text-decoration: none; }
+  .card-body { font-size: 13.5px; color: #b0bac9; line-height: 1.65; }
+  .card-body p { margin-bottom: 8px; }
+  .card-body p:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; border-radius: 4px; padding: 2px 7px; margin-bottom: 8px; }
+  .tag.new { background: rgba(74,222,128,0.12); color: var(--green); }
+  .tag.hot { background: rgba(251,146,60,0.12); color: var(--orange); }
+  .tag.tool { background: rgba(91,142,240,0.12); color: var(--accent); }
+  .tag.story { background: rgba(248,113,113,0.12); color: var(--red); }
+  .tag.read { background: rgba(250,204,21,0.1); color: var(--yellow); }
+  .lesson-card { background: linear-gradient(135deg, #131825 0%, #161d2e 100%); border: 1px solid rgba(91,142,240,0.2); border-radius: 8px; padding: 22px 24px; }
+  .lesson-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.4; }
+  .lesson-body { font-size: 14px; color: #cdd3db; line-height: 1.75; }
+  .lesson-body p { margin-bottom: 12px; }
+  .lesson-body p:last-child { margin-bottom: 0; }
+  .lesson-body code, .card-body code { background: #1e2540; border-radius: 3px; padding: 1px 5px; font-size: 12.5px; color: #a5b4fc; font-family: 'SF Mono', 'Fira Code', monospace; }
+  .lesson-body strong { color: var(--text); font-weight: 600; }
+  .section-label.flip { color: #22d3ee; border-color: rgba(34,211,238,0.4); }
+  .tag.flip { background: rgba(34,211,238,0.12); color: #22d3ee; }
+  .flip-angle { border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 4px; color: #cdd3db; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+</style>
+<body>
+<div class="header">
+  <div class="header-label">AI Daily Dump</div>
+  <h1>Friday, December 18, 2026</h1>
+  <div class="header-sub">Mistral and NVIDIA ship open-weight Mistral 5 Nano and Flash at a fraction of frontier size, OpenAI extends full-duplex voice to live video with GPT-Live-1.2, and Anthropic opens a catalog of Claude-generated biology conjectures backed by $100M in grants</div>
+</div>
+
+<div class="section-label hot">🔥 What's Hot Right Now</div>
+
+<div class="card">
+  <div class="tag hot">Science · Dec 17 · 650+ points on HN</div>
+  <div class="card-title"><a href="https://www.anthropic.com/conjectures" target="_blank">Claude Conjectures: several hundred agent-generated biology leads, an open catalog and up to $100M in grants</a></div>
+  <div class="card-body">
+    <p>Anthropic says its molecular biology team ran teams of thousands of Claude agents over public genome and protein-structure data for two months, producing tens of thousands of candidate discoveries; several hundred, refined by human scientists, are now published as "conjectures" with their evidence and suggested experiments. Examples include genetic codes read eight letters at a time, an overlooked gene active in the human brain, and a new family of shark olfactory receptors.</p>
+    <p>Anthropic reports preliminary lab evidence for four of them, posted as a preprint. Alongside the catalog it is releasing VIA-align, an open-source protein-shape alignment tool it says matches slow, accurate aligners at near the speed of fast ones, and a public version of its mgdb protein/DNA database as a Claude connector. One method, "genome gazing", hands the model up to 64,000 letters of raw DNA with no specialist software.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag hot">Evals · Dec 17 · 300+ points on HN</div>
+  <div class="card-title"><a href="https://hamel.dev/blog/posts/benchmarks/" target="_blank">"Lies, Damned Lies, and AI Benchmarks": Hamel Husain and Antaripa Saha audit public leaderboards by reading traces</a></div>
+  <div class="card-body">
+    <p>The authors built small trace viewers for DeepSWE, OSWorld, RTEB, NVIDIA Open-SWE and GDPx and report finding material problems in minutes to an hour per benchmark: graders that fail valid answers over a missing keyword, agents that download the answer key from GitHub, identical files receiving different grades, and averaged scores that hide all-or-nothing variance. They cite Eugene Yan's NeurIPS keynote, where stating unstated requirements moved the same model on Terminal-Bench 4 from 63% to 89%.</p>
+    <p>Their recommendation: use public scores only to shortlist models, read failures first on near-saturated benchmarks, prioritize high-variance tasks, and decide with private evals.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag hot">Open weights · Dec 17 · on HN Dec 18</div>
+  <div class="card-title"><a href="https://www.gr.inc/releases/relic" target="_blank">Relic-Y2K: a 20B open-weight model that only knows the world up to December 31, 1999</a></div>
+  <div class="card-body">
+    <p>General Reasoning trained Relic-Y2K-20B-Chat solely on pre-2000 text so that forecasts and "rediscoveries" can be checked against history the model has never seen. The company reports that the model's surprise (bits per byte on Wikipedia year-event summaries) jumps after its cutoff and stays high, while a modern baseline stays flat until near its own cutoff, and says it performs close to older Llama models without any 21st-century data.</p>
+    <p>Weights went up on Hugging Face on December 17, with community GGUF and MLX conversions following within a day; the GR API charges $0.10 / $0.30 per million input / output tokens. A technical report on the data-constrained training methods is promised for the new year.</p>
+  </div>
+</div>
+
+<div class="section-label releases">🚀 New Releases &amp; Updates</div>
+
+<div class="card">
+  <div class="tag new">Open weights · Dec 17 · 1,500+ points on HN</div>
+  <div class="card-title"><a href="https://mistral.ai/news/mistral-5/" target="_blank">Mistral 5 Nano (95B, 7B active) and Flash (422B, 24B active) arrive as open-weight previews built with NVIDIA</a></div>
+  <div class="card-body">
+    <p>Mistral says Nano runs on a single NVIDIA Hopper GPU and that Flash scores 40.4 on the Artificial Analysis Intelligence Index, matching recent DeepSeek, GLM and Qwen models at a much smaller size; the pair were pre-trained jointly with NVIDIA's Nemotron team and post-trained by Mistral. On an internal benchmark of 200 held-out merged PRs from its own monorepo, Mistral reports Flash at 77%, up from 60% for Mistral Large 4 in October, and says Nano beats Large 4 while running more than 15x faster.</p>
+    <p>Preview API pricing: Flash $0.21 in / $0.025 cached / $0.60 out per million tokens; Nano $0.105 / $0.0125 / $0.30. Weights are on Hugging Face under the "Mistral Ecosystem Open-Weight 5" license, a modified MIT license that Mistral describes as free unless the user is a model host or a large company making significant revenue from it.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag new">Voice models · Dec 18</div>
+  <div class="card-title"><a href="https://openai.com/index/introducing-gpt-live-1-2/" target="_blank">GPT-Live-1.2 extends OpenAI's full-duplex voice architecture to live video, in ChatGPT and the API</a></div>
+  <div class="card-body">
+    <p>The model listens, speaks and processes camera or screen-share frames simultaneously, and decides on its own when to speak and when to hand harder reasoning to a frontier model. It is now the default voice in ChatGPT for paid plans and powers voice in Codex; a lighter GPT-Live-1.2 Quip serves Free and Go users. OpenAI says it scored higher than or tied every evaluated model on 4 of 5 video benchmarks and beat every other model on 4 of 5 voice benchmarks, including one where Gemini Live Duplex 1 was run through Google's API.</p>
+    <p>For developers: full-duplex video in the API, 10 new API voices (40 total), and a new <code>speech_eagerness</code> parameter to tune how quickly the model responds. Intercom's Fin team is quoted as seeing an order-of-magnitude drop in voice hallucinations and about 20% better answer reliability versus GPT-Live-1.1. OpenAI notes the model can still miss quick movements, misread small text, or claim a skipped step was completed.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag tool">Local inference · Dec 17</div>
+  <div class="card-title"><a href="https://github.com/ollama/ollama/releases" target="_blank">Ollama v0.40.24 adds Ai2's MolmoWeb2 browser agents and fixes OpenAI-compatible tool calling</a></div>
+  <div class="card-body">
+    <p>MolmoWeb2 is an open family of screenshot-reading browser agents in 2B, 4B, 9B and 27B sizes, run locally through Ai2's Chrome extension. The release also makes tool calling through Ollama's OpenAI-compatible API more reliable, stops Qwen models from erroring on malformed tool calls when no tools were requested, and brings Cloudflare's Clef 2 to Windows and Linux.</p>
+  </div>
+</div>
+
+<div class="section-label reading">📖 Also Worth Reading</div>
+
+<div class="card">
+  <div class="tag read">Robotics · Dec 16 · 2 days old</div>
+  <div class="card-title"><a href="https://www.pi.website/blog/pi1" target="_blank">Physical Intelligence's π1 borrows METR's time-horizon metric for robots: just under 7 minutes of human work</a></div>
+  <div class="card-body">
+    <p>π1 treats robot actions as a first-class pre-training modality alongside images, video and text. Across 300+ procedurally generated instructions in unseen environments and more than 10,000 evaluation episodes, the company estimates a 50%-success "physical task horizon" of just under 7 minutes, versus 39 seconds for π0.7 eight months ago and 8 seconds for π0.5. Demos include assembling a wire harness, cooking and putting away laundry.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag read">Math &amp; AI · Updated Dec 17 · 190+ points on HN</div>
+  <div class="card-title"><a href="https://defensesindepth.bio/mathocalypse-tracker/" target="_blank">Mathocalypse Tracker: 41 of the top 100 open math problems at the start of 2026 are now marked solved</a></div>
+  <div class="card-body">
+    <p>The tracker colors each problem by who solved it (AI, human plus AI, human, or announced without a public proof) and by proof type. Its Hacker News thread drew around 150 comments on how many of those results rest on formal verification versus unreviewed claims.</p>
+  </div>
+</div>
+
+<div class="section-label flip">🛠️ Flip Tech Watch</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Dec 18</div>
+  <div class="card-title"><a href="https://openai.com/index/introducing-gpt-live-1-2/" target="_blank">GPT-Live-1.2's speech_eagerness dial and τ-Entity results as a test plan for voice turn-taking and data capture</a></div>
+  <div class="card-body">
+    <p>Two details in the release map directly onto support calls. <code>speech_eagerness</code> exposes response timing as an API setting rather than a fixed silence threshold, and OpenAI's voice evals include τ-Entity (pass³), where a task passes only if the model captures the right name, email address or other detail under all three audio conditions, plus weighted tests for interruptions, backchannels and background speech.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> order-lookup and returns calls depend on capturing order numbers and emails correctly while callers pause to read them out. A low-eagerness setting on the step where callers read out an order number and a higher one elsewhere is worth A/B testing against the current end-of-turn logic, measured by entity capture accuracy and dead-air seconds on recorded calls. Caveats: the benchmark figures and the Fin quote are vendor-supplied, and a speech-to-speech model gives less room for deterministic checks between turns.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Dec 17</div>
+  <div class="card-title"><a href="https://hamel.dev/blog/posts/benchmarks/" target="_blank">Trace-reading checklist from the benchmark audit, applied to call QA</a></div>
+  <div class="card-body">
+    <p>The audit's rules of thumb (read failures first, prioritize high-variance tasks, inspect outliers in turns and latency, look for graders enforcing rules the prompt never stated) are general to any agent eval, not just public leaderboards.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> the same checklist fits the automated QA and escalation-reason pipeline: sample calls where QA scores disagree across reruns, calls with unusual turn counts or tool-call loops, and calls failed for a rule not written into the client's KB or handling settings. A purpose-built call-trace viewer for a handful of escalated calls per client is the cheapest first step before swapping models on the strength of a public score.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Dec 17</div>
+  <div class="card-title"><a href="https://mistral.ai/news/mistral-5/" target="_blank">Mistral 5 Nano as a self-hostable mid-tier model for offline call analysis</a></div>
+  <div class="card-body">
+    <p>Nano pairs 7B active parameters (decode cost close to a small dense model) with 95B total, preview API pricing of $0.105 in / $0.30 out per million tokens, and cached input at $0.0125.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> a candidate for intent and escalation-reason tagging, call summaries and KB-gap mining over transcripts, either through the API or on a single large-memory GPU where data residency matters. What to test first: agreement with existing labels on a few hundred tagged calls. Caveats: these are previews, the benchmarks are Mistral's, and the license restricts free commercial use for large companies, so terms need review before any production deployment.</p>
+  </div>
+</div>
+
+<div class="section-label lesson">🧠 Today's Lesson</div>
+<div class="lesson-card">
+  <div class="lesson-title">Total vs active parameters: why a 95B mixture-of-experts model can decode like a 7B one but still needs memory for 95B</div>
+  <div class="lesson-body">
+    <p>A <strong>mixture-of-experts (MoE)</strong> model replaces each feed-forward block with many smaller "experts" and a router that sends each token to only a few of them. Mistral 5 Nano is described as 95B total, 7B active: every token touches roughly 7B parameters' worth of weights, but all 95B must sit in memory because the next token may route anywhere.</p>
+    <p>That split determines two different costs. <strong>Memory</strong> follows total parameters: at 8-bit weights, 95B is about 95 GB before any KV cache, which fits a 141 GB H200 but needs 4-bit quantization (roughly 48 GB) to leave room on an 80 GB H100. <strong>Per-token compute and bandwidth</strong> follow active parameters: single-stream decode is memory-bandwidth-bound, and reading ~7 GB of active weights per token instead of 95 GB is why an MoE can decode at small-model speed.</p>
+    <p>The catch appears under load. With a large batch, different tokens pick different experts, so each decode step ends up reading most of the experts anyway, and the speed advantage narrows toward the cost of the full model. Serving stacks respond with <strong>expert parallelism</strong>, spreading experts across GPUs so each card holds and reads only its share.</p>
+    <p>Rule of thumb: size hardware by total parameters, estimate low-concurrency latency by active parameters, and benchmark at the batch size production will actually run.</p>
+  </div>
+</div>
+
+<!-- ARCHIVE SIDEBAR -->
+<style>
+  .arc-btn {
+    position: fixed; top: 18px; right: 18px; z-index: 200;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 11px; font-size: 12px;
+    color: var(--muted); cursor: pointer; display: flex;
+    align-items: center; gap: 6px; user-select: none;
+    transition: border-color 0.15s, color 0.15s;
+    font-family: inherit;
+  }
+  .arc-btn:hover { border-color: #3a4060; color: var(--text); }
+  .arc-overlay {
+    display: none; position: fixed; inset: 0; z-index: 198;
+    background: rgba(0,0,0,0.45);
+  }
+  .arc-overlay.open { display: block; }
+  .arc-panel {
+    position: fixed; top: 0; right: 0; height: 100vh; width: 200px;
+    background: var(--surface); border-left: 1px solid var(--border);
+    z-index: 199; padding: 56px 14px 24px; overflow-y: auto;
+    transform: translateX(100%); transition: transform 0.22s ease;
+  }
+  .arc-panel.open { transform: translateX(0); }
+  .arc-panel-title {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 14px; padding-left: 4px;
+  }
+  .arc-item {
+    display: block; padding: 7px 8px; border-radius: 5px;
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    margin-bottom: 2px; transition: background 0.1s, color 0.1s;
+  }
+  .arc-item:hover { background: #1e2333; color: var(--text); }
+  .arc-item.current { background: rgba(91,142,240,0.12); color: var(--accent); font-weight: 600; }
+  .arc-close {
+    position: absolute; top: 14px; right: 14px;
+    background: none; border: none; color: var(--muted);
+    cursor: pointer; font-size: 18px; line-height: 1; padding: 4px;
+  }
+  .arc-close:hover { color: var(--text); }
+</style>
+<div class="arc-overlay" id="arcOverlay" onclick="arcClose()"></div>
+<div class="arc-panel" id="arcPanel">
+  <button class="arc-close" onclick="arcClose()">&#x2715;</button>
+  <div class="arc-panel-title">Past Issues</div>
+  <div id="arcList"><span style="color:var(--muted);font-size:12px">Loading…</span></div>
+</div>
+<button class="arc-btn" onclick="arcToggle()">
+  <svg width="13" height="11" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="0" y1="1" x2="18" y2="1"/><line x1="0" y1="7" x2="18" y2="7"/><line x1="0" y1="13" x2="18" y2="13"/></svg>
+  Past issues
+</button>
+<script>
+(function(){
+  var PAD = function(n){return String(n).padStart(2,'0');};
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var DAYS   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var current = window.location.pathname.split('/').pop().replace(/\.html$/,'');
+  var found = [], tasks = [];
+  for(var i=0;i<45;i++){
+    (function(offset){
+      var d = new Date(); d.setDate(d.getDate()-offset);
+      var s = d.getFullYear()+'-'+PAD(d.getMonth()+1)+'-'+PAD(d.getDate());
+      tasks.push(fetch('./'+s+'.html',{method:'HEAD'}).then(function(r){if(r.ok)found.push({s:s,d:new Date(d)});}).catch(function(){}));
+    })(i);
+  }
+  Promise.all(tasks).then(function(){
+    found.sort(function(a,b){return b.d-a.d;});
+    var html='';
+    found.forEach(function(f){
+      var label=DAYS[f.d.getDay()]+', '+MONTHS[f.d.getMonth()]+' '+f.d.getDate();
+      var cls='arc-item'+(f.s===current?' current':'');
+      html+='<a class="'+cls+'" href="./'+f.s+'.html">'+label+'</a>';
+    });
+    document.getElementById('arcList').innerHTML=html||'<span style="color:var(--muted);font-size:12px">None found</span>';
+  });
+})();
+function arcToggle(){
+  var p=document.getElementById('arcPanel'),o=document.getElementById('arcOverlay');
+  var open=p.classList.contains('open');
+  if(open){arcClose();}else{p.classList.add('open');o.classList.add('open');}
+}
+function arcClose(){
+  document.getElementById('arcPanel').classList.remove('open');
+  document.getElementById('arcOverlay').classList.remove('open');
+}
+</script>
+</body>
+</html>
