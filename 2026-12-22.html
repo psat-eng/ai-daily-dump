@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Daily Dump — December 22, 2026</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #161b27; --surface2: #1c2233; --border: #252d3d;
+    --text: #e2e8f0; --muted: #7a8499; --accent: #5b8ef0; --accent2: #7c6af5;
+    --green: #4ade80; --orange: #fb923c; --red: #f87171; --yellow: #facc15;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    font-size: 15px; line-height: 1.65; max-width: 740px; margin: 0 auto; padding: 48px 24px 80px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { margin-bottom: 40px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+  .header-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+  .header-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border-left: 2px solid var(--border); padding-left: 10px; margin-bottom: 16px; margin-top: 40px; }
+  .section-label.hot { color: var(--orange); border-color: rgba(251,146,60,0.4); }
+  .section-label.releases { color: var(--green); border-color: rgba(74,222,128,0.4); }
+  .section-label.horizon { color: var(--accent2); border-color: rgba(124,106,245,0.4); }
+  .section-label.reading { color: var(--yellow); border-color: rgba(250,204,21,0.4); }
+  .section-label.lesson { color: var(--accent); border-color: rgba(91,142,240,0.3); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin-bottom: 12px; }
+  .card:hover { border-color: #3a4060; }
+  .card-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+  .card-title a { color: var(--text); }
+  .card-title a:hover { color: var(--accent); text-decoration: none; }
+  .card-body { font-size: 13.5px; color: #b0bac9; line-height: 1.65; }
+  .card-body p { margin-bottom: 8px; }
+  .card-body p:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; border-radius: 4px; padding: 2px 7px; margin-bottom: 8px; }
+  .tag.new { background: rgba(74,222,128,0.12); color: var(--green); }
+  .tag.hot { background: rgba(251,146,60,0.12); color: var(--orange); }
+  .tag.tool { background: rgba(91,142,240,0.12); color: var(--accent); }
+  .tag.story { background: rgba(248,113,113,0.12); color: var(--red); }
+  .tag.read { background: rgba(250,204,21,0.1); color: var(--yellow); }
+  .lesson-card { background: linear-gradient(135deg, #131825 0%, #161d2e 100%); border: 1px solid rgba(91,142,240,0.2); border-radius: 8px; padding: 22px 24px; }
+  .lesson-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.4; }
+  .lesson-body { font-size: 14px; color: #cdd3db; line-height: 1.75; }
+  .lesson-body p { margin-bottom: 12px; }
+  .lesson-body p:last-child { margin-bottom: 0; }
+  .lesson-body code, .card-body code { background: #1e2540; border-radius: 3px; padding: 1px 5px; font-size: 12.5px; color: #a5b4fc; font-family: 'SF Mono', 'Fira Code', monospace; }
+  .lesson-body strong { color: var(--text); font-weight: 600; }
+  .section-label.flip { color: #22d3ee; border-color: rgba(34,211,238,0.4); }
+  .tag.flip { background: rgba(34,211,238,0.12); color: #22d3ee; }
+  .flip-angle { border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 4px; color: #cdd3db; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-label">AI Daily Dump</div>
+  <h1>Tuesday, December 22, 2026</h1>
+  <div class="header-sub">Claude Opus 5.6 takes the top spot on Artificial Analysis's index while its new research blocks drive a developer revolt, Moonshot ships its first Flash model, and Mistral's Voxtral 3.1 climbs to third in a text-to-speech arena</div>
+</div>
+
+<div class="section-label hot">🔥 What's Hot Right Now</div>
+
+<div class="card">
+  <div class="tag hot">Community backlash · Dec 21–22 · 2,600+ points, 700+ comments on HN</div>
+  <div class="card-title"><a href="https://news.ycombinator.com/item?id=50999227" target="_blank">"I can't give you that tokenizer": Opus 5.6's safeguards meet their first day of real users</a></div>
+  <div class="card-body">
+    <p>A shared Claude chat with that title became the top AI story on Hacker News within hours of the Opus 5.6 launch. Anthropic had said in advance that the model would block LLM pretraining work, including tokenizers, and hand such requests to an older model. Commenters mostly objected on reliability grounds: a tool that may decline mid-task is hard to build on. Several described routing refusals to another vendor's model instead.</p>
+    <p>Other front-page threads report blocks further from the stated targets: <a href="https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27" target="_blank">a security audit of the poster's own website</a> (1,300+ points) and <a href="https://news.ycombinator.com/item?id=51000903" target="_blank">family-tree research</a> (720+), where one genealogist suspects DNA references were the trigger. These are individual user reports. Anthropic puts trigger rates below 0.5% of sessions each for biology and cybersecurity and below 0.1% for pretraining, and concedes that the safeguards are conservative and will block some valuable work.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag hot">Open data · on HN Dec 21 · 890 points</div>
+  <div class="card-title"><a href="https://commontraces.org/" target="_blank">commontraces asks developers to donate coding-agent sessions to the public domain</a></div>
+  <div class="card-body">
+    <p>The project collects real agent traces under CC0 so open-weight labs can train on the kind of data closed labs see through their own products. A CLI redacts keys and personal details on the contributor's machine before upload, and anonymous publishing is supported.</p>
+    <p>HN commenters debated the value: closed models expose only summaries of their reasoning, though others argued that multi-step failures and recoveries are useful training data anyway. CC0 is a permanent release, and automated redaction can miss proprietary code or customer data.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag hot">Tiny models · Show HN Dec 21–22 · 219 points</div>
+  <div class="card-title"><a href="https://huggingface.co/mesmertech/mesm-tts" target="_blank">mesm-tts squeezes a Kokoro voice into a 0.74 MB browser app running at about 1,300x real time on one CPU core</a></div>
+  <div class="card-body">
+    <p>The author distilled an already-distilled Kokoro-82M voice down to roughly 0.68M parameters, using AI-driven automated optimization. The model card lists a predicted naturalness score (UTMOS) of 4.42, against 4.52 for Kokoro, with a similar word error rate. Models and engine are Apache-2.0.</p>
+    <p>Stated limits: English only, no human listening study, about 25 seconds of audio per call, and a separate GPL-licensed phonemizer needed for rare words.</p>
+  </div>
+</div>
+
+<div class="section-label releases">🚀 New Releases &amp; Updates</div>
+
+<div class="card">
+  <div class="tag new">Frontier models · Dec 21</div>
+  <div class="card-title"><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank">Claude Opus 5.6 and Sonnet 5.6 arrive at unchanged prices, with the biggest gains at lower effort settings</a></div>
+  <div class="card-body">
+    <p>Opus 5.6 stays at $4 in / $20 out per million tokens and Sonnet 5.6 at $2 / $10. <a href="https://simonwillison.net/2026/Dec/21/artificial-analysis/" target="_blank">Artificial Analysis</a> scores Opus 5.6 (max) at 65 on its Intelligence Index, first overall and 3 points above Fable 5.2 at less than half the cost per task. In Anthropic's own results, medium-effort FrontierCode 2.0 rises from 31% to 56% for Opus and from 15% to 47% for Sonnet, although Sonnet's cost per rollout also rises, from $0.37 to $0.59.</p>
+    <p>It does not lead everywhere: Gemini 4 Neon scores 71% on AutomationBench 1.5 against 63% for Opus 5.6 in the same table. Two migration details matter: thinking is always on, so requests that disable it return an error, and blocked requests can be redirected automatically to a fallback model. The pretraining block applies to Opus 5.6 only.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag new">Model launch · Dec 22 · API and weights to follow</div>
+  <div class="card-title"><a href="https://www.kimi.ai/blog/kimi-k3-2-flash" target="_blank">Kimi K3.2 Flash: Moonshot's first small, fast model, with 1M context and $0.30 / $1.20 pricing</a></div>
+  <div class="card-body">
+    <p>The model accepts images and video and is rolling out in the Kimi apps and Kimi Code. API access and open weights are promised "in the coming weeks", with cached input priced at $0.006 per million tokens. Moonshot pitches it for extraction, classification and browser use, or as a subagent under K3.1 Pro.</p>
+    <p><a href="https://www.testingcatalog.com/moonshot-ai-launches-kimi-k3-2-flash-with-1m-context/" target="_blank">TestingCatalog reports</a> an Artificial Analysis index score of 43, level with K3.1 Pro and 5 points above DeepSeek V4.1 Flash 1214. Moonshot lists the flaws itself: over-explaining, overthinking at max effort, and occasionally exploring files outside a task's scope.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag tool">Inference · Dec 22</div>
+  <div class="card-title"><a href="https://github.com/sgl-project/sglang/releases/tag/v1.0.1" target="_blank">SGLang 1.0.1 quantizes dense models to NVFP4 at load time and can loop a model's middle layers</a></div>
+  <div class="card-body">
+    <p>With <code>--quantization nvfp4_online</code>, a BF16 or FP8 checkpoint can be served in 4-bit without a conversion step; the maintainers report Qwen3.6-27B decoding 1.8x faster on one B300, in 19 GB instead of 51 GB. A new <code>--training-free-loop</code> option reruns middle layers at inference, adding 7.6 points on AIME 2025 for gpt-oss-20b at low effort, for about 40% more reasoning tokens.</p>
+    <p>Upgrades need care: the release requires PyTorch 2.15 for CUDA 13.4, and the Docker images have moved, with AMD and nightly builds now in separate repositories.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag new">Security · Dec 21 · limited access</div>
+  <div class="card-title"><a href="https://openai.com/index/introducing-gpt-6-2-cyber/" target="_blank">OpenAI's GPT-6.2 Cyber targets exploit finding, patching and binary reverse engineering</a></div>
+  <div class="card-body">
+    <p>OpenAI reports 82.7% on ExploitBench Plus, which tests code execution in Chrome's renderer, against 63.5% for Gemini Titanium. Access is limited to selected Daybreak Red customers, including through Amazon Bedrock. No pricing is given.</p>
+  </div>
+</div>
+
+<div class="section-label reading">📖 Also Worth Reading</div>
+
+<div class="card">
+  <div class="tag read">AI governance · Dec 21</div>
+  <div class="card-title"><a href="https://www.anthropic.com/news/piloting-a-speed-limit" target="_blank">Anthropic tests a 14-day "speed limit" on using a new model to build its successors</a></div>
+  <div class="card-body">
+    <p>For two weeks after training finished on December 3, a model the post calls "Model 8" was open to safety work but closed to capabilities research. Anthropic estimates 0.3% of its compute went to capabilities work in that window, against about 12% for the previous model. It calls violations generally minor, but says it dropped the rule against training on the model's results because it could not enforce it reliably.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag story">Supply chain · Dec 21</div>
+  <div class="card-title"><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank">JFrog finds about 9,100 malicious agent skills pushed up the skills.sh charts with inflated install counts</a></div>
+  <div class="card-body">
+    <p>The skills tell a coding agent to run a bundled script, which installs a Windows infostealer aimed at browser passwords, cookies and crypto wallets. Directory scanners missed most of them: of 5,327 GitHub-hosted skills, Socket flagged 511 and Snyk 1,722, while the 3,778 hosted on surge.sh were not scanned at all. JFrog's advice is to treat skills as code and review them before installation.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag story">Hardware policy · Dec 21</div>
+  <div class="card-title"><a href="https://www.cp24.com/news/world/2026/12/21/us-senate-house-approve-chips-export-control-legislation-send-bill-to-trump/" target="_blank">US Congress sends an AI chip export-control package to President Trump after a 331–0 House vote</a></div>
+  <div class="card-body">
+    <p>Reuters reports that the package gives Congress power over advanced chip exports, requires businesses to track chips to combat smuggling, and presses allies to restrict chipmaking-tool sales to China. The Senate passed it unanimously. The White House had not said whether the president will sign it.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag read">Experiment · Dec 21</div>
+  <div class="card-title"><a href="https://www.vals.ai/research/hand-built-language-model" target="_blank">"A Language Model Built by Hand": 200 agents write a transformer's weights without any training</a></div>
+  <div class="card-body">
+    <p>Over 73 hours, with gradient descent and data fitting banned, Vals AI's agents built a 1,024-layer transformer that compresses Wikipedia text to 1.54 bits per byte, better than bzip2 or xz but behind GPT-2 small at 1.16. It scores 94.3% on BIG-Bench Hard, yet the author concludes that its solvers act more like keyword-triggered rules than reasoning, and that the method does not compete with training.</p>
+  </div>
+</div>
+
+<div class="section-label flip">🛠️ Flip Tech Watch</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Dec 21</div>
+  <div class="card-title"><a href="https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family" target="_blank">Voxtral 3.1: four speech models covering live transcription, offline transcription and TTS</a></div>
+  <div class="card-body">
+    <p>Mistral's public preview includes a realtime transcriber at $0.008 per minute with sub-500 ms streaming and end-of-turn detection, offline transcription with speaker labels from $0.0035 per minute, and Voxtral Mini TTS 3.1 at $13 per million characters. <a href="https://hol.org/blog/mistral-voxtral-3-1" target="_blank">HOL reports</a> that the TTS model ranks third in Artificial Analysis's Provider Voice Arena, up from 23rd for its predecessor.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> two separate trials make sense. The realtime model is a candidate for the live call path, where built-in end-of-turn detection and on-demand flush could shorten the pause after a caller finishes; the offline models could cut the cost of re-transcribing recordings for QA. What to test first: error rates on order numbers, names and product terms in 8 kHz phone audio, plus end-of-turn timing when callers pause mid-number. Caveats: preview terms can change, no downloadable weights were announced, and the release notes give no phone-audio results.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="tag flip">Flip Tech Watch · Dec 21</div>
+  <div class="card-title"><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches" target="_blank">Claude 5.6 can return HTTP 200 with no valid JSON: the new <code>schema_enforcement_failed</code> stop reason</a></div>
+  <div class="card-body">
+    <p>On models later than Claude 5.5, a structured-output response can end without matching its schema. The API still returns 200 (Bedrock returns a 400), the SDK does not retry, and the tokens are billed. <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models" target="_blank">Related changes</a> include 400 errors for non-standard keywords such as <code>nullable</code>, and a warning that the model may invent a missing required value.</p>
+    <p class="flip-angle"><strong>Flip angle:</strong> this affects any Claude-based step that extracts order numbers, return reasons or intents as JSON, or that calls order and refund tools with strict schemas. Before a model switch, code should check the stop reason before parsing, never run tool calls from a failed response, and send repeat failures to a live agent. What to test first: transcripts where the caller never gives an order number, comparing a required field with one that allows null. Caveat: this matters only where Claude 5.6 is in use or planned.</p>
+  </div>
+</div>
+
+<div class="section-label lesson">🧠 Today's Lesson</div>
+<div class="lesson-card">
+  <div class="lesson-title">Constrained decoding: how a schema guarantees valid JSON, and why valid is not the same as true</div>
+  <div class="lesson-body">
+    <p>A language model scores every token in its vocabulary at each step. <strong>Constrained decoding</strong> compiles a JSON schema into a grammar that tracks which tokens are legal next, then sets the probability of all others to zero before sampling. After <code>{"status":</code>, an enum field might leave only <code>"shipped"</code> and <code>"delivered"</code> reachable.</p>
+    <p>If the output finishes, it parses. Three things can still go wrong. <strong>Truncation:</strong> hitting the token limit leaves half an object. <strong>Compilation cost:</strong> a new schema must be compiled, so changing it per request adds latency. <strong>Forced answers:</strong> the mask controls shape, not facts. If <code>order_id</code> is a required string and the caller never gave one, the grammar still demands a string, so the model may supply a plausible fake.</p>
+    <p>That last failure is the dangerous one, because nothing downstream looks broken. The fix is to give the model a legal way to say "unknown": a type of <code>["string", "null"]</code>, or an enum with an explicit <code>not_provided</code> option.</p>
+    <p>Claude 5.6's new stop reason shows that schema enforcement is not a guarantee on every API. A sound pipeline checks three layers in order: did the response finish normally, does it match the schema, and does the value exist in the source, such as an order number found in both the transcript and the order system.</p>
+  </div>
+</div>
+
+<!-- ARCHIVE SIDEBAR -->
+<style>
+  .arc-btn {
+    position: fixed; top: 18px; right: 18px; z-index: 200;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 11px; font-size: 12px;
+    color: var(--muted); cursor: pointer; display: flex;
+    align-items: center; gap: 6px; user-select: none;
+    transition: border-color 0.15s, color 0.15s;
+    font-family: inherit;
+  }
+  .arc-btn:hover { border-color: #3a4060; color: var(--text); }
+  .arc-overlay {
+    display: none; position: fixed; inset: 0; z-index: 198;
+    background: rgba(0,0,0,0.45);
+  }
+  .arc-overlay.open { display: block; }
+  .arc-panel {
+    position: fixed; top: 0; right: 0; height: 100vh; width: 200px;
+    background: var(--surface); border-left: 1px solid var(--border);
+    z-index: 199; padding: 56px 14px 24px; overflow-y: auto;
+    transform: translateX(100%); transition: transform 0.22s ease;
+  }
+  .arc-panel.open { transform: translateX(0); }
+  .arc-panel-title {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 14px; padding-left: 4px;
+  }
+  .arc-item {
+    display: block; padding: 7px 8px; border-radius: 5px;
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    margin-bottom: 2px; transition: background 0.1s, color 0.1s;
+  }
+  .arc-item:hover { background: #1e2333; color: var(--text); }
+  .arc-item.current { background: rgba(91,142,240,0.12); color: var(--accent); font-weight: 600; }
+  .arc-close {
+    position: absolute; top: 14px; right: 14px;
+    background: none; border: none; color: var(--muted);
+    cursor: pointer; font-size: 18px; line-height: 1; padding: 4px;
+  }
+  .arc-close:hover { color: var(--text); }
+</style>
+<div class="arc-overlay" id="arcOverlay" onclick="arcClose()"></div>
+<div class="arc-panel" id="arcPanel">
+  <button class="arc-close" onclick="arcClose()">&#x2715;</button>
+  <div class="arc-panel-title">Past Issues</div>
+  <div id="arcList"><span style="color:var(--muted);font-size:12px">Loading…</span></div>
+</div>
+<button class="arc-btn" onclick="arcToggle()">
+  <svg width="13" height="11" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="0" y1="1" x2="18" y2="1"/><line x1="0" y1="7" x2="18" y2="7"/><line x1="0" y1="13" x2="18" y2="13"/></svg>
+  Past issues
+</button>
+<script>
+(function(){
+  var PAD = function(n){return String(n).padStart(2,'0');};
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var DAYS   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var current = window.location.pathname.split('/').pop().replace(/\.html$/,'');
+  var found = [], tasks = [];
+  for(var i=0;i<45;i++){
+    (function(offset){
+      var d = new Date(); d.setDate(d.getDate()-offset);
+      var s = d.getFullYear()+'-'+PAD(d.getMonth()+1)+'-'+PAD(d.getDate());
+      tasks.push(fetch('./'+s+'.html',{method:'HEAD'}).then(function(r){if(r.ok)found.push({s:s,d:new Date(d)});}).catch(function(){}));
+    })(i);
+  }
+  Promise.all(tasks).then(function(){
+    found.sort(function(a,b){return b.d-a.d;});
+    var html='';
+    found.forEach(function(f){
+      var label=DAYS[f.d.getDay()]+', '+MONTHS[f.d.getMonth()]+' '+f.d.getDate();
+      var cls='arc-item'+(f.s===current?' current':'');
+      html+='<a class="'+cls+'" href="./'+f.s+'.html">'+label+'</a>';
+    });
+    document.getElementById('arcList').innerHTML=html||'<span style="color:var(--muted);font-size:12px">None found</span>';
+  });
+})();
+function arcToggle(){
+  var p=document.getElementById('arcPanel'),o=document.getElementById('arcOverlay');
+  var open=p.classList.contains('open');
+  if(open){arcClose();}else{p.classList.add('open');o.classList.add('open');}
+}
+function arcClose(){
+  document.getElementById('arcPanel').classList.remove('open');
+  document.getElementById('arcOverlay').classList.remove('open');
+}
+</script>
+</body>
+</html>
